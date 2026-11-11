@@ -125,7 +125,7 @@ def build_orchestrator(model: Model) -> Agent[OrchestratorDeps, str]:
                 "skipped",
                 human_asks=deps.human_asks,
                 validation_failures=deps.validation_failures,
-                error=str(exc)[:300],
+                error=f"{str(exc)[:200]} | last rejection: {deps.last_rejection[:200]}",
             )
             return f"{question_id}: no validated answer could be produced."
         d.results[question_id] = QuestionResult(

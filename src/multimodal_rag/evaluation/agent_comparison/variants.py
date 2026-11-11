@@ -42,6 +42,8 @@ class QuestionOutcome:
     answer: str | None
     status: str
     reasoning_summary: str = ""
+    note: str = ""
+    """Why a question ended with no answer, when the variant can say."""
 
 
 @dataclass
@@ -156,6 +158,7 @@ def run_variant(
                         results[q["id"]].text if q["id"] in results else None,
                         results[q["id"]].status if q["id"] in results else "missing",
                         results[q["id"]].reasoning_summary if q["id"] in results else "",
+                        results[q["id"]].error if q["id"] in results else "never attempted",
                     )
                     for q in questions
                 ]

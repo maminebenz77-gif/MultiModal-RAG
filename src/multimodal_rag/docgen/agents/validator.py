@@ -25,10 +25,13 @@ as supported.
 An answer that honestly says the EVIDENCE does not contain the information is valid if that is \
 true. If either condition fails, it is INVALID."""
 
-MAX_EVIDENCE_CHUNKS = 15
-"""The most recent unique chunks shown to the validator -- roughly what the
-LangGraph variant's validator sees over its two sources (5 + 5), with some
-room for an agent that searched more than once."""
+MAX_EVIDENCE_CHUNKS = 40
+"""The most recent unique chunks shown to the validator. Was 15 (about what
+the LangGraph validator sees from its one 5+5 search) -- but an agent that
+searches many times then had the evidence for its answer, found early,
+pushed out of the window and was rejected for "unsupported" claims it had
+in fact read. Caught in the comparison's first repeat; 40 covers almost
+every run while keeping the judge prompt bounded."""
 
 
 def build_validator(model: Model) -> Agent[None, Verdict]:
