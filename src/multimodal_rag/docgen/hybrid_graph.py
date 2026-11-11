@@ -1,0 +1,236 @@
+"""Variant C: docgen/graph.py's exact topology, every LLM node a Pydantic AI
+agent.
+
+    START ─► select_next_question ──(none left)──► harmonize [Harmonizer]
+               ▲     │                                  ─► human_review ─► generate_document ─► END
+               │     ▼
+               │  attempt_answer  [Answerer: inspect_corpus + search tools -> DraftAnswer]
+               │     ▼
+               │  validate_answer [Validator -> Verdict]
+               │     ├─ valid ─────────────────────────► select_next_question
+               │     ├─ invalid, retries left ─────────► attempt_answer
+               │     └─ invalid, out of retries ─► escalate [Escalation writer]
+               │                                     ─► ask_human (interrupt)
+               └──── answer/skip          reformulate ─► attempt_answer
+
+What stays LangGraph: the routing, the retry budget, interrupt() and the
+checkpointer -- the parts that make a run pausable and resumable.
+What becomes Pydantic AI: each step's reasoning -- the Answerer decides its
+own searches (and whether to inspect the corpus) inside one node, and every
+output is a validated type rather than parsed text.
+
+The routers, select_next_question, ask_human, human_review and
+generate_document are imported from the LangGraph variant unchanged, so a
+behaviour difference between A and C can only come from the agent nodes.
+
+Scope: the answering workflow. A run must start confirmed (questions
+already set) -- turning free text into a question list stays the LangGraph
+variant's configuration nodes, which the comparison doesn't exercise.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from langgraph.checkpoint.base import BaseCheckpointSaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.state import CompiledStateGraph
+from langgraph.types import RetryPolicy
+
+from .agents import DocgenAgents
+from .agents.deps import AnswerDeps
+from .agents.validator import judge_sync
+from .agents.writers import escalation_prompt, harmonize_prompt, note_from
+from .node_tracing import traced_node
+from .nodes.answering import (
+    escalate,
+    prior_qa_pairs,
+    question_by_id,
+    record_answer,
+    route_after_human,
+    route_after_select,
+    route_after_validation,
+    select_next_question,
+)
+from .nodes.escalation import ask_human, fallback_note
+from .nodes.export import DEFAULT_OUTPUT_DIR, generate_document
+from .nodes.review import human_review, route_after_review
+from .state import Attempt, DocGenState
+from .tools import DocgenTools
+
+_TRANSIENT_RETRY = RetryPolicy(max_attempts=3)
+
+
+def _calls(state: DocGenState, n: int) -> dict[str, int]:
+    return {"llm_calls": state["usage"]["llm_calls"] + n}
+
+
+def build_hybrid_graph(
+    agents: DocgenAgents,
+    tools: DocgenTools,
+    checkpointer: BaseCheckpointSaver | None = None,
+    output_dir: Path = DEFAULT_OUTPUT_DIR,
+) -> CompiledStateGraph:
+    def attempt_answer_node(state: DocGenState) -> dict[str, Any]:
+        current = state["current"]
+        assert current is not None
+        question = question_by_id(state["questions"], current["question_id"])
+        related = "\n".join(f"- Q: {q}\n  A: {a}" for q, a in prior_qa_pairs(state))
+        deps = AnswerDeps(
+            tools=tools,
+            sources=[s for s in state["sources"] if s.role in question["sources_required"]],
+            question_id=question["id"],
+            question=question["text"],
+            related_context=related,
+            human_guidance=current["human_guidance"],
+            attempts=current["attempts"],
+        )
+        try:
+            result = agents.answerer.run_sync("Answer the question.", deps=deps)
+        except Exception as exc:
+            attempt: Attempt = {
+                "query": "; ".join(deps.queries),
+                "chunks": deps.evidence,
+                "answer": "",
+                "reason": f"Technical failure: {exc}"[:400],
+            }
+            return {
+                "current": {**current, "valid": False, "attempts": [*current["attempts"], attempt]}
+            }
+        return {
+            "current": {
+                **current,
+                "query": "; ".join(deps.queries),
+                "chunks": deps.evidence,
+                "answer": result.output.answer,
+                "valid": None,
+            },
+            "usage": _calls(state, result.usage.requests),
+        }
+
+    def validate_node(state: DocGenState) -> dict[str, Any]:
+        current = state["current"]
+        assert current is not None
+        if current["valid"] is False:
+            return {}
+        question = question_by_id(state["questions"], current["question_id"])
+        try:
+            verdict = judge_sync(
+                agents.validator, question["text"], current["answer"], current["chunks"]
+            )
+            valid, reason = verdict.valid, verdict.reason
+        except Exception as exc:
+            valid, reason = False, f"Technical failure while validating: {exc}"[:400]
+        if valid:
+            return {
+                **record_answer(state, current, current["answer"], "validation"),
+                "usage": _calls(state, 1 if current["chunks"] else 0),
+            }
+        attempt: Attempt = {
+            "query": current["query"],
+            "chunks": current["chunks"],
+            "answer": current["answer"],
+            "reason": reason,
+        }
+        return {
+            "current": {**current, "valid": False, "attempts": [*current["attempts"], attempt]},
+            "usage": _calls(state, 1 if current["chunks"] else 0),
+        }
+
+    def escalate_node(state: DocGenState) -> dict[str, Any]:
+        update = escalate(state)
+        current = state["current"]
+        assert current is not None
+        question = question_by_id(state["questions"], current["question_id"])
+        try:
+            out = agents.escalation_writer.run_sync(
+                escalation_prompt(question["text"], current["attempts"])
+            ).output
+            note, calls = note_from(out), 1
+        except Exception:
+            note, calls = fallback_note(question["text"], current), 0
+        return {**update, "current": {**current, "escalation": note}, "usage": _calls(state, calls)}
+
+    def harmonize_node(state: DocGenState) -> dict[str, Any]:
+        if not state["answers"]:
+            return {}
+        try:
+            out = agents.harmonizer.run_sync(
+                harmonize_prompt(state["questions"], state["answers"])
+            ).output
+        except Exception:
+            return {}
+        answers = dict(state["answers"])
+        for item in out.answers:
+            if item.question_id in answers:
+                answers[item.question_id] = {**answers[item.question_id], "text": item.text}
+        return {"answers": answers, "usage": _calls(state, 1)}
+
+    def generate_document_node(state: DocGenState) -> dict[str, Any]:
+        path = generate_document(
+            state["questions"], state["answers"], state["configuration"], output_dir
+        )
+        return {"output_path": str(path)}
+
+    def start_check(state: DocGenState) -> dict[str, Any]:
+        if not state["configuration"]["confirmed"]:
+            raise ValueError(
+                "The hybrid graph needs a confirmed question list (see module docstring)."
+            )
+        return {}
+
+    builder = StateGraph(DocGenState)
+    builder.add_node("start_check", traced_node("start_check", start_check))
+    builder.add_node(
+        "select_next_question", traced_node("select_next_question", select_next_question)
+    )
+    builder.add_node(
+        "attempt_answer",
+        traced_node("attempt_answer", attempt_answer_node),
+        retry_policy=_TRANSIENT_RETRY,
+    )
+    builder.add_node(
+        "validate_answer",
+        traced_node("validate_answer", validate_node),
+        retry_policy=_TRANSIENT_RETRY,
+    )
+    builder.add_node(
+        "escalate", traced_node("escalate", escalate_node), retry_policy=_TRANSIENT_RETRY
+    )
+    builder.add_node("ask_human", traced_node("ask_human", ask_human))
+    builder.add_node(
+        "harmonize_answers",
+        traced_node("harmonize_answers", harmonize_node),
+        retry_policy=_TRANSIENT_RETRY,
+    )
+    builder.add_node("human_review", traced_node("human_review", human_review))
+    builder.add_node("generate_document", traced_node("generate_document", generate_document_node))
+
+    builder.add_edge(START, "start_check")
+    builder.add_edge("start_check", "select_next_question")
+    builder.add_conditional_edges(
+        "select_next_question",
+        route_after_select,
+        {"attempt": "attempt_answer", "end": "harmonize_answers"},
+    )
+    builder.add_edge("attempt_answer", "validate_answer")
+    builder.add_conditional_edges(
+        "validate_answer",
+        route_after_validation,
+        {"select_next": "select_next_question", "retry": "attempt_answer", "escalate": "escalate"},
+    )
+    builder.add_edge("escalate", "ask_human")
+    builder.add_conditional_edges(
+        "ask_human",
+        route_after_human,
+        {"retry": "attempt_answer", "select_next": "select_next_question"},
+    )
+    builder.add_edge("harmonize_answers", "human_review")
+    builder.add_conditional_edges(
+        "human_review",
+        route_after_review,
+        {"approved": "generate_document", "edit_requested": "select_next_question"},
+    )
+    builder.add_edge("generate_document", END)
+    return builder.compile(checkpointer=checkpointer)

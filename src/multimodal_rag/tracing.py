@@ -439,3 +439,37 @@ def get_rendered_prompt(prompt_name: str, fallback_template: str, **variables: A
                 "Langfuse prompt seeding failed for %r; continuing.", prompt_name, exc_info=True
             )
     return prompt.compile(**variables)
+
+
+_pydantic_ai_instrumented = False
+
+
+def enable_pydantic_ai_instrumentation() -> bool:
+    """Sends every Pydantic AI agent's OpenTelemetry spans to Langfuse: one
+    span per agent run, per model request (full messages, including any
+    thinking/reasoning parts the model returns) and per tool call (arguments
+    and returned content). No exporter wiring is needed -- the Langfuse
+    client registers itself as the global OTel tracer provider, Pydantic AI
+    instruments against that global provider by default, and Langfuse's
+    span filter already allow-lists the "pydantic-ai" scope. Because both
+    share one OTel context, an agent's spans nest under whatever
+    traced_span is open (a graph node, a comparison run).
+
+    Returns whether instrumentation is on. Idempotent; a no-op when Langfuse
+    isn't configured -- same opt-in rule as everything else in this module.
+    """
+    global _pydantic_ai_instrumented
+    if _pydantic_ai_instrumented:
+        return True
+    if get_langfuse_client() is None:
+        return False
+    try:
+        from pydantic_ai import Agent, InstrumentationSettings
+
+        Agent.instrument_all(InstrumentationSettings(include_content=True))
+    except Exception:
+        _logger.warning("Pydantic AI instrumentation failed; continuing without it.",
+                        exc_info=True)
+        return False
+    _pydantic_ai_instrumented = True
+    return True

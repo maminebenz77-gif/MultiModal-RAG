@@ -10,6 +10,8 @@ around the factory and construct `LiteLLMProvider(base_url="https://api.openai.c
 directly, the guard would never run.
 """
 
+from typing import Any
+
 from ..config import Settings, get_settings
 from ..device import resolve_device
 from ..privacy_guard import enforce_privacy_guard
@@ -33,6 +35,25 @@ def get_llm(settings: Settings | None = None) -> LLMProvider:
     if settings.llm_provider == "internal_server":
         return InternalServerLLM(base_url=settings.llm_base_url, api_key=settings.llm_api_key)
     raise ValueError(f"Unknown llm_provider: {settings.llm_provider!r}")
+
+
+def get_pydantic_ai_model(settings: Settings | None = None) -> Any:
+    """The same configured LLM (LLM_MODEL/LLM_BASE_URL/LLM_API_KEY) as
+    get_llm(), but as a Pydantic AI model for docgen/agents/. Same privacy
+    guard call -- this client talks to the backend directly via the OpenAI
+    SDK, never through litellm, so nothing else would check it."""
+    from .pydantic_ai_model import build_openai_compatible_model
+
+    settings = settings or get_settings()
+    enforce_privacy_guard(settings.llm_base_url, settings.allow_external)
+    if settings.llm_provider != "litellm":
+        raise ValueError(
+            "Pydantic AI agents need an OpenAI-compatible backend (llm_provider=litellm); "
+            f"got {settings.llm_provider!r}."
+        )
+    return build_openai_compatible_model(
+        settings.llm_model, settings.llm_base_url, settings.llm_api_key
+    )
 
 
 def llm_from_override(
