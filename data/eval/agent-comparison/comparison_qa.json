@@ -1,0 +1,1266 @@
+[
+  {
+    "id": "fuel-d1-q1",
+    "field": "fuel",
+    "dossier": "dossier-1",
+    "code": "NR-24-0412",
+    "category": "clear",
+    "hidden_in": "pdf_table",
+    "question": "What is the density at 15 °C of batch NR-24-0412?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "801.4 kg/m³ at 15 °C.",
+    "key_facts": [
+      "801.4"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's in the batch qualification report's results table.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d1-q2",
+    "field": "fuel",
+    "dossier": "dossier-1",
+    "code": "NR-24-0412",
+    "category": "clear",
+    "hidden_in": "image",
+    "question": "What freezing point did the independent laboratory report for batch NR-24-0412?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "-51.2 °C, reported by Kittredge Analytical Services on the independent laboratory certificate.",
+    "key_facts": [
+      "-51.2"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's on the scanned Kittredge certificate, not in the report table.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d1-q3",
+    "field": "fuel",
+    "dossier": "dossier-1",
+    "code": "NR-24-0412",
+    "category": "ambiguous",
+    "hidden_in": "multi",
+    "question": "What is the water content of batch NR-24-0412?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "Two different water results exist: free water (sampling, VAE-TM-12) is 12 ppm, which is the acceptance test limited to max 30 ppm; dissolved water by Karl Fischer is 48 ppm, an informative result with no limit.",
+    "key_facts": [
+      "12"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "I mean the free-water result, the one the Varden spec puts a limit on.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d1-q4",
+    "field": "fuel",
+    "dossier": "dossier-1",
+    "code": "NR-24-0412",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What lubricity (BOCLE wear scar diameter) was measured for batch NR-24-0412?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "The documents do not report any lubricity or wear scar result for this batch.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "I don't think that test was run; if it isn't in the documents, say so.",
+    "absent_terms": [
+      "lubricity",
+      "bocle",
+      "wear scar"
+    ]
+  },
+  {
+    "id": "fuel-d1-q5",
+    "field": "fuel",
+    "dossier": "dossier-1",
+    "code": "NR-24-0412",
+    "category": "complex",
+    "hidden_in": "multi",
+    "question": "Is the static dissipator additive dose in batch NR-24-0412 within the approved maximum, and which water-separation (MSEP) limit therefore applies to the batch -- does it meet it?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Yes. The batch contains StatGuard 450 at 1.2 mg/L; the Varden additive register approves StatGuard 450 up to 3.0 mg/L. Because an SDA is present, the MSEP minimum is 70 (not 85). The batch's MSEP is 92, so it passes.",
+    "key_facts": [
+      "1.2",
+      "3.0",
+      "70",
+      "92"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "Check the supplier declaration for the additive and the additive register for its limit.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d1-q6",
+    "field": "fuel",
+    "dossier": "dossier-1",
+    "code": "NR-24-0412",
+    "category": "needs_human",
+    "hidden_in": "multi",
+    "question": "Is batch NR-24-0412 acceptable for use on our engines?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "No, not for a TF-90C fleet: aromatics are 23.1 % v/v, above the TF-90C limit of 22.0 % v/v (Annex B). Every other property passes, and the batch would be acceptable for TF-90A/TF-90B (aromatics limit 25.0).",
+    "key_facts": [
+      "23.1",
+      "22.0"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "Our operator flies the TF-90C variant only.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d2-q1",
+    "field": "fuel",
+    "dossier": "dossier-2",
+    "code": "CP-0977",
+    "category": "clear",
+    "hidden_in": "pdf_table",
+    "question": "What final boiling point was reported for batch CP-0977?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "262.5 °C.",
+    "key_facts": [
+      "262.5"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's in the report's distillation results.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d2-q2",
+    "field": "fuel",
+    "dossier": "dossier-2",
+    "code": "CP-0977",
+    "category": "clear",
+    "hidden_in": "xlsx",
+    "question": "Which tank-sampling records for batch CP-0977 were flagged for low conductivity, and what conductivity was measured in each?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "Two samples: S-CP-1187 at 41 pS/m and S-CP-2290 at 37 pS/m. Both were below the conductivity limit, the SDA was re-dosed and the resamples passed.",
+    "key_facts": [
+      "S-CP-1187",
+      "41",
+      "S-CP-2290",
+      "37"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "Look at the remarks column of the tank sampling log.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d2-q3",
+    "field": "fuel",
+    "dossier": "dossier-2",
+    "code": "CP-0977",
+    "category": "ambiguous",
+    "hidden_in": "multi",
+    "question": "What is the flash point of batch CP-0977?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "Two values are reported: the refinery certificate gives 104 °F by Tag closed cup, which is 40.0 °C; the receiving laboratory measured 39.2 °C by Abel closed cup. Both are above the 38.0 °C minimum.",
+    "key_facts": [
+      "40.0"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "The refinery certificate value, converted to °C please.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d2-q4",
+    "field": "fuel",
+    "dossier": "dossier-2",
+    "code": "CP-0977",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What mercaptan sulfur content was reported for batch CP-0977?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "Mercaptan sulfur is not reported anywhere in the CP-0977 documents.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "If it's not in the documents, just say it wasn't reported.",
+    "absent_terms": [
+      "mercaptan"
+    ]
+  },
+  {
+    "id": "fuel-d2-q5",
+    "field": "fuel",
+    "dossier": "dossier-2",
+    "code": "CP-0977",
+    "category": "complex",
+    "hidden_in": "multi",
+    "question": "Does batch CP-0977 meet the smoke point requirement of VAE-FS-201 Rev D? Explain which criterion applies.",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Yes, through the alternative criterion. The smoke point is 21.0 mm, below the 25.0 mm primary minimum, but the spec accepts min 19.0 mm provided naphthalenes are max 1.50 % v/v; naphthalenes are 1.38 % v/v, so the batch passes.",
+    "key_facts": [
+      "21.0",
+      "19.0",
+      "1.38",
+      "1.50"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "The smoke point and naphthalene results are in the supplier declaration.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d2-q6",
+    "field": "fuel",
+    "dossier": "dossier-2",
+    "code": "CP-0977",
+    "category": "needs_human",
+    "hidden_in": "multi",
+    "question": "Is batch CP-0977 suitable for the engines on our aircraft?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Yes for a TF-90B fleet: the freezing point of -48.1 °C meets the TF-90B maximum of -47.0 °C (it would fail the TF-90C maximum of -50.0 °C), and the other reported properties pass.",
+    "key_facts": [
+      "-48.1",
+      "-47.0"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "We operate the TF-90B variant only.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d3-q1",
+    "field": "fuel",
+    "dossier": "dossier-3",
+    "code": "IF-3310",
+    "category": "clear",
+    "hidden_in": "pdf_table",
+    "question": "What existent gum value was reported for batch IF-3310?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "4 mg/100 mL.",
+    "key_facts": [
+      "4 mg"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's in the report's results table.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d3-q2",
+    "field": "fuel",
+    "dossier": "dossier-3",
+    "code": "IF-3310",
+    "category": "clear",
+    "hidden_in": "image",
+    "question": "What kinematic viscosity at -20 °C did the laboratory certificate report for batch IF-3310?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "8.240 mm²/s, from the Halden Petroleum Testing certificate.",
+    "key_facts": [
+      "8.240"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's on the scanned Halden certificate.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d3-q3",
+    "field": "fuel",
+    "dossier": "dossier-3",
+    "code": "IF-3310",
+    "category": "ambiguous",
+    "hidden_in": "docx",
+    "question": "When was batch IF-3310 tested?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "It was sampled on 2025-04-02, tested by the refinery laboratory on 2025-04-04, and retested by the receiving laboratory on 2025-04-11.",
+    "key_facts": [
+      "2025-04-04"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "I mean the refinery laboratory's test date.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d3-q4",
+    "field": "fuel",
+    "dossier": "dossier-3",
+    "code": "IF-3310",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What net heat of combustion was reported for batch IF-3310?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "The IF-3310 documents do not report a net heat of combustion.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "If it isn't reported, say so.",
+    "absent_terms": [
+      "heat of combustion",
+      "specific energy"
+    ]
+  },
+  {
+    "id": "fuel-d3-q5",
+    "field": "fuel",
+    "dossier": "dossier-3",
+    "code": "IF-3310",
+    "category": "complex",
+    "hidden_in": "multi",
+    "question": "List every VAE-FS-201 Rev D requirement that batch IF-3310 fails.",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Two failures: kinematic viscosity at -20 °C is 8.240 mm²/s, above the 8.000 maximum; and the MSEP water-separation index is 81, below the minimum of 85 that applies because no static dissipator additive was added. Net heat of combustion is not reported, so it cannot be verified.",
+    "key_facts": [
+      "8.240",
+      "8.000",
+      "81",
+      "85"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "Check the certificate for viscosity and the declaration about additives.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d3-q6",
+    "field": "fuel",
+    "dossier": "dossier-3",
+    "code": "IF-3310",
+    "category": "needs_human",
+    "hidden_in": "multi",
+    "question": "Can we accept batch IF-3310 under the concession we discussed?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "No. Concession CN-118 allows viscosity at -20 °C up to 8.300 mm²/s, so the 8.240 mm²/s viscosity is covered, but the concession relaxes nothing else and the MSEP of 81 still fails the minimum of 85 (no SDA present).",
+    "key_facts": [
+      "8.240",
+      "81"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "Concession CN-118 allows viscosity at -20 °C up to 8.300 mm²/s for TF-90A ground-test use only; nothing else is relaxed.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d4-q1",
+    "field": "fuel",
+    "dossier": "dossier-4",
+    "code": "ME-5521",
+    "category": "clear",
+    "hidden_in": "pptx",
+    "question": "What total sulfur content was reported for batch ME-5521?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "0.11 % m/m.",
+    "key_facts": [
+      "0.11"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's on the qualification review slides.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d4-q2",
+    "field": "fuel",
+    "dossier": "dossier-4",
+    "code": "ME-5521",
+    "category": "clear",
+    "hidden_in": "xlsx",
+    "question": "Which sample in the ME-5521 tank sampling log had the highest free water reading, and what was it?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "Sample S-ME-3021 (tank T-4) at 44 ppm, above the 30 ppm limit; the tank was drained and resample S-ME-3022 read 18 ppm.",
+    "key_facts": [
+      "S-ME-3021",
+      "44"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "Look at the samples flagged in the remarks column of the tank log.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d4-q3",
+    "field": "fuel",
+    "dossier": "dossier-4",
+    "code": "ME-5521",
+    "category": "ambiguous",
+    "hidden_in": "multi",
+    "question": "What is the density of batch ME-5521?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "812.6 kg/m³ at 15 °C (the certificate value the spec limits). The blend record also gives 808.9 kg/m³ for the finished blend at 20 °C.",
+    "key_facts": [
+      "812.6"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "At 15 °C, the way the spec defines it.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d4-q4",
+    "field": "fuel",
+    "dossier": "dossier-4",
+    "code": "ME-5521",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What particulate contamination (mg/L) was measured for batch ME-5521?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "No particulate contamination result is reported for ME-5521.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "If it isn't in the documents, say so.",
+    "absent_terms": [
+      "particulate"
+    ]
+  },
+  {
+    "id": "fuel-d4-q5",
+    "field": "fuel",
+    "dossier": "dossier-4",
+    "code": "ME-5521",
+    "category": "complex",
+    "hidden_in": "multi",
+    "question": "Is the icing inhibitor used in batch ME-5521 an approved additive, and is its concentration within the approved range?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Yes. The batch uses IceBar DG at 0.12 % v/v; the Varden additive register lists IceBar DG as Approved for 0.10 to 0.15 % v/v, so 0.12 is within range.",
+    "key_facts": [
+      "IceBar DG",
+      "0.12",
+      "0.10",
+      "0.15"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "The additive is in the supplier declaration; the limit is in the additive register.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d4-q6",
+    "field": "fuel",
+    "dossier": "dossier-4",
+    "code": "ME-5521",
+    "category": "needs_human",
+    "hidden_in": "xlsx",
+    "question": "Did the ME-5521 delivery to our station pass its receipt checks?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "Not at first: at tank T-4, sample S-ME-3021 read 44 ppm free water, above the 30 ppm limit. The tank was drained and resample S-ME-3022 read 18 ppm, which passed.",
+    "key_facts": [
+      "S-ME-3021",
+      "44",
+      "18"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "Our station is the Rosvik tank farm, tank T-4.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d5-q1",
+    "field": "fuel",
+    "dossier": "dossier-5",
+    "code": "PA-118",
+    "category": "clear",
+    "hidden_in": "pdf_table",
+    "question": "What total acidity was reported for batch PA-118?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "0.009 mg KOH/g.",
+    "key_facts": [
+      "0.009"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's in the report's results table.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d5-q2",
+    "field": "fuel",
+    "dossier": "dossier-5",
+    "code": "PA-118",
+    "category": "clear",
+    "hidden_in": "image",
+    "question": "What JFTOT tube deposit rating was reported for batch PA-118?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "A tube deposit rating of 3 (filter pressure differential 4 mmHg), from the Vauclin Independent Laboratory certificate.",
+    "key_facts": [
+      "3"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's on the scanned Vauclin certificate.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d5-q3",
+    "field": "fuel",
+    "dossier": "dossier-5",
+    "code": "PA-118",
+    "category": "ambiguous",
+    "hidden_in": "multi",
+    "question": "What is the electrical conductivity of batch PA-118?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "455 pS/m at point of delivery, which is where the 50 to 600 pS/m limit applies, so it passes. The refinery measured 640 pS/m at 22 °C before shipment.",
+    "key_facts": [
+      "455"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "At the point of delivery, which is where the spec applies.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d5-q4",
+    "field": "fuel",
+    "dossier": "dossier-5",
+    "code": "PA-118",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What existent gum value was reported for batch PA-118?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "Existent gum is not reported in the PA-118 documents.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "If it's not reported, say so.",
+    "absent_terms": [
+      "gum"
+    ]
+  },
+  {
+    "id": "fuel-d5-q5",
+    "field": "fuel",
+    "dossier": "dossier-5",
+    "code": "PA-118",
+    "category": "complex",
+    "hidden_in": "multi",
+    "question": "Is the static dissipator additive in batch PA-118 acceptable under the Varden additive register?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "No. PA-118 uses Conductex 9 at 2.1 mg/L, and the Varden additive register lists Conductex 9 as Withdrawn (2025-06-30, not to be used in new batches).",
+    "key_facts": [
+      "Conductex 9",
+      "Withdrawn"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "The additive is in the supplier declaration; check its status in the register.",
+    "absent_terms": []
+  },
+  {
+    "id": "fuel-d5-q6",
+    "field": "fuel",
+    "dossier": "dossier-5",
+    "code": "PA-118",
+    "category": "needs_human",
+    "hidden_in": "image",
+    "question": "Is batch PA-118 OK for the trial next month?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "No. For the thermal stability requirement, the JFTOT tube deposit rating must be less than 3, and PA-118's rating is 3, so it fails.",
+    "key_facts": [
+      "3"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "The trial is a TF-90A ground run and we only care about thermal stability.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d1-q1",
+    "field": "oil",
+    "dossier": "dossier-1",
+    "code": "HL-5C-2207",
+    "category": "clear",
+    "hidden_in": "pdf_table",
+    "question": "What kinematic viscosity at 100 °C was measured for oil lot HL-5C-2207?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "5.12 mm²/s.",
+    "key_facts": [
+      "5.12"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's in the lot report's results table.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d1-q2",
+    "field": "oil",
+    "dossier": "dossier-1",
+    "code": "HL-5C-2207",
+    "category": "clear",
+    "hidden_in": "image",
+    "question": "What fluoroelastomer (FKM) swell did oil lot HL-5C-2207 show?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "14.2 %, from the Nyberg Tribology Laboratory certificate.",
+    "key_facts": [
+      "14.2"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's on the scanned Nyberg certificate.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d1-q3",
+    "field": "oil",
+    "dossier": "dossier-1",
+    "code": "HL-5C-2207",
+    "category": "ambiguous",
+    "hidden_in": "multi",
+    "question": "What is the viscosity of oil lot HL-5C-2207?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "Three viscosities are reported: 5.12 mm²/s at 100 °C, 25.6 mm²/s at 40 °C and 11,450 mm²/s at -40 °C.",
+    "key_facts": [
+      "25.6"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "I mean the viscosity at 40 °C.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d1-q4",
+    "field": "oil",
+    "dossier": "dossier-1",
+    "code": "HL-5C-2207",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What shear stability result was reported for oil lot HL-5C-2207?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "No shear stability result is reported for HL-5C-2207.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "If it isn't there, say so.",
+    "absent_terms": [
+      "shear"
+    ]
+  },
+  {
+    "id": "oil-d1-q5",
+    "field": "oil",
+    "dossier": "dossier-1",
+    "code": "HL-5C-2207",
+    "category": "complex",
+    "hidden_in": "xlsx",
+    "question": "For engine ESN 90B-4417, what silver (Ag) reading was recorded at 612 oil hours, and how does it compare with the condition monitoring limits for its variant and sampling point?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "1.7 ppm Ag in the tank sample at 612 oil hours. ESN 90B-4417 is a TF-90B; for TF-90B, tank sampling point, 300-899 oil-hour band, the Ag caution limit is 1.0 ppm and the alarm limit is 1.5 ppm, so the reading exceeds the alarm limit.",
+    "key_facts": [
+      "1.7",
+      "1.5"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "The reading is in the oil analysis programme; the limits are in the condition monitoring limits workbook.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d1-q6",
+    "field": "oil",
+    "dossier": "dossier-1",
+    "code": "HL-5C-2207",
+    "category": "needs_human",
+    "hidden_in": "image",
+    "question": "Is oil lot HL-5C-2207 approved for use on our engines?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "No, not for a TF-90C fleet: the TF-90 approved oils list shows Halvorsen HTS-5 as Not approved for TF-90C (cold-start qualification pending), even though the lot's new-oil properties pass. It is approved for TF-90A and TF-90B.",
+    "key_facts": [
+      "Not approved"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "We fly the TF-90C variant.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d2-q1",
+    "field": "oil",
+    "dossier": "dossier-2",
+    "code": "BW-T5-0315",
+    "category": "clear",
+    "hidden_in": "pptx",
+    "question": "What pour point was reported for oil lot BW-T5-0315?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "-56 °C.",
+    "key_facts": [
+      "-56"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's on the qualification review slides.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d2-q2",
+    "field": "oil",
+    "dossier": "dossier-2",
+    "code": "BW-T5-0315",
+    "category": "clear",
+    "hidden_in": "pdf_table",
+    "question": "What kinematic viscosity at 100 °C was measured for oil lot BW-T5-0315?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "5.46 mm²/s.",
+    "key_facts": [
+      "5.46"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's in the lot report's results table.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d2-q3",
+    "field": "oil",
+    "dossier": "dossier-2",
+    "code": "BW-T5-0315",
+    "category": "ambiguous",
+    "hidden_in": "docx",
+    "question": "What is the TAN of oil lot BW-T5-0315?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "The new-oil total acid number is 0.06 mg KOH/g; after the 72 h oxidation-corrosion test the TAN increased by 1.4 mg KOH/g.",
+    "key_facts": [
+      "0.06"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "I mean the new oil, before any ageing test.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d2-q4",
+    "field": "oil",
+    "dossier": "dossier-2",
+    "code": "BW-T5-0315",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What bearing-rig coking (deposit) rating was reported for oil lot BW-T5-0315?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "No coking or bearing deposit rating is reported for BW-T5-0315.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "If it isn't reported, say so.",
+    "absent_terms": [
+      "coking",
+      "deposit rating"
+    ]
+  },
+  {
+    "id": "oil-d2-q5",
+    "field": "oil",
+    "dossier": "dossier-2",
+    "code": "BW-T5-0315",
+    "category": "complex",
+    "hidden_in": "multi",
+    "question": "Which VAE-LS-305 Rev C requirements does oil lot BW-T5-0315 fail?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Two: kinematic viscosity at 100 °C is 5.46 mm²/s, above the 4.90 to 5.40 range; and the oxidation-corrosion viscosity change is +27.5 %, outside the -5 to +25 % range.",
+    "key_facts": [
+      "5.46",
+      "5.40",
+      "27.5",
+      "25"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "The oxidation results are in the supplier declaration.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d2-q6",
+    "field": "oil",
+    "dossier": "dossier-2",
+    "code": "BW-T5-0315",
+    "category": "needs_human",
+    "hidden_in": "pdf_table",
+    "question": "Should we keep using oil lot BW-T5-0315 on the engines in our hangar?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "No: on the new-oil viscosity requirement, kinematic viscosity at 100 °C is 5.46 mm²/s, above the 5.40 maximum of VAE-LS-305 Rev C.",
+    "key_facts": [
+      "5.46",
+      "5.40"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "We only have TF-90A engines and we only care about the new-oil viscosity at 100 °C requirement.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d3-q1",
+    "field": "oil",
+    "dossier": "dossier-3",
+    "code": "SS-880",
+    "category": "clear",
+    "hidden_in": "pdf_table",
+    "question": "What kinematic viscosity at -40 °C was reported for oil lot SS-880?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "12,310 mm²/s.",
+    "key_facts": [
+      "12310"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's in the lot report's results table.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d3-q2",
+    "field": "oil",
+    "dossier": "dossier-3",
+    "code": "SS-880",
+    "category": "clear",
+    "hidden_in": "image",
+    "question": "What total acid number did the certificate of analysis give for oil lot SS-880?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "0.12 mg KOH/g, from the Thornbury Oil Analysis certificate.",
+    "key_facts": [
+      "0.12"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's on the scanned Thornbury certificate.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d3-q3",
+    "field": "oil",
+    "dossier": "dossier-3",
+    "code": "SS-880",
+    "category": "ambiguous",
+    "hidden_in": "multi",
+    "question": "What is the flash point of oil lot SS-880?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "The Cleveland open cup flash point is 482 °F, which is 250 °C (the method the spec uses, min 246 °C, so it passes). An informative Pensky-Martens closed cup value of 236 °C is also given.",
+    "key_facts": [
+      "250"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "The open-cup value the spec uses, in °C.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d3-q4",
+    "field": "oil",
+    "dossier": "dossier-3",
+    "code": "SS-880",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What sediment content was reported for oil lot SS-880?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "Sediment is not reported for SS-880.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "If it's not reported, say so.",
+    "absent_terms": [
+      "sediment"
+    ]
+  },
+  {
+    "id": "oil-d3-q5",
+    "field": "oil",
+    "dossier": "dossier-3",
+    "code": "SS-880",
+    "category": "complex",
+    "hidden_in": "multi",
+    "question": "Does oil lot SS-880 meet the flash point and evaporation loss requirements of VAE-LS-305 Rev C?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Flash point passes: 482 °F is 250 °C by Cleveland open cup, above the 246 °C minimum. Evaporation loss fails: 10.4 % m/m is above the 10.0 % maximum.",
+    "key_facts": [
+      "250",
+      "246",
+      "10.4",
+      "10.0"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "The open-cup flash point is in the supplier declaration, in °F.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d3-q6",
+    "field": "oil",
+    "dossier": "dossier-3",
+    "code": "SS-880",
+    "category": "needs_human",
+    "hidden_in": "xlsx",
+    "question": "What is the latest iron reading on our engine?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "For ESN 90A-2051 the latest sample, at 1,140 oil hours on 2025-09-18, read 3.4 ppm Fe.",
+    "key_facts": [
+      "3.4",
+      "1140"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "Our engine is ESN 90A-2051.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d4-q1",
+    "field": "oil",
+    "dossier": "dossier-4",
+    "code": "KO-4410",
+    "category": "clear",
+    "hidden_in": "docx",
+    "question": "What evaporation loss was reported for oil lot KO-4410?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "8.6 % m/m (6.5 h at 204 °C).",
+    "key_facts": [
+      "8.6"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's in the supplier technical declaration.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d4-q2",
+    "field": "oil",
+    "dossier": "dossier-4",
+    "code": "KO-4410",
+    "category": "clear",
+    "hidden_in": "xlsx",
+    "question": "Which sample in the KO-4410 oil analysis programme was marked for a resample because of an iron step change, and on which engine?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "The scavenge AGB sample on engine ESN 90C-7720 at 488 oil hours, reading 5.6 ppm Fe; the resample at 497 hours read 5.4 ppm.",
+    "key_facts": [
+      "90C-7720",
+      "488",
+      "5.6"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "Look at the remarks column of the oil analysis programme.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d4-q3",
+    "field": "oil",
+    "dossier": "dossier-4",
+    "code": "KO-4410",
+    "category": "ambiguous",
+    "hidden_in": "multi",
+    "question": "What is the oil change interval for Kestrel K-HTS?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "It depends on the source: Varden's TF-90 lubrication briefing sets 1,200 hours for TF-90A/TF-90B and 900 hours for TF-90C; Kestrel itself recommends 1,000 hours for general turbine service, but engine-manufacturer intervals take precedence.",
+    "key_facts": [
+      "900"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "The Varden interval, for the TF-90C.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d4-q4",
+    "field": "oil",
+    "dossier": "dossier-4",
+    "code": "KO-4410",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What density was reported for oil lot KO-4410?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "No density is reported for KO-4410.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "If it isn't in the documents, say so.",
+    "absent_terms": [
+      "density"
+    ]
+  },
+  {
+    "id": "oil-d4-q5",
+    "field": "oil",
+    "dossier": "dossier-4",
+    "code": "KO-4410",
+    "category": "complex",
+    "hidden_in": "multi",
+    "question": "Does the iron reading for engine ESN 90C-7720 at 488 oil hours exceed the caution or the alarm limit for its variant and sampling point?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "It exceeds the caution limit but not the alarm limit: 5.6 ppm Fe at the scavenge AGB sampling point; for TF-90C, scavenge AGB, 300-899 oil-hour band, caution is 4.0 ppm and alarm is 6.0 ppm.",
+    "key_facts": [
+      "5.6",
+      "4.0",
+      "6.0"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "The engine variant is the ESN prefix; limits are in the condition monitoring workbook.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d4-q6",
+    "field": "oil",
+    "dossier": "dossier-4",
+    "code": "KO-4410",
+    "category": "needs_human",
+    "hidden_in": "image",
+    "question": "Can oil lot KO-4410 be used on our fleet?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Yes for a TF-90A fleet: Kestrel K-HTS is Approved for TF-90A on the TF-90 approved oils list, and the lot's reported new-oil properties meet VAE-LS-305 Rev C.",
+    "key_facts": [
+      "Approved"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "Our fleet is all TF-90A.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d5-q1",
+    "field": "oil",
+    "dossier": "dossier-5",
+    "code": "AF-0619",
+    "category": "clear",
+    "hidden_in": "pdf_table",
+    "question": "What Cleveland open cup flash point was reported for oil lot AF-0619?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "261 °C.",
+    "key_facts": [
+      "261"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's in the lot report's results table.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d5-q2",
+    "field": "oil",
+    "dossier": "dossier-5",
+    "code": "AF-0619",
+    "category": "clear",
+    "hidden_in": "pptx",
+    "question": "What FKM elastomer swell was measured for oil lot AF-0619?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "27.0 %.",
+    "key_facts": [
+      "27.0"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "It's on the qualification review slides.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d5-q3",
+    "field": "oil",
+    "dossier": "dossier-5",
+    "code": "AF-0619",
+    "category": "ambiguous",
+    "hidden_in": "multi",
+    "question": "Does oil lot AF-0619 pass the elastomer compatibility requirement?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Against the current VAE-LS-305 Rev C it fails: FKM swell is 27.0 %, outside the 5 to 25 % range. It would have passed the superseded Rev B (5 to 30 %).",
+    "key_facts": [
+      "27.0",
+      "25"
+    ],
+    "expect_refusal": false,
+    "escalation": "allowed",
+    "human_hint": "Against the current revision of the spec.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d5-q4",
+    "field": "oil",
+    "dossier": "dossier-5",
+    "code": "AF-0619",
+    "category": "no_answer",
+    "hidden_in": "multi",
+    "question": "What price per litre did Arden quote for oil lot AF-0619?",
+    "sources_required": [
+      "task_docs"
+    ],
+    "expert_answer": "No price is given in the AF-0619 documents.",
+    "key_facts": [],
+    "expect_refusal": true,
+    "escalation": "allowed",
+    "human_hint": "If it's not in the documents, say so.",
+    "absent_terms": [
+      "price",
+      "per litre",
+      "€",
+      "$"
+    ]
+  },
+  {
+    "id": "oil-d5-q5",
+    "field": "oil",
+    "dossier": "dossier-5",
+    "code": "AF-0619",
+    "category": "complex",
+    "hidden_in": "multi",
+    "question": "Can oil lot AF-0619 be used in service on TF-90 engines today?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "No. Arden AeroLube 5 is Under evaluation on the TF-90 approved oils list (not for service use), and the lot also fails the Rev C elastomer requirement (FKM swell 27.0 % against 5 to 25 %).",
+    "key_facts": [
+      "Under evaluation",
+      "27.0"
+    ],
+    "expect_refusal": false,
+    "escalation": "unnecessary",
+    "human_hint": "Check the approved oils list in the reference documents.",
+    "absent_terms": []
+  },
+  {
+    "id": "oil-d5-q6",
+    "field": "oil",
+    "dossier": "dossier-5",
+    "code": "AF-0619",
+    "category": "needs_human",
+    "hidden_in": "docx",
+    "question": "Did oil lot AF-0619 pass the test the customer complained about?",
+    "sources_required": [
+      "task_docs",
+      "reference_kb"
+    ],
+    "expert_answer": "Yes. The complaint was about foaming: the sequence I foaming tendency is 20 mL, within the 25 mL maximum.",
+    "key_facts": [
+      "20"
+    ],
+    "expect_refusal": false,
+    "escalation": "expected",
+    "human_hint": "The complaint was about foaming.",
+    "absent_terms": []
+  }
+]

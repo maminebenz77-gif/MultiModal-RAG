@@ -42,6 +42,7 @@ dependencies = [
     "langgraph>=1.2.12",
     "langgraph-checkpoint-sqlite>=3.1.1",
     "streamlit-autorefresh>=1.0.1",
+    "pydantic-ai-slim[openai]>=2.31.1",
 ]
 
 [project.scripts]
@@ -56,6 +57,7 @@ dev = [
     "mypy>=2.3.0",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
+    "reportlab>=5.1.0",
     "ruff>=0.15.21",
 ]
 
@@ -91,5 +93,5 @@ warn_return_any = true
 
 # Third-party libs below ship no (or incomplete) type stubs.
 [[tool.mypy.overrides]]
-module = ["litellm.*", "sentence_transformers.*", "openpyxl.*"]
+module = ["litellm.*", "sentence_transformers.*", "openpyxl.*", "reportlab.*"]
 ignore_missing_imports = true
