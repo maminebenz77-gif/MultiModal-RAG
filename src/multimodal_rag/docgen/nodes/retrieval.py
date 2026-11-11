@@ -13,6 +13,7 @@ state.sources down to one question's `sources_required` and call this.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import PurePath
 
 from ...retrieval.retriever import Retriever
 from ...retrieval.schema import RetrievalMethod
@@ -64,4 +65,17 @@ def format_chunks(chunks: list[RetrievedChunk]) -> str:
     "reference" evidence are both visible and distinguishable to the
     model, in exactly one place rather than two slightly different
     copies."""
-    return "\n\n".join(f"[{chunk.source_role}] {chunk.chunk.text}" for chunk in chunks)
+    return "\n\n".join(f"[{chunk_label(chunk)}] {chunk.chunk.text}" for chunk in chunks)
+
+
+def chunk_label(chunk: RetrievedChunk) -> str:
+    """"task_docs | report.pdf, p.12" -- the file name tells the model WHICH
+    document a passage came from (the supplier's report vs. an independent
+    certificate), which a bare source role can't."""
+    result = chunk.chunk
+    where = PurePath(result.source).name
+    if result.pages:
+        where += f", p.{min(result.pages)}"
+    elif result.slides:
+        where += f", slide {min(result.slides)}"
+    return f"{chunk.source_role} | {where}"

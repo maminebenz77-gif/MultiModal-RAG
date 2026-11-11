@@ -493,6 +493,13 @@ class ElasticsearchStore(KeywordStore):
             query={"term": {"doc_id": doc_id}},
             script={"source": script_source, "params": fields},
             refresh=True,
+            # The default batch is 1,000 documents, each with its full
+            # `elements` snapshot (a spreadsheet's 30-row tables, a scanned
+            # image's base64) -- for one large workbook that tripped the
+            # parent circuit breaker on a 512 MB heap ("Data too large, data
+            # for [fetch source]"). Small batches keep memory flat; the call
+            # is just more round trips.
+            scroll_size=50,
         )
 
     def list_chunk_ids(self) -> list[str]:
@@ -516,6 +523,29 @@ class ElasticsearchStore(KeywordStore):
             chunk_ids.extend(hit["_source"]["chunk_id"] for hit in hits)
             search_after = hits[-1]["sort"]
         return chunk_ids
+
+    def scan_chunks(
+        self, search_filter: SearchFilter | None, fields: list[str]
+    ) -> list[dict[str, Any]]:
+        if not self._client.indices.exists(index=self._alias):
+            return []
+        rows: list[dict[str, Any]] = []
+        search_after = None
+        while True:
+            response = self._client.search(
+                index=self._alias,
+                query={"bool": {"filter": _filter_clauses(search_filter)}},
+                size=500,
+                sort=[{"chunk_id": "asc"}],
+                source_includes=fields,
+                search_after=search_after,
+            )
+            hits = response["hits"]["hits"]
+            if not hits:
+                break
+            rows.extend(hit["_source"] for hit in hits)
+            search_after = hits[-1]["sort"]
+        return rows
 
     # -------------------------------------------------------- keyword role
 

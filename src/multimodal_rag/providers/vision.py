@@ -10,10 +10,17 @@ from ..image_utils import downscale_image
 from ..tracing import record_generation_result, traced_generation
 from .base import VisionProvider
 
+# The transcription clause matters more than the description: a scanned
+# certificate or a pasted-in table is often the ONLY place a value lives,
+# and a 1-3 sentence summary ("a lab certificate listing test results")
+# silently drops every number in it -- found by the agent-comparison
+# eval's answerability audit, where image-only values were unfindable.
 _DEFAULT_PROMPT = (
-    "Describe this image factually and concisely, in 1-3 sentences, for "
-    "someone who cannot see it. If it's a chart or diagram, describe its "
-    "type and what it shows."
+    "Describe this image factually for someone who cannot see it. If it's a "
+    "chart or diagram, describe its type and what it shows. If it contains "
+    "text, a table, or a form (for example a scanned certificate), also "
+    "transcribe ALL of its text, numbers and units exactly as written, one "
+    "table row per line."
 )
 
 _DEFAULT_MAX_DIMENSION = 1024

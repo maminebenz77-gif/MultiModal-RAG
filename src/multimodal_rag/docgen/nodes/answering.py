@@ -25,6 +25,9 @@ or how a failure gets handled.
 
 from __future__ import annotations
 
+import json
+import re
+from dataclasses import dataclass
 from typing import Any, Literal
 
 from ...providers.base import LLMProvider
@@ -39,6 +42,8 @@ is the real, per-run value route_after_validation reads -- see docgen/graph.py).
 LangGraph's own per-node retry_policy (docgen/graph.py), which is for a genuinely transient
 failure (a dropped connection), not a node succeeding and deliberately judging the result
 invalid, or a persistent failure that already survived those automatic attempts."""
+
+_JSON_OBJECT_RE = re.compile(r"\{.*\}", re.DOTALL)
 
 _ANSWER_PROMPT_NAME = "docgen_answer_prompt"
 
@@ -159,6 +164,89 @@ def formulate_query(
         query = llm.generate([{"role": "user", "content": prompt}]).strip()
         update_span_output(span, query)
     return query
+
+
+_SEARCH_PLAN_PROMPT_NAME = "docgen_search_plan_prompt"
+
+_SEARCH_PLAN_PROMPT = """## ROLE
+You plan ONE search of a document retrieval system for a QUESTION.
+
+## TASK
+1. Resolve any pronouns or references in the QUESTION using the PRIOR QUESTIONS AND ANSWERS.
+2. Write a short search query with the concrete terms someone would search for.
+3. Using the CORPUS OUTLINE (each document's doc_id, name, type, sections and table columns), \
+choose the doc_ids of the documents most likely to contain the answer, or an empty list to \
+search everything. Narrow only when the outline makes the right documents clear.
+{{prior_qa}}{{history}}
+## CORPUS OUTLINE
+{{outline}}
+
+## QUESTION
+{{question}}
+
+## OUTPUT FORMAT
+Respond with EXACTLY one JSON object, nothing else:
+{"query": "<search query>", "doc_ids": ["<doc_id>", ...]}"""
+
+
+@dataclass(frozen=True)
+class SearchPlan:
+    query: str
+    doc_ids: list[str] | None
+
+
+def _parse_search_plan(raw: str) -> SearchPlan:
+    """Fail-soft: a reply that isn't the JSON asked for is used whole as the
+    query, unscoped -- the same thing the plain formulate_query would have
+    produced, so a formatting slip costs scoping, never the search."""
+    match = _JSON_OBJECT_RE.search(raw)
+    if match:
+        try:
+            parsed = json.loads(match.group(0))
+        except json.JSONDecodeError:
+            parsed = None
+        if isinstance(parsed, dict) and isinstance(parsed.get("query"), str):
+            ids = parsed.get("doc_ids")
+            doc_ids = [str(i) for i in ids] if isinstance(ids, list) and ids else None
+            return SearchPlan(parsed["query"].strip(), doc_ids)
+    return SearchPlan(raw.strip(), None)
+
+
+def formulate_search(
+    question: str,
+    prior_qa: list[tuple[str, str]],
+    attempts: list[Attempt] | None,
+    human_guidance: str | None,
+    outline: str | None,
+    llm: LLMProvider | None = None,
+) -> SearchPlan:
+    """formulate_query plus document scoping: with a corpus outline, the
+    model also picks which documents to search (inspect_corpus's fixed-step
+    equivalent for this graph -- the outline is always given, rather than
+    the model choosing whether to look). Without an outline it is exactly
+    formulate_query."""
+    if not outline:
+        return SearchPlan(formulate_query(question, prior_qa, attempts, human_guidance, llm), None)
+    llm = llm or get_llm()
+    prior_qa_section = (
+        _PRIOR_QA_SECTION.format(pairs=_format_prior_qa(prior_qa)) if prior_qa else ""
+    )
+    guidance_section = _GUIDANCE_SECTION.format(guidance=human_guidance) if human_guidance else ""
+    history_section = (
+        _RETRY_SECTION.format(attempts=_format_attempts(attempts)) if attempts else ""
+    )
+    prompt = get_rendered_prompt(
+        _SEARCH_PLAN_PROMPT_NAME,
+        _SEARCH_PLAN_PROMPT,
+        prior_qa=prior_qa_section,
+        history=guidance_section + history_section,
+        outline=outline,
+        question=question,
+    )
+    with traced_span("docgen_formulate_search", as_type="generation", input=prompt) as span:
+        raw = llm.generate([{"role": "user", "content": prompt}])
+        update_span_output(span, raw)
+    return _parse_search_plan(raw)
 
 
 def _format_prior_qa(prior_qa: list[tuple[str, str]]) -> str:

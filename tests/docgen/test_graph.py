@@ -162,7 +162,11 @@ def test_graph_pauses_for_a_human_after_exhausting_retries(
 ) -> None:
     source = _ingest_task_docs(stack, tmp_path)
     rejection = '{"valid": false, "reason": "Still not grounded."}'
-    llm = _ScriptedLLM(["a search query", "a bad answer", rejection] * 3)
+    note = (
+        '{"what_i_searched": "latency", "what_i_found": "a benchmark table", '
+        '"why_not_enough": "no hosted API row", "question_for_human": "Which deployment?"}'
+    )
+    llm = _ScriptedLLM(["a search query", "a bad answer", rejection] * 3 + [note])
     graph = build_graph(stack, llm=llm)
 
     result = graph.invoke(_initial_state(source))
@@ -179,7 +183,10 @@ def test_graph_pauses_for_a_human_after_exhausting_retries(
     assert result["__interrupt__"][0].value["question"] == (
         "What was the hosted API's average latency?"
     )
-    assert result["usage"]["llm_calls"] == 9  # three full cycles of 3 calls each
+    # The pause carries a message written for the human, not just raw chunks.
+    assert result["__interrupt__"][0].value["message"]["question_for_human"] == "Which deployment?"
+    # three full cycles of 3 calls each, plus the escalation note
+    assert result["usage"]["llm_calls"] == 10
 
 
 def test_graph_pauses_for_a_human_instead_of_crashing_on_a_persistent_technical_failure(
@@ -194,6 +201,11 @@ def test_graph_pauses_for_a_human_instead_of_crashing_on_a_persistent_technical_
     assert len(result["current"]["attempts"]) == 3
     assert all("Technical failure" in a["reason"] for a in result["current"]["attempts"])
     assert "__interrupt__" in result
+    # The note's own LLM call failed too -- the human still gets the
+    # deterministic four-part fallback, never nothing.
+    assert result["__interrupt__"][0].value["message"]["why_not_enough"].startswith(
+        "Technical failure"
+    )
     # _FailingLLM raises before ever returning -- no call is counted as
     # having actually happened, the same way a real provider call that
     # errors before a response comes back typically isn't billed.

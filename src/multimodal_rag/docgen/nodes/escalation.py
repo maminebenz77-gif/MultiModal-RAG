@@ -24,12 +24,93 @@ responded.
 
 from __future__ import annotations
 
+import json
+import re
 from typing import Any, Literal, TypedDict
 
 from langgraph.types import interrupt
 
-from ..state import DocGenState
+from ...providers.base import LLMProvider
+from ...tracing import get_rendered_prompt, traced_span, update_span_output
+from ..state import DocGenState, EscalationNote, InProgress
 from .answering import question_by_id, record_answer
+from .retrieval import chunk_label
+
+_JSON_OBJECT_RE = re.compile(r"\{.*\}", re.DOTALL)
+
+_NOTE_PROMPT_NAME = "docgen_escalation_note_prompt"
+
+_NOTE_PROMPT = """## ROLE
+You write a short message to a human expert, because an automated assistant could not answer a \
+QUESTION from the documents after several attempts. The expert has not seen any of the work so far.
+
+## TASK
+Using the ATTEMPTS (each search query, the draft answer, and why it was rejected) and the \
+EVIDENCE retrieved, explain in plain language:
+- what_i_searched: which searches/documents were tried;
+- what_i_found: the most relevant things actually found (quote values and document names);
+- why_not_enough: why that does not answer the question (missing value, ambiguity, a fact only \
+the requester knows, conflicting sources, ...);
+- question_for_human: ONE specific question whose answer would unblock it.
+
+## OUTPUT FORMAT
+Respond with EXACTLY one JSON object, nothing else:
+{"what_i_searched": "...", "what_i_found": "...", "why_not_enough": "...", \
+"question_for_human": "..."}
+
+## QUESTION
+{{question}}
+
+## ATTEMPTS
+{{attempts}}
+
+## EVIDENCE
+{{evidence}}"""
+
+
+def fallback_note(question: str, current: InProgress) -> EscalationNote:
+    """Deterministic note used when the LLM-written one fails -- still the
+    four parts, assembled from the attempt history, so a human always gets
+    a message rather than a raw dump."""
+    attempts = current["attempts"]
+    return {
+        "what_i_searched": "; ".join(a["query"] for a in attempts if a["query"]) or "nothing yet",
+        "what_i_found": ", ".join(sorted({chunk_label(c) for c in current["chunks"]}))
+        or "no relevant passages",
+        "why_not_enough": attempts[-1]["reason"] if attempts else "no answer could be validated",
+        "question_for_human": f"Can you point me to where this is answered: {question}",
+    }
+
+
+def write_escalation_note(
+    question: str, current: InProgress, llm: LLMProvider
+) -> tuple[EscalationNote, bool]:
+    """Returns (note, whether a response actually came back) -- the second
+    value is for docgen/graph.py's usage counter, which only counts calls
+    that returned, the same rule every other LLM node follows."""
+    attempts = "\n".join(
+        f"- query {a['query']!r} -> answer {a['answer']!r} -> rejected: {a['reason']}"
+        for a in current["attempts"]
+    ) or "- (none)"
+    chunks = current["chunks"] or [c for a in current["attempts"] for c in a["chunks"]]
+    evidence = "\n\n".join(f"[{chunk_label(c)}] {c.chunk.text[:700]}" for c in chunks[:8])
+    prompt = get_rendered_prompt(_NOTE_PROMPT_NAME, _NOTE_PROMPT, question=question,
+                                 attempts=attempts, evidence=evidence or "(none)")
+    try:
+        with traced_span("docgen_escalation_note", as_type="generation", input=prompt) as span:
+            raw = llm.generate([{"role": "user", "content": prompt}])
+            update_span_output(span, raw)
+    except Exception:
+        return fallback_note(question, current), False
+    try:
+        match = _JSON_OBJECT_RE.search(raw)
+        parsed = json.loads(match.group(0)) if match else None
+        keys = ("what_i_searched", "what_i_found", "why_not_enough", "question_for_human")
+        if isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) for k in keys):
+            return {k: parsed[k] for k in keys}, True  # type: ignore[return-value]
+    except json.JSONDecodeError:
+        pass
+    return fallback_note(question, current), True
 
 
 class HumanResponse(TypedDict):
@@ -46,7 +127,9 @@ def ask_human(state: DocGenState) -> dict[str, Any]:
     question = question_by_id(state["questions"], current["question_id"])
     payload: dict[str, Any] = {
         "kind": "ask_human",
+        "question_id": question["id"],
         "question": question["text"],
+        "message": current.get("escalation") or fallback_note(question["text"], current),
         "chunks": current["chunks"],
         "attempts": current["attempts"],
     }

@@ -11,7 +11,7 @@ reducer before any real node exists to show that it actually does.
 
 from __future__ import annotations
 
-from typing import Literal, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 from .nodes.retrieval import RetrievedChunk
 from .sources import SourceRole, SourceSpec
@@ -26,6 +26,19 @@ class Attempt(TypedDict):
     chunks: list[RetrievedChunk]
     answer: str
     reason: str
+
+
+class EscalationNote(TypedDict):
+    """What a human sees when a question is escalated to them -- written for
+    a person who hasn't followed the run: what was searched, what was found,
+    why that wasn't enough, and the one thing they're being asked. The same
+    four-part shape in every variant (docgen/agents/models.py mirrors it), so
+    the comparison can score message quality on equal terms."""
+
+    what_i_searched: str
+    what_i_found: str
+    why_not_enough: str
+    question_for_human: str
 
 
 class Question(TypedDict):
@@ -118,6 +131,14 @@ class InProgress(TypedDict):
     whatever retries follow, cleared only when a fresh InProgress is
     opened for a different question."""
 
+    doc_ids: NotRequired[list[str] | None]
+    """Which documents the last search was narrowed to (chosen alongside the
+    query from the corpus outline) -- None or absent means the whole source."""
+
+    escalation: NotRequired[EscalationNote]
+    """Written by the escalate node right before ask_human pauses -- see
+    nodes/escalation.py."""
+
 
 class DocGenState(TypedDict):
     sources: list[SourceSpec]
@@ -136,3 +157,9 @@ class DocGenState(TypedDict):
     """Set once by generate_document, the last node -- None for the
     whole rest of the run, including every paused interrupt before
     it."""
+
+    corpus_outline: NotRequired[str]
+    """inspect_corpus's description of every source's documents (names,
+    types, sections, table columns), computed once per run -- see
+    docgen/corpus.py. NotRequired so states built before this existed
+    (old checkpoints, tests) stay valid."""

@@ -80,9 +80,10 @@ from langgraph.types import RetryPolicy
 
 from ..providers.base import LLMProvider
 from ..providers.factory import get_llm
+from .node_tracing import traced_node
 from .nodes.answering import (
     escalate,
-    formulate_query,
+    formulate_search,
     generate_answer_text,
     prior_qa_pairs,
     question_by_id,
@@ -100,13 +101,13 @@ from .nodes.configuration import (
     reformulate_for_confirmation,
     route_after_confirmation,
 )
-from .nodes.escalation import ask_human
+from .nodes.escalation import ask_human, write_escalation_note
 from .nodes.export import DEFAULT_OUTPUT_DIR, generate_document
 from .nodes.harmonize import HarmonizeParseError, harmonize_answers_text
-from .nodes.retrieval import retrieve_for_question
 from .nodes.review import human_review, route_after_review
 from .stack import DocgenStack
 from .state import Attempt, DocGenState
+from .tools import DocgenTools
 from .validation import validate_answer
 
 _TRANSIENT_RETRY = RetryPolicy(max_attempts=3)
@@ -121,8 +122,33 @@ def build_graph(
     llm: LLMProvider | None = None,
     checkpointer: BaseCheckpointSaver | None = None,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
+    tools: DocgenTools | None = None,
 ) -> CompiledStateGraph:
     llm = llm or get_llm()
+    # The same inspect/search implementation the Pydantic AI agents wrap as
+    # tools (docgen/tools.py) -- here called as fixed graph steps.
+    tools = tools or DocgenTools(stack.retriever, stack.keyword_store)
+
+    def inspect_corpus_node(state: DocGenState) -> dict[str, Any]:
+        # Once per run, before the first question: the outline then rides
+        # along in state for every formulate_search call.
+        if state.get("corpus_outline"):
+            return {}
+        return {"corpus_outline": tools.inspect_corpus(state["sources"])}
+
+    def escalate_node(state: DocGenState) -> dict[str, Any]:
+        update = escalate(state)
+        current = state["current"]
+        assert current is not None
+        question = question_by_id(state["questions"], current["question_id"])
+        # Written HERE, not in ask_human: ask_human re-runs from its top on
+        # every resume, and an LLM call there would repeat on each one.
+        note, called = write_escalation_note(question["text"], current, llm)
+        return {
+            **update,
+            "current": {**current, "escalation": note},
+            "usage": {"llm_calls": state["usage"]["llm_calls"] + (1 if called else 0)},
+        }
 
     def interpret_request_node(state: DocGenState) -> dict[str, Any]:
         available_sources = sorted({source.role for source in state["sources"]})
@@ -170,16 +196,18 @@ def build_graph(
         question = question_by_id(state["questions"], current["question_id"])
         calls = 0
         try:
-            query = formulate_query(
+            plan = formulate_search(
                 question["text"],
                 prior_qa_pairs(state),
                 current["attempts"],
                 current["human_guidance"],
+                state.get("corpus_outline"),
                 llm,
             )
+            query = plan.query
             calls += 1
             sources = [s for s in state["sources"] if s.role in question["sources_required"]]
-            chunks = retrieve_for_question(query, sources, stack.retriever)
+            chunks = tools.search_sources(query, sources, plan.doc_ids, question["id"])
             answer = generate_answer_text(
                 question["text"], chunks, current["attempts"], current["human_guidance"], llm
             )
@@ -205,6 +233,7 @@ def build_graph(
                 "query": query,
                 "chunks": chunks,
                 "answer": answer,
+                "doc_ids": plan.doc_ids,
                 "valid": None,  # a fresh attempt, not yet judged -- clears any stale
                 # False left over from the cycle that just got retried.
             },
@@ -263,22 +292,48 @@ def build_graph(
         return {"output_path": str(path)}
 
     builder = StateGraph(DocGenState)
-    builder.add_node("interpret_request", interpret_request_node, retry_policy=_TRANSIENT_RETRY)
-    builder.add_node("reformulate_for_confirmation", reformulate_for_confirmation)
-    builder.add_node("freeze_configuration", freeze_configuration)
-    builder.add_node("select_next_question", select_next_question)
-    builder.add_node("attempt_answer", attempt_answer_node, retry_policy=_TRANSIENT_RETRY)
-    builder.add_node("validate_answer", validate_node, retry_policy=_TRANSIENT_RETRY)
-    builder.add_node("escalate", escalate)
-    builder.add_node("ask_human", ask_human)
-    builder.add_node("harmonize_answers", harmonize_node, retry_policy=_TRANSIENT_RETRY)
-    builder.add_node("human_review", human_review)
-    builder.add_node("generate_document", generate_document_node)
+    builder.add_node(
+        "interpret_request",
+        traced_node("interpret_request", interpret_request_node),
+        retry_policy=_TRANSIENT_RETRY,
+    )
+    builder.add_node(
+        "reformulate_for_confirmation",
+        traced_node("reformulate_for_confirmation", reformulate_for_confirmation),
+    )
+    builder.add_node(
+        "freeze_configuration", traced_node("freeze_configuration", freeze_configuration)
+    )
+    builder.add_node("inspect_corpus", traced_node("inspect_corpus", inspect_corpus_node))
+    builder.add_node(
+        "select_next_question", traced_node("select_next_question", select_next_question)
+    )
+    builder.add_node(
+        "attempt_answer",
+        traced_node("attempt_answer", attempt_answer_node),
+        retry_policy=_TRANSIENT_RETRY,
+    )
+    builder.add_node(
+        "validate_answer",
+        traced_node("validate_answer", validate_node),
+        retry_policy=_TRANSIENT_RETRY,
+    )
+    builder.add_node(
+        "escalate", traced_node("escalate", escalate_node), retry_policy=_TRANSIENT_RETRY
+    )
+    builder.add_node("ask_human", traced_node("ask_human", ask_human))
+    builder.add_node(
+        "harmonize_answers",
+        traced_node("harmonize_answers", harmonize_node),
+        retry_policy=_TRANSIENT_RETRY,
+    )
+    builder.add_node("human_review", traced_node("human_review", human_review))
+    builder.add_node("generate_document", traced_node("generate_document", generate_document_node))
 
     builder.add_conditional_edges(
         START,
         _route_at_start,
-        {"configure": "interpret_request", "answer": "select_next_question"},
+        {"configure": "interpret_request", "answer": "inspect_corpus"},
     )
     builder.add_edge("interpret_request", "reformulate_for_confirmation")
     builder.add_conditional_edges(
@@ -286,7 +341,8 @@ def build_graph(
         route_after_confirmation,
         {"frozen": "freeze_configuration", "revise": "interpret_request"},
     )
-    builder.add_edge("freeze_configuration", "select_next_question")
+    builder.add_edge("freeze_configuration", "inspect_corpus")
+    builder.add_edge("inspect_corpus", "select_next_question")
     builder.add_conditional_edges(
         "select_next_question",
         route_after_select,

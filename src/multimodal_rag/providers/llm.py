@@ -7,6 +7,7 @@ from typing import Any
 
 import litellm
 
+from .. import usage_meter
 from ..tracing import record_generation_result, traced_generation
 from .base import LLMProvider
 from .schema import TokenChunk, ToolCall, ToolCallsChunk, ToolResponse
@@ -20,6 +21,13 @@ def _ensure_current_event_loop() -> asyncio.AbstractEventLoop | None:
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
         return loop
+
+
+def _meter(response: Any, messages: list[dict[str, Any]]) -> None:
+    usage = getattr(response, "usage", None)
+    if usage is not None:
+        text = "\n".join(str(m.get("content") or "") for m in messages)
+        usage_meter.record(usage.prompt_tokens, usage.completion_tokens, text)
 
 
 class LiteLLMProvider(LLMProvider):
@@ -51,6 +59,7 @@ class LiteLLMProvider(LLMProvider):
                 )
                 content = response.choices[0].message.content or ""
                 record_generation_result(generation, response, content)
+                _meter(response, messages)
         finally:
             if owned_loop is not None:
                 owned_loop.close()
@@ -93,6 +102,7 @@ class LiteLLMProvider(LLMProvider):
                 record_generation_result(
                     generation, response, result.model_dump(mode="json")
                 )
+                _meter(response, messages)
         finally:
             if owned_loop is not None:
                 owned_loop.close()

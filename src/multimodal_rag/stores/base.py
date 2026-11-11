@@ -214,6 +214,19 @@ class KeywordStore(ABC):
         """All chunk_ids currently in the index. Used for cross-store
         consistency checks (see stores.indexer.HybridIndexer)."""
 
+    def scan_chunks(
+        self, search_filter: SearchFilter | None, fields: list[str]
+    ) -> list[dict[str, Any]]:
+        """Every chunk matching `search_filter` (parents included), with only
+        `fields` of each returned -- a full read, not a ranked search. Used
+        to describe a corpus's STRUCTURE (docgen/corpus.py's inspect_corpus)
+        rather than to answer a query.
+
+        Not abstract: only a backend that can enumerate cheaply needs it,
+        and test fakes that never inspect a corpus shouldn't have to
+        implement it."""
+        raise NotImplementedError(f"{type(self).__name__} does not support scan_chunks()")
+
     @abstractmethod
     def ensure_ready(self) -> None:
         """Idempotently make sure the index exists: creates it if not,

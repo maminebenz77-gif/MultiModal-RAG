@@ -198,6 +198,9 @@ def test_escalation_can_reformulate_instead_of_answering_directly(
     accepted = '{"valid": true, "reason": "Matches the context now."}'
     llm = _ScriptedLLM(
         ["a search query", "a bad answer", rejection] * 3
+        # escalate writes the human-facing note before ask_human pauses
+        + ['{"what_i_searched": "a", "what_i_found": "b", "why_not_enough": "c", '
+           '"question_for_human": "d"}']
         + ["a human-steered search query", "120ms on average.", accepted]
     )
     config = {"configurable": {"thread_id": "test-thread"}}

@@ -76,8 +76,10 @@ def test_validate_answer_labels_each_chunk_with_its_source_role_in_the_prompt() 
     validate_answer("q", "a", chunks, llm=llm)
 
     prompt = llm.calls[0][0]["content"]
-    assert "[task_docs] Task content." in prompt
-    assert "[reference_kb] Reference content." in prompt
+    # The label also names the file the passage came from (format_chunks'
+    # chunk_label), so the model can tell a supplier report from a certificate.
+    assert "[task_docs | doc.md] Task content." in prompt
+    assert "[reference_kb | doc.md] Reference content." in prompt
 
 
 def test_validate_answer_raises_on_malformed_judge_output() -> None:
