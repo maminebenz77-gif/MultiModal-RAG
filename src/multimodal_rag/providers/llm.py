@@ -23,6 +23,12 @@ def _ensure_current_event_loop() -> asyncio.AbstractEventLoop | None:
         return loop
 
 
+REQUEST_TIMEOUT_SECONDS = 90
+"""Per-request bound for non-streaming completions (litellm's default is
+600 s). A response that never arrives should fail and be retried, not stall
+the caller for ten minutes per attempt."""
+
+
 def _meter(response: Any, messages: list[dict[str, Any]]) -> None:
     usage = getattr(response, "usage", None)
     if usage is not None:
@@ -56,6 +62,8 @@ class LiteLLMProvider(LLMProvider):
                     messages=messages,
                     base_url=self._base_url,
                     api_key=self._api_key,
+                    timeout=REQUEST_TIMEOUT_SECONDS,
+                    num_retries=2,
                 )
                 content = response.choices[0].message.content or ""
                 record_generation_result(generation, response, content)
@@ -81,6 +89,8 @@ class LiteLLMProvider(LLMProvider):
                     tools=tools,
                     base_url=self._base_url,
                     api_key=self._api_key,
+                    timeout=REQUEST_TIMEOUT_SECONDS,
+                    num_retries=2,
                 )
                 if tool_choice is not None:
                     kwargs["tool_choice"] = tool_choice

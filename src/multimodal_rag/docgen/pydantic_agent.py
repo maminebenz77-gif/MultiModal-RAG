@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from pydantic_ai import Agent, ModelRetry, RunContext
-from pydantic_ai.exceptions import UnexpectedModelBehavior, UsageLimitExceeded
+from pydantic_ai.exceptions import ModelAPIError, UnexpectedModelBehavior, UsageLimitExceeded
 from pydantic_ai.models import Model
 
 from .agents import DocgenAgents
@@ -116,9 +116,10 @@ def build_orchestrator(model: Model) -> Agent[OrchestratorDeps, str]:
         )
         try:
             result = await d.agents.answerer.run("Answer the question.", deps=deps)
-        except (UnexpectedModelBehavior, UsageLimitExceeded) as exc:
-            # Out of retries: the equivalent of the graph's question ending
-            # escalated-then-skipped -- no validated answer exists.
+        except (UnexpectedModelBehavior, UsageLimitExceeded, ModelAPIError) as exc:
+            # Out of retries (or the API kept failing after its own retries):
+            # the equivalent of the graph's question ending escalated-then-
+            # skipped -- no validated answer exists.
             d.results[question_id] = QuestionResult(
                 question_id,
                 None,

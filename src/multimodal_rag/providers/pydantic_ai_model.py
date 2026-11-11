@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from openai import AsyncOpenAI
 from pydantic_ai.messages import ModelMessage, ModelResponse
 from pydantic_ai.models import ModelRequestParameters
 from pydantic_ai.models.openai import OpenAIChatModel
@@ -22,6 +23,7 @@ from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.settings import ModelSettings
 
 from .. import usage_meter
+from .llm import REQUEST_TIMEOUT_SECONDS
 
 
 class MeteredModel(WrapperModel):
@@ -59,6 +61,10 @@ def build_openai_compatible_model(
     # litellm-style "openai/gpt-4o-mini" names mean nothing to the OpenAI
     # SDK -- strip the routing prefix so .env can stay shared between both.
     name = model_name.split("/", 1)[1] if model_name.startswith("openai/") else model_name
-    return MeteredModel(
-        OpenAIChatModel(name, provider=OpenAIProvider(base_url=base_url, api_key=api_key))
+    # Bounded on purpose: the SDK default is a 600 s timeout with 2 retries,
+    # so one response that never arrives could stall a run for 30 minutes
+    # (seen during the agent comparison, alongside a Langfuse export timeout).
+    client = AsyncOpenAI(base_url=base_url, api_key=api_key, timeout=REQUEST_TIMEOUT_SECONDS,
+                         max_retries=3)
+    return MeteredModel(OpenAIChatModel(name, provider=OpenAIProvider(openai_client=client))
     )
