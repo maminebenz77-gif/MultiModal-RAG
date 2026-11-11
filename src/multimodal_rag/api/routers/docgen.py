@@ -235,6 +235,7 @@ def _pending_out(interrupt_value: dict[str, Any]) -> DocgenPendingOut:
                 for a in interrupt_value.get("attempts", [])
             ],
             previous_guidance=interrupt_value.get("previous_guidance"),
+            message=interrupt_value.get("message"),
         )
     return DocgenPendingOut(kind=kind, summary=interrupt_value.get("summary"))
 

@@ -117,6 +117,10 @@ class Question:
     human_hint: str
     sources_required: list[str] = dc_field(default_factory=lambda: ["task_docs"])
     absent_terms: list[str] = dc_field(default_factory=list)
+    derived_from: dict[str, str] = dc_field(default_factory=dict)
+    """Key facts the answer must state but no document states literally --
+    a unit conversion, e.g. {"40.0": "104 °F"}. The audit checks the source
+    value instead, which is what must be findable."""
 
     @property
     def escalation(self) -> Escalation:
@@ -548,6 +552,7 @@ FUEL_DOSSIERS: list[Dossier] = [
                 "Abel closed cup. Both are above the 38.0 °C minimum.",
                 ["40.0"],
                 "The refinery certificate value, converted to °C please.",
+                derived_from={"40.0": "104 °F"},
             ),
             Question(
                 "fuel-d2-q4",
@@ -1345,6 +1350,7 @@ OIL_DOSSIERS: list[Dossier] = [
                 "closed cup value of 236 °C is also given.",
                 ["250"],
                 "The open-cup value the spec uses, in °C.",
+                derived_from={"250": "482 °F"},
             ),
             Question(
                 "oil-d3-q4",
@@ -1368,6 +1374,7 @@ OIL_DOSSIERS: list[Dossier] = [
                 ["250", "246", "10.4", "10.0"],
                 "The open-cup flash point is in the supplier declaration, in °F.",
                 _SPEC_BOTH,
+                derived_from={"250": "482 °F"},
             ),
             Question(
                 "oil-d3-q6",

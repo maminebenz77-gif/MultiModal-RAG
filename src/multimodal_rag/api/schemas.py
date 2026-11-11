@@ -457,6 +457,10 @@ class DocgenPendingOut(BaseModel):
     chunks: list[RetrievedChunkOut] = []
     attempts: list[DocgenAttemptOut] = []
     previous_guidance: str | None = None
+    message: dict[str, str] | None = None
+    """ask_human only: the four-part note written for the human (what was
+    searched / found / why not enough / the question for them) -- see
+    docgen/state.py's EscalationNote."""
 
 
 class DocgenRequestOut(BaseModel):

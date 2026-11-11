@@ -439,6 +439,15 @@ def _render_pending(thread_id: str, run: dict) -> None:
         )
         st.markdown(f"**Question:** {pending['question']}")
 
+        message = pending.get("message")
+        if message:
+            # The assistant's own explanation, written for someone who hasn't
+            # followed the run -- shown first, before the raw evidence.
+            st.markdown(f"**What it searched:** {message['what_i_searched']}")
+            st.markdown(f"**What it found:** {message['what_i_found']}")
+            st.markdown(f"**Why that isn't enough:** {message['why_not_enough']}")
+            st.info(f"**It asks you:** {message['question_for_human']}")
+
         if pending.get("previous_guidance"):
             st.info(
                 f"You already gave it a hint on an earlier try: “{pending['previous_guidance']}”"

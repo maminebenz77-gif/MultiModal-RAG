@@ -31,10 +31,13 @@ def build_comparison_stack() -> DocgenStack:
     return build_stack(collection_name=COLLECTION, db_path=CACHE_DIR / "catalogue.db")
 
 
-def ingest_all(stack: DocgenStack, log: bool = True) -> None:
-    folders = sorted(
-        {(d.field, "reference") for d in ALL_DOSSIERS} | {(d.field, d.folder) for d in ALL_DOSSIERS}
-    )
+def ingest_all(
+    stack: DocgenStack, log: bool = True, only: list[tuple[str, str]] | None = None
+) -> None:
+    """`only`: (field, dossier folder) pairs -- those dossiers plus their
+    field's reference folder. None means all 12 folders."""
+    dossiers = only or [(d.field, d.folder) for d in ALL_DOSSIERS]
+    folders = sorted({(f, "reference") for f, _ in dossiers} | set(dossiers))
     for field, folder in folders:
         summary = ingest_folder(DATA_ROOT / field / folder, tag_for(field, folder), "public", stack)
         if log:

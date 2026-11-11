@@ -54,7 +54,7 @@ def _chunks(stack: DocgenStack, tag: str) -> list[tuple[str, str]]:
     return [(PurePath(r["source"]).name, r.get("text") or "") for r in rows]
 
 
-def run_audit(stack: DocgenStack) -> AuditReport:
+def run_audit(stack: DocgenStack, only: list[tuple[str, str]] | None = None) -> AuditReport:
     report = AuditReport()
     cache: dict[str, list[tuple[str, str]]] = {}
 
@@ -64,6 +64,8 @@ def run_audit(stack: DocgenStack) -> AuditReport:
         return cache[tag]
 
     for dossier in ALL_DOSSIERS:
+        if only is not None and (dossier.field, dossier.folder) not in only:
+            continue
         task = chunks_for(tag_for(dossier.field, dossier.folder))
         reference = chunks_for(tag_for(dossier.field, "reference"))
         if not task:
@@ -73,7 +75,9 @@ def run_audit(stack: DocgenStack) -> AuditReport:
             pool = task + (reference if "reference_kb" in q.sources_required else [])
             for fact in q.key_facts:
                 report.checked_facts += 1
-                hits = [name for name, text in pool if contains_fact(text, fact)]
+                # A derived fact (a unit conversion) is checked via its source value.
+                literal = q.derived_from.get(fact, fact)
+                hits = [name for name, text in pool if contains_fact(text, literal)]
                 if not hits:
                     report.errors.append(
                         f"{q.id}: key fact {fact!r} not found in any indexed chunk of its sources"

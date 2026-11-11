@@ -71,8 +71,8 @@ def main() -> None:
     )
     stack = build_comparison_stack()
     print("Ingesting (idempotent)...", flush=True)
-    ingest_all(stack)
-    audit = run_audit(stack)
+    ingest_all(stack, only=dossiers)
+    audit = run_audit(stack, only=dossiers)
     print(
         f"Audit: {audit.checked_facts} key facts, {audit.checked_absences} absences checked, "
         f"{len(audit.errors)} errors, {len(audit.warnings)} warnings",

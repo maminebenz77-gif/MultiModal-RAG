@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import random
 import shutil
+import sys
 import zlib
 from datetime import date, timedelta
 from pathlib import Path
@@ -811,13 +812,29 @@ def _qa_records() -> list[dict[str, Any]]:
             "escalation": q.escalation,
             "human_hint": q.human_hint,
             "absent_terms": q.absent_terms,
+            "derived_from": q.derived_from,
         }
         for d in ALL_DOSSIERS
         for q in d.questions
     ]
 
 
+def write_qa() -> None:
+    (ROOT / "comparison_qa.json").write_text(
+        json.dumps(_qa_records(), indent=2, ensure_ascii=False) + "\n"
+    )
+
+
 def main() -> None:
+    if "--qa-only" in sys.argv:  # questions changed, documents didn't
+        write_qa()
+        return
+    # Office files embed save timestamps, so a rebuild changes every file's
+    # bytes -- and ingestion keys on content hash, so an already-ingested
+    # corpus would be re-embedded from scratch. Overwrite only on purpose.
+    if (ROOT / "comparison_qa.json").exists() and "--force" not in sys.argv:
+        raise SystemExit(f"{ROOT} already exists; pass --force to rebuild it (this changes "
+                         "every file's bytes, so the next comparison run re-ingests).")
     for field in ("fuel", "oil"):
         if (ROOT / field).exists():
             shutil.rmtree(ROOT / field)
