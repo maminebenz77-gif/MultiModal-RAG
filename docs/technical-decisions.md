@@ -624,3 +624,50 @@ The actual scoring logic isn't reimplemented for Langfuse — `run_experiment()`
 **Two different granularities feed the same scoring function, because the full graph and a single question aren't the same kind of operation.** The authoritative run is the real compiled graph, once, driven to completion unattended (every escalation resumed with "skip," every review with "approve," since there's no human in CI) — what the printed table and CI's pass/fail are based on. A second, narrower run drives Langfuse's `run_experiment()` one question at a time (one retrieve → generate → validate cycle, no retry) purely for per-question tracing visibility in the Langfuse UI, since `harmonize_answers`/`human_review` are necessarily whole-run concepts that have no honest single-question equivalent. Both call the exact same `_score_item()`, so "correct" means the same thing in both places; the per-question run is never a second source of truth.
 
 **The first CI workflow in this repo, deliberately scoped to just this eval, and deliberately never a hard score gate.** `.github/workflows/docgen-eval.yml` runs on every push. It cannot use this project's own default LLM endpoint (`.env.local.example` points at an internal company gateway no GitHub-hosted runner can reach) — it reads `LLM_*` from repository secrets instead, and logs a warning and skips the eval step entirely when they aren't configured, rather than failing in a way that would look like a real regression; embeddings default to the free local `sentence-transformers` model specifically so only one secret family is required. Like `run_expert_eval.py`, it never fails the build on a numeric correctness threshold — LLM-judge scores carry inherent run-to-run noise, and a brittle hard gate on them would fail CI for reasons unrelated to any real code change; it fails only on a genuine crash (a missing eval set, an exception in the pipeline itself), leaving score *trends* to a human reading the table or the Langfuse Experiment history over time, the same philosophy every other eval set in this file already follows.
+
+## 23. LangGraph vs Pydantic AI vs hybrid, measured on docgen
+
+**The question.** Is docgen's answering workflow better as an explicit LangGraph state machine (A, `docgen/graph.py`), as Pydantic AI agents with tools and no graph (B, `docgen/pydantic_agent.py`), or as a hybrid that keeps the graph but makes each LLM node a Pydantic AI agent (C, `docgen/hybrid_graph.py`)? The answer is measured, not argued. The full results are in `data/eval/agent-comparison/results/full-run/report.md`; the method is in `data/eval/agent-comparison/README.md`.
+
+**Equal footing was the first requirement, and it changed A before anything was compared.** All three variants share:
+
+- the same model (gpt-4o-mini)
+- the same index, the same hybrid retriever and the same retry budget (3)
+- the same two tools from `docgen/tools.py`: `inspect_corpus` (an outline of the documents) and `search` narrowed by doc_ids
+- the same simulated human, who gives the question's hint once and then says "skip"
+
+A got the two abilities the agents would otherwise have had alone. The outline is computed once per run, and `formulate_search` picks doc_ids from it. `escalate` now writes a four-part message for the human: what was searched, what was found, why that isn't enough, and the question. B and C reach the same capabilities through tools and typed outputs instead of fixed steps.
+
+**Results.** 60 questions × 3 repeats per variant; judge: gpt-4o; total agent spend $1.63.
+
+| | A · LangGraph | B · Pydantic AI | C · Hybrid |
+|---|---|---|---|
+| Answer correctness | 50% ± 1 | 67% ± 3 | 66% ± 4 |
+| Key-fact recall | 37% | 61% | 61% |
+| Needs-human questions escalated | 17% | 40% | 23% |
+| Unnecessary escalations | 16% | 13% | 7% |
+| Seconds per question | 14.1 | 23.6 | 24.4 |
+| Cost per 1,000 questions | $1.10 | $4.32 | $3.62 |
+| Own lines of code | 765 | 463 | 534 |
+
+**What the numbers say.**
+
+- **The agent step matters more than the graph.** B and C are within noise of each other on every precision metric. Both beat A by 15–20 points in every one of the three repeats, a gap far larger than the run-to-run spread. The difference comes from what happens inside an answering step. A does one planned search per attempt, then drafts. An agent searches as many times as it needs and narrows searches with doc_ids along the way: C averaged 6.8 searches per question, A 2.7.
+- **The gap is widest where evidence is scattered.** On complex questions A scores 23% against about 50% for the agents; on ambiguous questions 26% against about 60%. On answers hidden in an image A scores 49% against about 77%, and on answers that only appear in a deck 56% against 100%. On a plain PDF table, A matches C at 85%.
+- **Only the variant that can ask at any time asks when it should.** B, whose Answerer can call `ask_human` whenever it decides to, escalated 40% of the questions that genuinely need a human, and 39% of its escalated questions ended correct. In A and C, escalation is structural: it happens only after three failed validations. A plausible-but-assumed answer passes validation, so they rarely ask: 17% and 23%.
+- **No variant handles "needs a human" well.** Final correctness on those questions is 3–22%. That is a product finding, not a framework one. The models assume the operator's engine variant instead of asking for it.
+- **Agents cost more.** B and C use 4–5× the tokens of A and take about 1.7× as long per question, because every extra search is another model turn carrying the growing context. Against that, they need fewer lines of code than A's hand-parsed prompts, because typed outputs replace the regex-and-`json.loads` parsing.
+- **The hybrid keeps what the pure agent loses.** C has LangGraph's `interrupt()` and checkpointer, so a run paused for a human survives a restart. B cannot do that without Pydantic AI's deferred tools plus our own persistence, or a durable-execution backend. With precision equal, that is the deciding difference. **If one design is chosen: C**, ideally with an agent-initiated escalation path added, which is the one thing B measurably did better.
+
+**Bugs the comparison itself surfaced.** Each was fixed before the reported numbers were produced.
+
+- **Scanned values were unreadable.** The vision prompt asked for a 1–3 sentence description, which dropped every value on a scanned certificate. The answerability audit found image-only facts missing from the index; the prompt now transcribes text and tables.
+- **Large workbooks crashed indexing.** `update_by_query` fetched 1,000 chunk documents per batch, each carrying its element snapshots, and a 3,000-row workbook tripped Elasticsearch's 512 MB circuit breaker. It now uses `scroll_size=50`.
+- **The validator window was unfair to agents that search more.** It showed the last 15 chunks, so agents that searched many times had the evidence behind correct answers pushed out of the window and rejected as unsupported. It is now 40, and B and C were re-run from scratch.
+- **One unanswered request could stall a run for 30 minutes.** Both LLM clients had 600-second default timeouts with retries; both are now 90 seconds. A laptop sleep inflated one run's wall-clock time 8×. The report now flags any run whose seconds per request exceed 3× its variant's median, and that run was re-run.
+
+**Known limits of this measurement.**
+
+- One model family, one domain, 60 questions.
+- An LLM judge for correctness, though the key-fact recall column is checked by code and agrees with its ordering.
+- The lines-of-code counts cover each variant's own files only. C also reuses A's routers, `select_next_question`, `ask_human`, review and export, and A's count includes graph wiring for configuration nodes that B and C don't have.

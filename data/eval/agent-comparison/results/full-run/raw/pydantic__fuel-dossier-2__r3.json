@@ -1,0 +1,812 @@
+{
+ "variant": "pydantic",
+ "field": "fuel",
+ "dossier": "dossier-2",
+ "repeat": 3,
+ "seconds": 145.35450291633606,
+ "requests": 53,
+ "input_tokens": 158671,
+ "output_tokens": 6106,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d2-q1",
+   "answer": "The final boiling point reported for batch CP-0977 is 262.5 \u00b0C.",
+   "status": "answered",
+   "reasoning_summary": "I searched for the 'final boiling point' in the 'task_docs', specifically within the 'CP-0977_Batch_Qualification_Report.pdf'. The relevant table indicated a final boiling point measurement of 262.5 \u00b0C according to ASTM D86. No other documents provided this value.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q2",
+   "answer": "For batch CP-0977, two tank-sampling records were flagged for low conductivity: Sample ID S-CP-1187 on 2025-07-30, with a measured conductivity of 41 pS/m, and Sample ID S-CP-2290 on 2025-12-15, with a measured conductivity of 37 pS/m. Both records noted 'Below conductivity limit -- SDA re-dosed, resample passed'. This information is sourced from the CP-0977 Tank Sampling Log (doc_id: 12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845).",
+   "status": "answered",
+   "reasoning_summary": "I searched the task_docs specifically for batch CP-0977 focusing on low conductivity records. The results included relevant tank sampling logs indicating two instances where conductivity measurements were below required limits, specifying the exact measured values. This led directly to the final values provided.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q3",
+   "answer": "The flash point of batch CP-0977 is 39.2 \u00b0C, as determined by the Abel closed-cup method.",
+   "status": "answered",
+   "reasoning_summary": "I found the flash point of batch CP-0977 in the document titled 'CP-0977_Batch_Qualification_Report.pdf' on page 11. The value is reported as 39.2 \u00b0C, which was the result from the receiving laboratory's measurement.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q4",
+   "answer": "The reported mercaptan sulfur content for batch CP-0977 was not found in the documents searched; however, the total sulfur content was reported at 0.14 % m/m.",
+   "status": "answered",
+   "reasoning_summary": "I searched for 'mercaptan sulfur content' and 'mercaptan sulfur' in the relevant task documentation for batch CP-0977, including the Batch Qualification Report and Supplier Quality Declaration. However, there were no specific values for mercaptan sulfur mentioned; only total sulfur was reported.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q5",
+   "answer": "Batch CP-0977 has a smoke point of 21.0 mm. Although this value does not meet the primary requirement of 25.0 mm outlined in VAE-FS-201 Rev D, it does satisfy the alternative condition where a fuel with a smoke point below 25.0 mm is acceptable if the naphthalene content is 1.50 % v/v or less. Since the measured naphthalene content is 1.38 % v/v, which is below the limit, batch CP-0977 meets the alternative requirement for a smoke point of at least 19.0 mm.",
+   "status": "answered",
+   "reasoning_summary": "I determined the smoke point requirements from VAE-FS-201 Rev D, which states a minimum of 25.0 mm or 19.0 mm if naphthalenes are below 1.50 % v/v. The analysis of batch CP-0977 confirmed a smoke point of 21.0 mm and naphthalenes at 1.38 % v/v. Since the naphthalenes content complies with the alternate criterion, the batch meets the acceptable smoke point of 19.0 mm.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q6",
+   "answer": "Batch CP-0977 is suitable for use in Varden TF-90 series engines (TF-90A, TF-90B, and TF-90C) as it meets the requirements specified in VAE-FS-201 Rev D. The release testing performed on CP-0977 confirmed compliance with criteria such as a minimum flash point of 39.2 \u00b0C, exceeding the required minimum of 38.0 \u00b0C. These findings support its approval for aircraft use based on the current specifications.",
+   "status": "answered",
+   "reasoning_summary": "I determined that batch CP-0977 meets the relevant specifications for the engines it will be used in, supported by its flash point being above the required minimum according to VAE-FS-201 Rev D. The tests carried out confirmed it passed necessary property checks, which validates its suitability for Varden TF-90 series engines.",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d2-q1",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1961
+   },
+   "at": 1794447438.36717
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q1",
+   "args": {
+    "query": "final boiling point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ],
+    "doc_ids_applied": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ]
+   },
+   "at": 1794447443.825612
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q1",
+   "args": {
+    "query": "final boiling point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447443.8308501
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q1",
+   "args": {
+    "query": "final boiling point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a"
+    ],
+    "doc_ids_applied": [
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a"
+    ]
+   },
+   "at": 1794447443.9348311
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q1",
+   "args": {
+    "query": "final boiling point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa"
+    ],
+    "doc_ids_applied": [
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa"
+    ]
+   },
+   "at": 1794447443.996945
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q1",
+   "args": {
+    "query": "final boiling point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794447444.8602188
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "CP-0977 low conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447450.235476
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794447452.274347
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "CP-0977",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794447454.201874
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "flagged low conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794447456.36273
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q3",
+   "args": {
+    "query": "CP-0977 flash point",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447466.860381
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q4",
+   "args": {
+    "query": "mercaptan sulfur content CP-0977",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447473.353504
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q4",
+   "args": {
+    "query": "mercaptan sulfur",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447477.119384
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q4",
+   "args": {
+    "query": "meraptan sulfur",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447479.0033112
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "CP-0977",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447486.392239
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1794447486.429864
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447488.724343
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ],
+    "doc_ids_applied": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ]
+   },
+   "at": 1794447490.581416
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3372
+   },
+   "at": 1794447509.6740181
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "CP-0977",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447512.695169
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "Approved Fuel Specification",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447512.703788
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "Varden TF-90A",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447516.814219
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "Varden TF-90B",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447516.817122
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "Varden TF-90C",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447516.836521
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "release testing results",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447518.881376
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447520.634698
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "release test results CP-0977",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447522.3834682
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "limits for turbo jet engines",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447524.4668632
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "CP-0977 results release testing",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447527.010974
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "CP-0977 release testing results",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447534.6461859
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "limits for CP-0977",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447534.663819
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "VAE-FS-201 Rev D Table 1 limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447538.5271401
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "specific results for CP-0977",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447538.530537
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "CP-0977 release testing",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447547.785849
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "VAE-FS-201 Rev D",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447547.819668
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "flash point limit TF-90 engines",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794447550.845145
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "CP-0977 release test results by property",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794447550.847869
+  }
+ ],
+ "escalations": [],
+ "hint_reached_model": {}
+}

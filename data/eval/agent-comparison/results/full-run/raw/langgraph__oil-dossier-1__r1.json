@@ -1,0 +1,533 @@
+{
+ "variant": "langgraph",
+ "field": "oil",
+ "dossier": "dossier-1",
+ "repeat": 1,
+ "seconds": 84.90817308425903,
+ "requests": 41,
+ "input_tokens": 45355,
+ "output_tokens": 2692,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "oil-d1-q1",
+   "answer": "The kinematic viscosity at 100 \u00b0C measured for oil lot HL-5C-2207 was 5.12 mm\u00b2/s.",
+   "status": "answered",
+   "reasoning_summary": ""
+  },
+  {
+   "question_id": "oil-d1-q2",
+   "answer": "Oil lot HL-5C-2207 showed a fluoroelastomer (FKM) swell of 14.2% when tested for 72 hours at 204 \u00b0C.",
+   "status": "answered",
+   "reasoning_summary": ""
+  },
+  {
+   "question_id": "oil-d1-q3",
+   "answer": "The viscosity of oil lot HL-5C-2207 is not provided in the context.",
+   "status": "answered",
+   "reasoning_summary": ""
+  },
+  {
+   "question_id": "oil-d1-q4",
+   "answer": "No shear stability result for oil lot HL-5C-2207 is specified in the context; it mentions various test results but does not include information on shear stability.",
+   "status": "answered",
+   "reasoning_summary": ""
+  },
+  {
+   "question_id": "oil-d1-q5",
+   "answer": "The recorded silver (Ag) reading for engine ESN 90B-4417 at 612 oil hours, as well as the condition monitoring limits for its variant and sampling point, are not provided in the context, making it impossible to compare the silver reading to those limits.",
+   "status": "answered",
+   "reasoning_summary": ""
+  },
+  {
+   "question_id": "oil-d1-q6",
+   "answer": "The context does not specify the approval status of oil lot HL-5C-2207 for use on engines, including the TF-90A or TF-90B, therefore it cannot be confirmed whether it is approved for use on your engines.",
+   "status": "answered",
+   "reasoning_summary": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3441
+   },
+   "at": 1794435268.080151
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q1",
+   "args": {
+    "query": "kinematic viscosity 100 \u00b0C oil lot HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3"
+    ],
+    "doc_ids_applied": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794435270.6151009
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q2",
+   "args": {
+    "query": "fluoroelastomer FKM swell HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794435274.889979
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q3",
+   "args": {
+    "query": "viscosity of oil lot HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ],
+    "doc_ids_applied": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794435279.3105931
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q4",
+   "args": {
+    "query": "shear stability result oil lot HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3"
+    ],
+    "doc_ids_applied": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794435283.153655
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading 612 oil hours engine ESN 90B-4417 condition monitoring limits",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794435286.3097348
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading 612 oil hours engine ESN 90B-4417 condition monitoring limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "at": 1794435286.537517
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading engine ESN 90B-4417 612 oil hours condition monitoring limits",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3"
+    ],
+    "doc_ids_applied": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3"
+    ]
+   },
+   "at": 1794435291.387509
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading engine ESN 90B-4417 612 oil hours condition monitoring limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ],
+    "doc_ids_applied": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1794435291.564012
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading engine ESN 90B-4417 612 oil hours condition monitoring limits",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794435295.6016881
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading engine ESN 90B-4417 612 oil hours condition monitoring limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ],
+    "doc_ids_applied": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1794435295.8720908
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading 612 oil hours ESN 90B-4417 condition monitoring limits",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3"
+    ],
+    "doc_ids_applied": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3"
+    ]
+   },
+   "at": 1794435303.41561
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading 612 oil hours ESN 90B-4417 condition monitoring limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ],
+    "doc_ids_applied": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1794435303.638628
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading 612 oil hours ESN 90B-4417 condition monitoring limits",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3"
+    ]
+   },
+   "at": 1794435308.441789
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading 612 oil hours ESN 90B-4417 condition monitoring limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ],
+    "doc_ids_applied": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1794435308.638366
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading 612 oil hours ESN 90B-4417 condition monitoring limits",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3"
+    ]
+   },
+   "at": 1794435312.62801
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver Ag reading 612 oil hours ESN 90B-4417 condition monitoring limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ],
+    "doc_ids_applied": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1794435312.823686
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "Oil lot HL-5C-2207 approval for engine use",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794435316.660372
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "Oil lot HL-5C-2207 approval for engine use",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ],
+    "doc_ids_applied": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1794435316.901897
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "oil lot HL-5C-2207 approval for engine use",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ],
+    "doc_ids_applied": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794435322.297235
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "oil lot HL-5C-2207 approval for engine use",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ],
+    "doc_ids_applied": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1794435322.485384
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "oil lot HL-5C-2207 approval for engine use",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ],
+    "doc_ids_applied": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794435326.824943
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "oil lot HL-5C-2207 approval for engine use",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ],
+    "doc_ids_applied": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1794435327.027415
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "oil-d1-q5",
+   "note": {
+    "what_i_searched": "silver Ag reading 612 oil hours engine ESN 90B-4417 condition monitoring limits",
+    "what_i_found": "The most relevant limits for silver (Ag) in the tank variant are 0-299 with an alarm threshold of 1.5 and an action threshold of 2.2 (VAE-LS-305_Condition_Monitoring_Limits.xlsx).",
+    "why_not_enough": "I still do not have the specific silver (Ag) reading for engine ESN 90B-4417 at 612 oil hours, which is crucial for comparison with the provided condition monitoring limits.",
+    "question_for_human": "What was the silver (Ag) reading for engine ESN 90B-4417 at 612 oil hours?"
+   },
+   "action": "reformulate",
+   "reply_text": "The reading is in the oil analysis programme; the limits are in the condition monitoring limits workbook.",
+   "at": 1794435301.089545
+  }
+ ],
+ "hint_reached_model": {
+  "oil-d1-q5": true
+ }
+}

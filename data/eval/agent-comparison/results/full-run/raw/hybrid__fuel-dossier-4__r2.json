@@ -1,0 +1,587 @@
+{
+ "variant": "hybrid",
+ "field": "fuel",
+ "dossier": "dossier-4",
+ "repeat": 2,
+ "seconds": 104.43934297561646,
+ "requests": 38,
+ "input_tokens": 68705,
+ "output_tokens": 2916,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d4-q1",
+   "answer": "The total sulfur content reported for batch ME-5521 is 0.11 % m/m.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q2",
+   "answer": "The sample in the ME-5521 tank sampling log that had the highest free water reading is sample S-ME-3021, which recorded a free water content of 44 ppm.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q3",
+   "answer": "The density of batch ME-5521 is 812.6 kg/m\u00b3 at 15 \u00b0C, as reported in the ME-5521 Batch Qualification Report.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q4",
+   "answer": "Particulate contamination measurements for batch ME-5521 are not specified in the documents. The ME-5521 Batch Qualification Report indicates that no contamination incidents occurred during production, storage, or transfer of the batch.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q5",
+   "answer": "The icing inhibitor used in batch ME-5521 is IceBar DG, which is an approved additive. Its concentration is 0.12 % v/v (1200 mg/L), falling within the approved range of 0.10 to 0.15 % v/v, as stated in the Supplier Quality Declaration for ME-5521 and the Approved Fuel Additives Register.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q6",
+   "answer": "Yes, the ME-5521 delivery passed its receipt checks. All samples were reported as 'Clear and bright' during the post-receipt checks, confirming that the delivered fuel met the required quality standards.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q1",
+   "args": {
+    "query": "total sulfur content",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb"
+    ]
+   },
+   "at": 1794444518.70687
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d4-q2",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1970
+   },
+   "at": 1794444539.164324
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q2",
+   "args": {
+    "query": "Free water",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542"
+    ],
+    "doc_ids_applied": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542"
+    ]
+   },
+   "at": 1794444541.722563
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q2",
+   "args": {
+    "query": "Free water",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762"
+    ],
+    "doc_ids_applied": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542"
+    ]
+   },
+   "at": 1794444544.967871
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q2",
+   "args": {
+    "query": "highest free water",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542"
+    ],
+    "doc_ids_applied": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542"
+    ]
+   },
+   "at": 1794444547.3494558
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q3",
+   "args": {
+    "query": "density ME-5521",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794444553.7835698
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q3",
+   "args": {
+    "query": "density",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794444556.2074208
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "particulate contamination",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794444561.079296
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "particulate contamination ME-5521",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb"
+    ]
+   },
+   "at": 1794444562.323364
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "Table 5-1",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794444564.273361
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "particulate contamination",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794444566.446809
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "particulate",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794444568.5000021
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "particulate contamination results",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794444570.27805
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "particulate contamination mg/L",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794444572.708302
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "contamination",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794444574.4538538
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "approval list icing inhibitor",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794444582.4249222
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor concentration limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794444582.428792
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor ME-5521",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794444582.496971
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "ME-5521 icing inhibitor concentration",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794444583.8741708
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor concentration limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794444593.496682
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor ME-5521",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794444593.59779
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "IceBar DG",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ],
+    "doc_ids_applied": [
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794444596.6278322
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "IceBar DG",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ],
+    "doc_ids_applied": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794444596.795433
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q6",
+   "args": {
+    "query": "ME-5521 receipt checks",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794444604.127977
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q6",
+   "args": {
+    "query": "receipt check summary",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542"
+    ]
+   },
+   "at": 1794444606.931541
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q6",
+   "args": {
+    "query": "credentials of ME-5521 delivery checks",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762"
+    ]
+   },
+   "at": 1794444608.961633
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q6",
+   "args": {
+    "query": "ME-5521 pass receipt checks",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794444611.129363
+  }
+ ],
+ "escalations": [],
+ "hint_reached_model": {}
+}

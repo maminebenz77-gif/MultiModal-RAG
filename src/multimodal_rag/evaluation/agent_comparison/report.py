@@ -153,6 +153,18 @@ def wiring_checks(records: list[dict[str, Any]]) -> tuple[list[str], list[str]]:
             f"{len(inspects)} inspect_corpus calls, "
             f"{sum(len(r['escalations']) for r in runs)} human escalations."
         )
+        # Wall-clock latency is only meaningful if the machine was awake and the
+        # network sane: seconds-per-request far above the variant's median
+        # means the run waited on something other than its own work (a laptop
+        # sleep, a stalled connection). Such a run must be re-run, not averaged.
+        per_req = sorted(r["seconds"] / max(1, r["requests"]) for r in runs)
+        median = per_req[len(per_req) // 2]
+        for r in runs:
+            if r["seconds"] / max(1, r["requests"]) > 3 * median:
+                errors.append(f"{name}: run {r['field']}/{r['dossier']} r{r['repeat']} took "
+                              f"{r['seconds']:.0f} s ({r['seconds'] / max(1, r['requests']):.1f} "
+                              f"s/request vs a median of {median:.1f}) -- latency contaminated, "
+                              "delete its raw file and re-run.")
         for r in runs:
             for qid, ok in r["hint_reached_model"].items():
                 if not ok:
