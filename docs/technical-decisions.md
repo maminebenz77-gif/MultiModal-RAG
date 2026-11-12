@@ -671,3 +671,11 @@ A got the two abilities the agents would otherwise have had alone. The outline i
 - One model family, one domain, 60 questions.
 - An LLM judge for correctness, though the key-fact recall column is checked by code and agrees with its ordering.
 - The lines-of-code counts cover each variant's own files only. C also reuses A's routers, `select_next_question`, `ask_human`, review and export, and A's count includes graph wiring for configuration nodes that B and C don't have.
+
+**Second-pass analysis: why answers were wrong** (`evaluation/agent_comparison/analysis.py`; the outputs are in `results/full-run/analysis/`). Every logged search was replayed against the same index, and every one of the 540 answers was labelled by gpt-4o with an error type, whether it was confidently wrong, and, for yes/no questions, whether the decision was right. What it changed about the reading of the first table:
+
+- **A's gap is mostly a search problem.** A got 56% of the evidence to the model, against 76–77% for the agents. With all the evidence in front of it, A was right 71% of the time, against 75–76% for the agents.
+- **The agents fail dangerously.** When the evidence is missing, A says "not in the documents"; the agents answer anyway. They are confidently wrong in 22% of answers against A's 12%, and get 43–50% of yes/no decisions wrong.
+- **The human in the loop is weak in every design.** Excluding "not in the documents" questions, only 11–17% of escalated questions end correct after the hint. In A and C, escalation fires on validation failures rather than on missing requester context. The validator accepts boilerplate ("no contamination recorded") as grounding for a decision.
+
+The full write-up, the agent diagrams and the 60-question catalogue are in the shared report "Docgen agent comparison: full report". It proposes a second round of four changes before a final choice: multi-search planning for A, an ask-first check, a decision-checking validator, and a spreadsheet query tool.
