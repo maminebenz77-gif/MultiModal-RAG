@@ -83,8 +83,11 @@ _JSON = re.compile(r"\{.*\}", re.DOTALL)
 
 def _load(run_dir: Path) -> tuple[list[dict[str, Any]], dict[tuple[str, int, str], dict[str, Any]]]:
     raw = run_dir / "raw"
-    records = [json.loads(p.read_text()) for p in sorted(raw.glob("*__r*.json"))
-               if not p.name.startswith("score__")]
+    records = [
+        json.loads(p.read_text())
+        for p in sorted(raw.glob("*__r*.json"))
+        if not p.name.startswith("score__")
+    ]
     scores: dict[tuple[str, int, str], dict[str, Any]] = {}
     for p in raw.glob("score__*.json"):
         for s in json.loads(p.read_text()):
@@ -92,16 +95,19 @@ def _load(run_dir: Path) -> tuple[list[dict[str, Any]], dict[tuple[str, int, str
     return records, scores
 
 
-def evidence_replay(records: list[dict[str, Any]], items: dict[str, dict[str, Any]]
-                    ) -> dict[str, float | None]:
+def evidence_replay(
+    records: list[dict[str, Any]], items: dict[str, dict[str, Any]]
+) -> dict[str, float | None]:
     """(variant|repeat|qid) -> fraction of the question's key facts present in
     at least one chunk the variant's searches returned (None: no key facts)."""
     stack = build_comparison_stack()
     cache: dict[tuple[str, str, tuple[str, ...]], list[str]] = {}
     out: dict[str, float | None] = {}
     for record in records:
-        tag_of = {"task_docs": tag_for(record["field"], record["dossier"]),
-                  "reference_kb": tag_for(record["field"], "reference")}
+        tag_of = {
+            "task_docs": tag_for(record["field"], record["dossier"]),
+            "reference_kb": tag_for(record["field"], "reference"),
+        }
         texts: dict[str, list[str]] = defaultdict(list)
         for event in record["tool_events"]:
             if event["tool"] != "search" or not event["question_id"]:
@@ -110,9 +116,12 @@ def evidence_replay(records: list[dict[str, Any]], items: dict[str, dict[str, An
             key = (args["query"], tag_of[args["source"]], tuple(args["doc_ids_applied"]))
             if key not in cache:
                 results = stack.retriever.retrieve(
-                    args["query"], method=RetrievalMethod.HYBRID_RRF, top_k=5,
+                    args["query"],
+                    method=RetrievalMethod.HYBRID_RRF,
+                    top_k=5,
                     doc_ids=list(args["doc_ids_applied"]) or None,
-                    search_filter=SearchFilter(any_of={"tags": [key[1]]}))
+                    search_filter=SearchFilter(any_of={"tags": [key[1]]}),
+                )
                 cache[key] = [r.text for r in results]
             texts[event["question_id"]].extend(cache[key])
         for qid, item in items.items():
@@ -130,26 +139,41 @@ def evidence_replay(records: list[dict[str, Any]], items: dict[str, dict[str, An
     return out
 
 
-def classify_all(records: list[dict[str, Any]], items: dict[str, dict[str, Any]],
-                 judge_model: str) -> dict[str, dict[str, Any]]:
+def classify_all(
+    records: list[dict[str, Any]], items: dict[str, dict[str, Any]], judge_model: str
+) -> dict[str, dict[str, Any]]:
     llm = judge_llm(judge_model)
     jobs = []
     for record in records:
         asked = {e["question_id"] for e in record["escalations"]}
         for o in record["outcomes"]:
             item = items[o["question_id"]]
-            jobs.append((f"{record['variant']}|{record['repeat']}|{o['question_id']}", item,
-                         o["answer"], o["question_id"] in asked))
+            jobs.append(
+                (
+                    f"{record['variant']}|{record['repeat']}|{o['question_id']}",
+                    item,
+                    o["answer"],
+                    o["question_id"] in asked,
+                )
+            )
 
     def run(job: tuple[str, dict[str, Any], str | None, bool]) -> tuple[str, dict[str, Any]]:
         key, item, answer, asked = job
         if answer is None:
-            return key, {"error_type": "no_answer", "confidently_wrong": False,
-                         "decision_question": None, "decision_correct": None, "why": ""}
-        prompt = (_CLASSIFY_PROMPT.replace("{category}", item["category"])
-                  .replace("{question}", item["question"]).replace("{expert}", item["expert_answer"])
-                  .replace("{hint}", item["human_hint"] if asked else "(the assistant did not ask)")
-                  .replace("{answer}", answer))
+            return key, {
+                "error_type": "no_answer",
+                "confidently_wrong": False,
+                "decision_question": None,
+                "decision_correct": None,
+                "why": "",
+            }
+        prompt = (
+            _CLASSIFY_PROMPT.replace("{category}", item["category"])
+            .replace("{question}", item["question"])
+            .replace("{expert}", item["expert_answer"])
+            .replace("{hint}", item["human_hint"] if asked else "(the assistant did not ask)")
+            .replace("{answer}", answer)
+        )
         for _ in range(3):
             match = _JSON.search(llm.generate([{"role": "user", "content": prompt}]))
             try:
@@ -158,8 +182,13 @@ def classify_all(records: list[dict[str, Any]], items: dict[str, dict[str, Any]]
                 parsed = None
             if isinstance(parsed, dict) and "error_type" in parsed:
                 return key, parsed
-        return key, {"error_type": "unclassified", "confidently_wrong": False,
-                     "decision_question": None, "decision_correct": None, "why": ""}
+        return key, {
+            "error_type": "unclassified",
+            "confidently_wrong": False,
+            "decision_question": None,
+            "decision_correct": None,
+            "why": "",
+        }
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = dict(pool.map(run, jobs))
@@ -174,11 +203,14 @@ def main() -> None:
     items = {i["id"]: i for i in json.loads((DATA_ROOT / "comparison_qa.json").read_text())}
     records, _ = _load(run_dir)
     if what in ("all", "evidence"):
-        (out_dir / "evidence.json").write_text(json.dumps(evidence_replay(records, items), indent=1))
+        (out_dir / "evidence.json").write_text(
+            json.dumps(evidence_replay(records, items), indent=1)
+        )
         print("evidence replay written", flush=True)
     if what in ("all", "classify"):
         (out_dir / "classification.json").write_text(
-            json.dumps(classify_all(records, items, "gpt-4o"), indent=1))
+            json.dumps(classify_all(records, items, "gpt-4o"), indent=1)
+        )
         print("classification written", flush=True)
 
 
