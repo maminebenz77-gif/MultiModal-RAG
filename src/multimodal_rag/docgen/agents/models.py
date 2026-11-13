@@ -81,7 +81,9 @@ class TableFilter(BaseModel):
 class ClarifyOut(BaseModel):
     needs_requester_info: bool = Field(
         description="True only if the answer would differ depending on a fact about the person "
-        "asking that no document could hold."
+        "asking that no document could hold (their own assets, sites, agreements, plans). "
+        "Not knowing WHICH document, value, test or requirement holds the answer is never a "
+        "reason: finding that is the assistant's job, so answer false."
     )
     missing_fact: str = Field(default="", description="What is unknown, or empty.")
     question_for_human: str = Field(default="", description="One specific question, or empty.")

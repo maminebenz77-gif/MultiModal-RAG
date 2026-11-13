@@ -1,0 +1,1789 @@
+{
+ "variant": "pydantic",
+ "field": "oil",
+ "dossier": "dossier-2",
+ "repeat": 1,
+ "seconds": 227.94899606704712,
+ "requests": 97,
+ "input_tokens": 641809,
+ "output_tokens": 7679,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "oil-d2-q1",
+   "answer": "The pour point reported for oil lot BW-T5-0315 is -56 \u00b0C, as indicated in the BW-T5-0315 Laboratory Certificate and the BW-T5-0315 Qualification Review documents.",
+   "status": "answered",
+   "reasoning_summary": "I searched for the term 'pour point' in the task documents and found the value of -56 \u00b0C in both the BW-T5-0315 Laboratory Certificate and the BW-T5-0315 Qualification Review documents. The value is consistent across these sources.",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d2-q2",
+   "answer": "The kinematic viscosity at 100 \u00b0C measured for oil lot BW-T5-0315 is 5.46 mm\u00b2/s, according to the BW-T5-0315 Lot Qualification Report.",
+   "status": "answered",
+   "reasoning_summary": "I searched for 'kinematic viscosity at 100 \u00b0C BW-T5-0315' in the task documents and found the relevant information in the BW-T5-0315 Lot Qualification Report. The report specifies the result as 5.46 mm\u00b2/s, which is the exact value requested.",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d2-q3",
+   "answer": null,
+   "status": "skipped",
+   "reasoning_summary": "",
+   "note": "The next request would exceed the request_limit of 50. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://ai.pydantic.dev/agent/#usage-limits | last rejection: "
+  },
+  {
+   "question_id": "oil-d2-q4",
+   "answer": "The bearing-rig coking (deposit) rating for oil lot BW-T5-0315 is not available in the reviewed documents.",
+   "status": "answered",
+   "reasoning_summary": "I searched for 'bearing-rig coking rating' and related terms in the task documents, including the laboratory certificate, lot qualification report, and oil analysis program. However, I did not find any specific mention of the coking deposit rating for oil lot BW-T5-0315 in any of the documents.",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d2-q5",
+   "answer": "Oil lot BW-T5-0315 fails to meet the VAE-LS-305 Rev C requirement for Total Acid Number (TAN). The maximum allowable TAN is 0.10 mg KOH/g, while the reported TAN for this oil lot is 0.43 mg KOH/g, exceeding the limit. This information is sourced from the Oil Analysis Programme and the VAE-LS-305 Rev C specification.",
+   "status": "answered",
+   "reasoning_summary": "I searched for the TAN results for oil lot BW-T5-0315 and found that it is reported as 0.43 mg KOH/g. I compared this value against the VAE-LS-305 Rev C requirement, which states that the maximum allowable TAN is 0.10 mg KOH/g. This confirms the failure against the specification.",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d2-q6",
+   "answer": "Oil lot BW-T5-0315 can be used on the engines in your hangar, as its Total Acid Number (TAN) is 0.06 mg KOH/g, which is below the maximum allowable limit of 0.10 mg KOH/g specified in VAE-LS-305 Rev C. This information is derived from the BW-T5-0315 Laboratory Certificate and the VAE-LS-305 Rev C Approved Turbine Oil Specification.",
+   "status": "answered",
+   "reasoning_summary": "I searched for the Total Acid Number (TAN) in both the task documents and the reference documents. The latest TAN reported for oil lot BW-T5-0315 is 0.06 mg KOH/g, which is below the maximum allowable limit of 0.10 mg KOH/g stated in the VAE-LS-305 Rev C specification. Therefore, the oil lot meets the required specifications for continued use.",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d2-q1",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1930
+   },
+   "at": 1794591189.268301
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q1",
+   "args": {
+    "query": "pour point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b"
+    ],
+    "doc_ids_applied": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794591193.063211
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d2-q2",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1930
+   },
+   "at": 1794591199.0029728
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q2",
+   "args": {
+    "query": "kinematic viscosity at 100 \u00b0C BW-T5-0315",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "at": 1794591200.581696
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1930
+   },
+   "at": 1794591206.206544
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "query": "TAN",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "BW-T5-0315_Oil_Analysis_Programme.xlsx"
+    ],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc"
+    ]
+   },
+   "at": 1794591208.5157728
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "=",
+      "value": "BW-T5-0315"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 0,
+    "chars": 220
+   },
+   "at": 1794591234.644635
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "query": "BW-T5-0315",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794591237.4065092
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+    "question": "What is the TAN of oil lot BW-T5-0315?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 131
+   },
+   "at": 1794591240.8397179
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "query": "TAN BW-T5-0315",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc"
+    ]
+   },
+   "at": 1794591242.319747
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "BW-T5-0315"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 0,
+    "chars": 227
+   },
+   "at": 1794591243.883892
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 2599,
+    "chars": 1000
+   },
+   "at": 1794591245.2872
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0003"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 460
+   },
+   "at": 1794591247.341428
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0001"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 441
+   },
+   "at": 1794591248.971616
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0002"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 438
+   },
+   "at": 1794591250.7469
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0004"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 455
+   },
+   "at": 1794591252.455777
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0005"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 428
+   },
+   "at": 1794591253.962522
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0006"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 431
+   },
+   "at": 1794591255.272609
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0007"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 417
+   },
+   "at": 1794591256.859156
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0008"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 442
+   },
+   "at": 1794591258.292717
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0009"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 443
+   },
+   "at": 1794591260.031573
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0010"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 445
+   },
+   "at": 1794591261.5124831
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0011"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 431
+   },
+   "at": 1794591263.5182168
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0012"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 431
+   },
+   "at": 1794591265.4725509
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0013"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 455
+   },
+   "at": 1794591266.895906
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0014"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 450
+   },
+   "at": 1794591268.640053
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0015"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 429
+   },
+   "at": 1794591270.685077
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0016"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 434
+   },
+   "at": 1794591272.629465
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0017"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 459
+   },
+   "at": 1794591274.678026
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0018"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 439
+   },
+   "at": 1794591276.4205198
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0019"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 436
+   },
+   "at": 1794591278.023615
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0020"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 432
+   },
+   "at": 1794591279.809726
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0021"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 439
+   },
+   "at": 1794591281.481602
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0022"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 434
+   },
+   "at": 1794591283.066268
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0023"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 426
+   },
+   "at": 1794591284.5055401
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0024"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 431
+   },
+   "at": 1794591286.554652
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0025"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 432
+   },
+   "at": 1794591293.663467
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0026"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 442
+   },
+   "at": 1794591295.404177
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0027"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 441
+   },
+   "at": 1794591297.06022
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0028"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 456
+   },
+   "at": 1794591298.747322
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0029"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 431
+   },
+   "at": 1794591300.514865
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0030"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 447
+   },
+   "at": 1794591301.941982
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0031"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 434
+   },
+   "at": 1794591303.402882
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0032"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 441
+   },
+   "at": 1794591305.463038
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0033"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 438
+   },
+   "at": 1794591306.985576
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0034"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 443
+   },
+   "at": 1794591310.946383
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0035"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 432
+   },
+   "at": 1794591312.3820329
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0036"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 426
+   },
+   "at": 1794591314.217682
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0037"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 452
+   },
+   "at": 1794591315.9429178
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0038"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 447
+   },
+   "at": 1794591317.586433
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0039"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 434
+   },
+   "at": 1794591320.509175
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0040"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 440
+   },
+   "at": 1794591322.0266392
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0041"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 451
+   },
+   "at": 1794591323.623643
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW-0042"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 437
+   },
+   "at": 1794591325.3698869
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1930
+   },
+   "at": 1794591327.288617
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "bearing-rig coking rating BW-T5-0315",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc"
+    ]
+   },
+   "at": 1794591329.0723588
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "coking deposit rating BW-T5-0315",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc"
+    ]
+   },
+   "at": 1794591330.591497
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "coking rating",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794591333.221131
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "coking deposit rating",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc"
+    ]
+   },
+   "at": 1794591334.667328
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "coking",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48"
+    ]
+   },
+   "at": 1794591336.014854
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "deposit rating",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794591337.290037
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3495
+   },
+   "at": 1794591344.983902
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "VAE-LS-305 Rev C",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794591348.462267
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "BW-T5-0315",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "BW-T5-0315_Lot_Qualification_Report.pdf",
+     "BW-T5-0315_Laboratory_Certificate_scan.docx",
+     "BW-T5-0315_Qualification_Review.pptx",
+     "BW-T5-0315_Supplier_Technical_Declaration.docx"
+    ],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794591348.530335
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "doc_id": "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e",
+    "filters": [
+     {
+      "column": "Variant",
+      "op": "=",
+      "value": "TF-90"
+     },
+     {
+      "column": "Oil hours band",
+      "op": "=",
+      "value": "0-50"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 50
+   },
+   "result": {
+    "matched": 0,
+    "chars": 240
+   },
+   "at": 1794591351.5213802
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "doc_id": "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e",
+    "filters": [
+     {
+      "column": "Variant",
+      "op": "=",
+      "value": "TF-90"
+     },
+     {
+      "column": "Oil hours band",
+      "op": "=",
+      "value": "50-100"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 50
+   },
+   "result": {
+    "matched": 0,
+    "chars": 242
+   },
+   "at": 1794591351.5659368
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "total acid number",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794591354.282439
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "TAN",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "BW-T5-0315_Lot_Qualification_Report.pdf",
+     "BW-T5-0315_Supplier_Technical_Declaration.docx"
+    ],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc"
+    ]
+   },
+   "at": 1794591354.38205
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "TAN",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "BW-T5-0315_Oil_Analysis_Programme.xlsx"
+    ],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc"
+    ]
+   },
+   "at": 1794591356.603589
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "Fe",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "BW-T5-0315_Oil_Analysis_Programme.xlsx"
+    ],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc"
+    ]
+   },
+   "at": 1794591356.676942
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Fe (ppm)",
+      "op": ">",
+      "value": "2"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 50
+   },
+   "result": {
+    "matched": 434,
+    "chars": 6776
+   },
+   "at": 1794591358.244153
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "BW-T5-0315"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 50
+   },
+   "result": {
+    "matched": 0,
+    "chars": 227
+   },
+   "at": 1794591367.19045
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "doc_id": "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e",
+    "filters": [
+     {
+      "column": "Variant",
+      "op": "=",
+      "value": "TF-90"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 50
+   },
+   "result": {
+    "matched": 0,
+    "chars": 140
+   },
+   "at": 1794591367.191392
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "OA-BW"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 50
+   },
+   "result": {
+    "matched": 2599,
+    "chars": 6853
+   },
+   "at": 1794591369.8966558
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "doc_id": "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e",
+    "filters": [
+     {
+      "column": "Variant",
+      "op": "contains",
+      "value": "TF-90"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 50
+   },
+   "result": {
+    "matched": 288,
+    "chars": 5453
+   },
+   "at": 1794591369.897065
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3495
+   },
+   "at": 1794591377.694877
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "query": "VAE-LS-305 Rev C",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "8a30d4e1a23be159df53b803ac3c61b86ee81afc2aae0288078a5fdb35634306",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1794591379.866424
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "query": "BW-T5-0315",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794591379.9098618
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "doc_id": "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e",
+    "filters": [
+     {
+      "column": "Variant",
+      "op": "=",
+      "value": "TF-90"
+     },
+     {
+      "column": "Sampling point",
+      "op": "=",
+      "value": "In-service"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 0,
+    "chars": 281
+   },
+   "at": 1794591385.37902
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "=",
+      "value": "BW-T5-0315"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 0,
+    "chars": 220
+   },
+   "at": 1794591385.382345
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "query": "Total Acid Number",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794591388.698495
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "query": "Total Acid Number",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ],
+    "doc_ids_applied": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794591388.701489
+  }
+ ],
+ "escalations": [],
+ "hint_reached_model": {}
+}

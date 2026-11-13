@@ -58,12 +58,13 @@ def _save_entry(entry: dict[str, Any]) -> None:
     LOG.write_text(json.dumps(log, indent=1))
 
 
-def seed_first_round() -> None:
+def seed_first_round(split: str = "dev") -> None:
     """Step 0 for each design: the first full run, restricted to the tuning set."""
     run = DATA_ROOT / "results" / "full-run"
     items = _items()
     labels = json.loads((run / "analysis" / "classification.json").read_text())
-    dev = set(DEV)
+    dev = set(DEV if split == "dev" else HELD_OUT)
+    suffix = "" if split == "dev" else "-held-out"
     for design in ("langgraph", "pydantic", "hybrid"):
         records = [
             json.loads(p.read_text()) for p in sorted((run / "raw").glob(f"{design}__*.json"))
@@ -79,12 +80,12 @@ def seed_first_round() -> None:
         _save_entry(
             {
                 "design": design,
-                "name": "0-first-round",
+                "name": "0-first-round" + suffix,
                 "enhancements": [],
                 "brief": False,
                 "note": "First full run (no brief, no enhancements), tuning-set questions only, "
                 "3 repeats.",
-                "split": "dev",
+                "split": split,
                 "repeats": 3,
                 "at": datetime.now(UTC).isoformat(timespec="seconds"),
                 "summary": summarize(records, scores, labels, items),
@@ -96,7 +97,7 @@ def seed_first_round() -> None:
         )
 
 
-def rescore_all() -> None:
+def rescore_all(only: list[str] | None = None) -> None:
     """Re-judge every logged step with the current (temperature-0) judge, so
     the evolution graphs compare steps scored the same way. Answers are never
     re-generated: only the scores and error labels are recomputed. Step 0's
@@ -107,7 +108,10 @@ def rescore_all() -> None:
     log = _load_log()
     for entry in log:
         out = EVOLUTION / entry["design"] / entry["name"]
-        if entry["name"] == "0-first-round":
+        if only and entry["name"] not in only:
+            continue
+        if entry["name"].startswith("0-first-round"):
+            dev = set(DEV if entry.get("split", "dev") == "dev" else HELD_OUT)
             run = DATA_ROOT / "results" / "full-run" / "raw"
             records = [
                 json.loads(p.read_text()) for p in sorted(run.glob(f"{entry['design']}__*.json"))
@@ -181,12 +185,13 @@ def main() -> None:
     parser.add_argument("--seed", action="store_true")
     parser.add_argument("--decide", nargs=3, metavar=("NAME", "KEPT_OR_DROPPED", "WHY"))
     parser.add_argument("--rescore", action="store_true", help="re-judge every logged step")
+    parser.add_argument("--only", default="", help="comma list of step names for --rescore")
     args = parser.parse_args()
     if args.seed:
-        seed_first_round()
+        seed_first_round(args.split)
         return
     if args.rescore:
-        rescore_all()
+        rescore_all([x for x in args.only.split(",") if x] or None)
         return
     if args.decide:
         name, verdict, why = args.decide
