@@ -71,3 +71,13 @@ def brief_section(brief: str) -> str:
     if not brief.strip():
         return ""
     return f"\n## WHAT THE USER IS WORKING ON (their own words)\n{brief.strip()}\n"
+
+
+GUIDED_PLAN = """The person's reply above changes what to look for. Use its specific names, \
+identifiers and values as search terms and as table filters, and search for the requirements \
+that apply to exactly the case it describes (a category, variant, site, agreement or test it \
+names) -- not for the question's general wording again."""
+
+GUIDED_ANSWER = """Apply the person's reply: re-check every requirement for exactly the case it \
+describes, using the values that apply to that case. A general statement about the product is \
+not a check."""

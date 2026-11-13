@@ -332,6 +332,7 @@ def build_graph(
                 llm,
                 brief=brief_of(state),
                 rules=e.answer_rules,
+                guided=e.guided_search,
             )
             calls += 1
         except Exception as exc:

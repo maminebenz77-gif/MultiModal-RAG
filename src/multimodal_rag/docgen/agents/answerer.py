@@ -25,7 +25,7 @@ from pydantic_ai import Agent, ModelRetry, RunContext
 from pydantic_ai.models import Model
 from pydantic_ai.tools import ToolDefinition
 
-from ..guidance import ANSWER_RULES, brief_section
+from ..guidance import ANSWER_RULES, GUIDED_ANSWER, GUIDED_PLAN, brief_section
 from ..nodes.retrieval import chunk_label
 from ..table_query import Filter
 from ..tools import as_evidence
@@ -122,6 +122,8 @@ def build_answerer(
             )
         if d.human_guidance:
             parts.append(f"GUIDANCE FROM A HUMAN (follow it): {d.human_guidance}")
+            if d.enhancements.guided_search:
+                parts.append(GUIDED_PLAN + "\n" + GUIDED_ANSWER)
         if d.attempts:
             parts.append(
                 "Previous attempts were REJECTED -- do not repeat them:\n"
@@ -256,6 +258,8 @@ def build_answerer(
                 "the documents, stating clearly what could not be determined."
             )
         d.human_guidance = reply.text
+        if d.enhancements.guided_search:
+            return f"The human replied: {reply.text}\n\n{GUIDED_PLAN}\n{GUIDED_ANSWER}"
         return f"The human replied: {reply.text}"
 
     @agent.output_validator

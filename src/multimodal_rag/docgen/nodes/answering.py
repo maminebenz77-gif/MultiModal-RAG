@@ -34,7 +34,7 @@ from ...providers.base import LLMProvider
 from ...providers.factory import get_llm
 from ...tracing import get_rendered_prompt, traced_span, update_span_output
 from ..enhancements import NONE, Enhancements
-from ..guidance import ANSWER_RULES, brief_section
+from ..guidance import ANSWER_RULES, GUIDED_ANSWER, GUIDED_PLAN, brief_section
 from ..state import Attempt, DocGenState, InProgress, Question
 from .retrieval import RetrievedChunk, format_chunks
 
@@ -332,6 +332,8 @@ def formulate_search(
         _PRIOR_QA_SECTION.format(pairs=_format_prior_qa(prior_qa)) if prior_qa else ""
     )
     guidance_section = _GUIDANCE_SECTION.format(guidance=human_guidance) if human_guidance else ""
+    if human_guidance and enhancements.guided_search:
+        guidance_section += GUIDED_PLAN + "\n"
     history_section = _RETRY_SECTION.format(attempts=_format_attempts(attempts)) if attempts else ""
     e = enhancements
     if e.multi_search or e.table_tool or e.image_tool:
@@ -390,6 +392,7 @@ def generate_answer_text(
     llm: LLMProvider | None = None,
     brief: str = "",
     rules: bool = False,
+    guided: bool = False,
 ) -> str:
     """Drafts an answer from the retrieved chunks. Shows prior REJECTED
     attempts (query/answer/reason) when retrying, so the model doesn't
@@ -398,6 +401,8 @@ def generate_answer_text(
     action), shown ahead of that automated history."""
     llm = llm or get_llm()
     guidance_section = _GUIDANCE_SECTION.format(guidance=human_guidance) if human_guidance else ""
+    if human_guidance and guided:
+        guidance_section += GUIDED_ANSWER + "\n"
     history_section = (
         _HISTORY_HEADER.format(attempts=_format_attempts(attempts)) if attempts else ""
     )

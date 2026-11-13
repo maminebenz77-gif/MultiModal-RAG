@@ -43,7 +43,7 @@ from .agents.deps import AnswerDeps
 from .agents.validator import judge_sync
 from .agents.writers import escalation_prompt, harmonize_prompt, note_from
 from .enhancements import NONE, Enhancements
-from .graph import DOUBT_REASON, says_not_found
+from .graph import DOUBT_REASON, EXPLORE_TEMPERATURE, says_not_found
 from .guidance import brief_section
 from .node_tracing import traced_node
 from .nodes.answering import (
@@ -124,7 +124,16 @@ def build_hybrid_graph(
             enhancements=e,
         )
         try:
-            result = agents.answerer.run_sync("Answer the question.", deps=deps)
+            # Same rule as the LangGraph design: a retry re-plans with some
+            # randomness, so a deterministic first attempt isn't repeated verbatim.
+            retry_settings: Any = (
+                {"temperature": EXPLORE_TEMPERATURE}
+                if e.explore_retries and current["attempts"]
+                else None
+            )
+            result = agents.answerer.run_sync(
+                "Answer the question.", deps=deps, model_settings=retry_settings
+            )
         except Exception as exc:
             attempt: Attempt = {
                 "query": "; ".join(deps.queries),

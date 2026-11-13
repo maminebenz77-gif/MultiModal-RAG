@@ -82,6 +82,7 @@ class DocgenTools:
         self.recorder = recorder or ToolRecorder()
         self._top_k = top_k
         self._outlines: dict[str, list[DocumentOutline]] = {}
+        self._tables: dict[str, list[table_query.Table]] = {}
         self._lock = threading.Lock()
 
     # ------------------------------------------------------------ inspect
@@ -268,17 +269,24 @@ class DocgenTools:
             return (
                 f"No document {doc_id!r} in the available sources. Use doc_ids from inspect_corpus."
             )
-        rows = self._keyword_store.scan_chunks(
-            SearchFilter(any_of={"tags": [source.tag], "doc_id": [doc_id]}),
-            ["elements.type", "elements.text"],
-        )
-        blocks = [
-            e.get("text") or ""
-            for r in rows
-            for e in r.get("elements", [])
-            if e.get("type") == "table"
-        ]
-        tables = table_query.tables_from_markdown(blocks)
+        # One read of a workbook per run: rebuilding its tables means
+        # scanning every chunk of the document, which is heavy on the store.
+        with self._lock:
+            tables = self._tables.get(doc_id)
+        if tables is None:
+            rows = self._keyword_store.scan_chunks(
+                SearchFilter(any_of={"tags": [source.tag], "doc_id": [doc_id]}),
+                ["elements.type", "elements.text"],
+            )
+            blocks = [
+                e.get("text") or ""
+                for r in rows
+                for e in r.get("elements", [])
+                if e.get("type") == "table"
+            ]
+            tables = table_query.tables_from_markdown(blocks)
+            with self._lock:
+                self._tables[doc_id] = tables
         wanted = [f.column for f in filters] + ([sort_by] if sort_by else [])
         table = table_query.pick_table(tables, wanted)
         if table is None:

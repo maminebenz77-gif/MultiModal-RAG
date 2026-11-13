@@ -535,7 +535,10 @@ class ElasticsearchStore(KeywordStore):
             response = self._client.search(
                 index=self._alias,
                 query={"bool": {"filter": _filter_clauses(search_filter)}},
-                size=500,
+                # Small pages: chunks carry their element snapshots (whole
+                # 30-row tables), and 500 at a time tripped the 512 MB heap's
+                # circuit breaker once query_table started reading workbooks.
+                size=100,
                 sort=[{"chunk_id": "asc"}],
                 source_includes=fields,
                 search_after=search_after,

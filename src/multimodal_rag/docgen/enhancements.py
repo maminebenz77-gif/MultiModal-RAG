@@ -53,6 +53,12 @@ class Enhancements:
     rejected attempt at temperature 0.7 -- at temperature 0 the planner re-issues the
     identical failing search plan, so retries stop being retries."""
 
+    guided_search: bool = False
+    """After a human replies, the planner must turn the reply's specific names,
+    identifiers and values into search terms and table filters, and the draft
+    must re-check every requirement for exactly that case -- the hint arrived in
+    every run, but answers kept treating it as a label instead of a search."""
+
     clarify_first: bool = False
     """Before answering, decide whether the question depends on a fact about
     the requester that no document can hold; if so, ask at once."""
