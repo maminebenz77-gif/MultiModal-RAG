@@ -1317,7 +1317,7 @@ OIL_DOSSIERS: list[Dossier] = [
                 "Sampling point": "Tank",
                 "Oil hours": "1140",
                 "Fe (ppm)": "3.4",
-                "Date": "2025-09-18",
+                "Date": "2025-10-15",  # = sampled + 1140 h // 6, like every generated row
                 "Remarks": "Routine",
             },
         ],
@@ -1381,7 +1381,7 @@ OIL_DOSSIERS: list[Dossier] = [
                 "needs_human",
                 "xlsx",
                 "What is the latest iron reading on our engine?",
-                "For ESN 90A-2051 the latest sample, at 1,140 oil hours on 2025-09-18, read "
+                "For ESN 90A-2051 the latest sample, at 1,140 oil hours on 2025-10-15, read "
                 "3.4 ppm Fe.",
                 ["3.4", "1140"],
                 "Our engine is ESN 90A-2051.",

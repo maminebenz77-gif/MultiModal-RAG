@@ -161,10 +161,12 @@ def wiring_checks(records: list[dict[str, Any]]) -> tuple[list[str], list[str]]:
         median = per_req[len(per_req) // 2]
         for r in runs:
             if r["seconds"] / max(1, r["requests"]) > 3 * median:
-                errors.append(f"{name}: run {r['field']}/{r['dossier']} r{r['repeat']} took "
-                              f"{r['seconds']:.0f} s ({r['seconds'] / max(1, r['requests']):.1f} "
-                              f"s/request vs a median of {median:.1f}) -- latency contaminated, "
-                              "delete its raw file and re-run.")
+                errors.append(
+                    f"{name}: run {r['field']}/{r['dossier']} r{r['repeat']} took "
+                    f"{r['seconds']:.0f} s ({r['seconds'] / max(1, r['requests']):.1f} "
+                    f"s/request vs a median of {median:.1f}) -- latency contaminated, "
+                    "delete its raw file and re-run."
+                )
         for r in runs:
             for qid, ok in r["hint_reached_model"].items():
                 if not ok:
@@ -297,6 +299,7 @@ def build_report(
         return "n/a" if c is None else f"${1000 * c / n_questions(v):.2f} per 1,000 q"
 
     row("**Cost** (list price, judge excluded)", cost_per_q)
+
     def tool_rate(v: str, tool: str) -> float:
         calls = sum(1 for r in runs_of(v) for e in r["tool_events"] if e["tool"] == tool)
         return calls / n_questions(v)

@@ -1,0 +1,73 @@
+"""The rule texts behind docgen's enhancements, shared by every design.
+
+One copy, used by the LangGraph prompts (nodes/answering.py, validation.py)
+and by the Pydantic AI agents' instructions (agents/), so a difference
+between designs can never come from one of them getting better wording.
+
+Deliberately domain-free: no fuel, oil, engines or any other field. Each
+rule targets a failure measured in the agent comparison (see that report's
+"How wrong can each design be"), stated for documents in general. What a
+run is about comes from the user's own brief, rendered by brief_section().
+"""
+
+from __future__ import annotations
+
+ANSWER_RULES = """## HOW TO ANSWER
+- State exact values with their units, and name the document each one comes from.
+- For a yes/no, pass/fail or acceptable/not question: for every requirement that applies, give \
+the measured value, the limit, and the comparison ("3 against a maximum below 3: fails"). Respect \
+whether a limit is strict or inclusive, convert units when the documents use different ones, \
+and apply any condition attached to a limit (a limit that only applies in some cases, an \
+alternative limit, a limit that depends on a category).
+- General statements -- "produced under a quality system", "no incidents recorded", "tested to \
+the specification", "released" -- are NOT evidence that a specific requirement is met.
+- If a passage points somewhere else ("see the certificate", "see annex B", "listed in the \
+register"), find and use that source before concluding.
+- Only the current revision of a requirement applies; mention a superseded one only as \
+superseded.
+- If the documents hold several values that could answer the question (different conditions, \
+methods, dates, locations or revisions), give each with what it refers to, and say which one a \
+requirement uses.
+- If the answer depends on a fact about the person asking that the documents cannot hold \
+(which of their own assets, sites, agreements or options is meant), do not assume it: say what \
+it depends on and answer for each case.
+- Only if the information is genuinely absent after looking, say plainly that the documents do \
+not contain it."""
+
+STRICT_VALIDATOR_RULES = """Also INVALID if any of these is true:
+- It gives a yes/no, pass/fail or acceptable/not conclusion without naming the value and the \
+limit it compared, or the comparison itself is wrong (strict vs inclusive limit, units, a \
+condition attached to the limit).
+- Its conclusion rests only on general statements (quality systems, "no incidents", "tested", \
+"released") instead of the specific requirement and the specific result.
+- The EVIDENCE holds several values that could answer the QUESTION and the answer silently \
+picks one without saying which one it chose and why.
+- It assumes a fact about the person asking (which of their assets, sites, agreements or \
+options) that the EVIDENCE does not state."""
+
+CLARIFY_PROMPT = """## ROLE
+You decide whether a QUESTION about a set of documents can be answered from documents alone.
+
+## TASK
+Some questions depend on a fact about the person asking that no document could hold: which of \
+their own assets, sites, agreements, plans or options they mean -- typically phrased with \
+"our", "my", "we", or a reference to something the person knows but has not described. If the \
+answer would DIFFER depending on that unknown fact, the person must be asked first.
+A question that only names things the documents themselves identify (a batch, a sample, a \
+document, a requirement) does NOT need the person, even if it is hard.
+{{brief}}
+## QUESTION
+{{question}}
+
+## OUTPUT FORMAT
+Exactly one JSON object, nothing else:
+{"needs_requester_info": true|false, "missing_fact": "<what is unknown, or empty>", \
+"question_for_human": "<one specific question to ask them, or empty>"}"""
+
+
+def brief_section(brief: str) -> str:
+    """The user's own description of what they are working on -- the only
+    place a run's domain comes from."""
+    if not brief.strip():
+        return ""
+    return f"\n## WHAT THE USER IS WORKING ON (their own words)\n{brief.strip()}\n"

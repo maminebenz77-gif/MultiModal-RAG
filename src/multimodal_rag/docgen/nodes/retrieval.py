@@ -52,9 +52,7 @@ def retrieve_for_question(
             top_k=top_k,
             search_filter=SearchFilter(any_of={"tags": [source.tag]}),
         )
-        labeled.extend(
-            RetrievedChunk(chunk=result, source_role=source.role) for result in results
-        )
+        labeled.extend(RetrievedChunk(chunk=result, source_role=source.role) for result in results)
     return labeled
 
 
@@ -69,7 +67,7 @@ def format_chunks(chunks: list[RetrievedChunk]) -> str:
 
 
 def chunk_label(chunk: RetrievedChunk) -> str:
-    """"task_docs | report.pdf, p.12" -- the file name tells the model WHICH
+    """ "task_docs | report.pdf, p.12" -- the file name tells the model WHICH
     document a passage came from (the supplier's report vs. an independent
     certificate), which a bare source role can't."""
     result = chunk.chunk

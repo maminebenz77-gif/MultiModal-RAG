@@ -14,9 +14,10 @@ from dataclasses import dataclass
 from pydantic_ai import Agent
 from pydantic_ai.models import Model
 
+from ..guidance import CLARIFY_PROMPT
 from .answerer import build_answerer
 from .deps import AnswerDeps
-from .models import DraftAnswer, EscalationNoteModel, Harmonized, Verdict
+from .models import ClarifyOut, DraftAnswer, EscalationNoteModel, Harmonized, Verdict
 from .validator import build_validator
 from .writers import build_escalation_writer, build_harmonizer
 
@@ -28,6 +29,12 @@ class DocgenAgents:
     validator: Agent[None, Verdict]
     escalation_writer: Agent[None, EscalationNoteModel]
     harmonizer: Agent[None, Harmonized]
+    clarifier: Agent[None, ClarifyOut]
+
+
+# The same decision text the graph design's clarify step uses, minus its
+# hand-written JSON format (the typed ClarifyOut replaces it).
+CLARIFY_INSTRUCTIONS = CLARIFY_PROMPT.split("{{brief}}")[0].strip()
 
 
 def build_agents(model: Model | None = None) -> DocgenAgents:
@@ -44,4 +51,7 @@ def build_agents(model: Model | None = None) -> DocgenAgents:
         validator=validator,
         escalation_writer=build_escalation_writer(model),
         harmonizer=build_harmonizer(model),
+        clarifier=Agent(
+            model, name="clarifier", output_type=ClarifyOut, instructions=CLARIFY_INSTRUCTIONS
+        ),
     )

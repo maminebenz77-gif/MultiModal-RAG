@@ -18,6 +18,7 @@ Any failure of check 1 or 2 stops the comparison before it spends money.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import PurePath
 
@@ -54,7 +55,7 @@ def _chunks(stack: DocgenStack, tag: str) -> list[tuple[str, str]]:
     return [(PurePath(r["source"]).name, r.get("text") or "") for r in rows]
 
 
-def run_audit(stack: DocgenStack, only: list[tuple[str, str]] | None = None) -> AuditReport:
+def run_audit(stack: DocgenStack, only: Sequence[tuple[str, str]] | None = None) -> AuditReport:
     report = AuditReport()
     cache: dict[str, list[tuple[str, str]]] = {}
 

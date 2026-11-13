@@ -139,6 +139,16 @@ class InProgress(TypedDict):
     """Written by the escalate node right before ask_human pauses -- see
     nodes/escalation.py."""
 
+    clarified: NotRequired[bool]
+    """clarify_first ran for this question (nodes/clarify.py) -- so a retry
+    doesn't ask the same "do I need the human?" question again."""
+
+    ask_first: NotRequired[bool]
+    """clarify_first decided the human must be asked before any search."""
+
+    not_found: NotRequired[bool]
+    """The hybrid Answerer reported "not in the documents" for this attempt."""
+
 
 class DocGenState(TypedDict):
     sources: list[SourceSpec]

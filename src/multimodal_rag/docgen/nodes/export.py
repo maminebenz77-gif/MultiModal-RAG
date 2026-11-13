@@ -68,9 +68,7 @@ def _build_pptx(
     return presentation
 
 
-def _build_docx(
-    title: str, questions: list[Question], answers: dict[str, Answer]
-) -> DocxDocument:
+def _build_docx(title: str, questions: list[Question], answers: dict[str, Answer]) -> DocxDocument:
     document = Document()
     document.add_heading(title, level=0)
     for question, answer in _ordered_answers(questions, answers):

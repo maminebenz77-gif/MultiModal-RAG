@@ -1,4 +1,5 @@
-"""The two capabilities every docgen variant gets: inspect_corpus and search.
+"""The capabilities every docgen variant gets: inspect_corpus, search, and the
+opt-in inspect_image / query_table (docgen/enhancements.py).
 
 Framework-neutral on purpose. The LangGraph variant calls these from graph
 nodes; the Pydantic AI agents (docgen/agents/) wrap the very same methods as
@@ -13,15 +14,21 @@ code.
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import threading
 import time
 from dataclasses import dataclass, field
+from pathlib import PurePath
 from typing import Any
 
+from ..providers.base import VisionProvider
 from ..retrieval.retriever import Retriever
 from ..retrieval.schema import RetrievalMethod
 from ..stores.base import KeywordStore
 from ..stores.filters import SearchFilter
+from ..stores.schema import SearchResult
+from . import table_query
 from .corpus import DocumentOutline, build_outline
 from .nodes.retrieval import RetrievedChunk
 from .sources import SourceRole, SourceSpec
@@ -67,7 +74,9 @@ class DocgenTools:
         keyword_store: KeywordStore,
         recorder: ToolRecorder | None = None,
         top_k: int = DEFAULT_TOP_K,
+        vision: VisionProvider | None = None,
     ) -> None:
+        self._vision = vision
         self._retriever = retriever
         self._keyword_store = keyword_store
         self.recorder = recorder or ToolRecorder()
@@ -180,6 +189,143 @@ class DocgenTools:
                     pass
             chunks.extend(self.search(query, source, ids, question_id).chunks)
         return chunks
+
+    # ------------------------------------------------- documents, opened
+
+    def _source_of(self, doc_id: str, sources: list[SourceSpec]) -> SourceSpec | None:
+        for source in sources:
+            try:
+                if any(o.doc_id == doc_id for o in self.outline(source)):
+                    return source
+            except NotImplementedError:
+                return None
+        return None
+
+    def inspect_image(
+        self, doc_id: str, question: str, sources: list[SourceSpec], question_id: str | None = None
+    ) -> str:
+        """Re-read the images of one document with a specific question. The
+        index already holds each image's general transcription; asking the
+        vision model the actual question (which value, which row) is what
+        recovers a number the general pass skipped or misread."""
+        source = self._source_of(doc_id, sources)
+        if source is None:
+            return (
+                f"No document {doc_id!r} in the available sources. Use doc_ids from inspect_corpus."
+            )
+        rows = self._keyword_store.scan_chunks(
+            SearchFilter(any_of={"tags": [source.tag], "doc_id": [doc_id]}),
+            ["source", "elements.type", "elements.image_base64"],
+        )
+        images: dict[str, tuple[str, bytes]] = {}
+        for row in rows:
+            for element in row.get("elements", []):
+                data = element.get("image_base64")
+                if element.get("type") in ("image", "chart") and data:
+                    raw = base64.b64decode(data)
+                    images.setdefault(
+                        hashlib.sha1(raw).hexdigest(), (PurePath(row["source"]).name, raw)
+                    )
+        if not images:
+            text = f"Document {doc_id} contains no images."
+        else:
+            if self._vision is None:
+                from ..providers.factory import get_vision
+
+                self._vision = get_vision()
+            prompt = (
+                "Answer the QUESTION using only what is visible in this image. Quote every "
+                "relevant value exactly as printed, with its unit and its row/column label. "
+                "If the image does not show it, say so.\n\nQUESTION: " + question
+            )
+            parts = []
+            for i, (name, raw) in enumerate(list(images.values())[:3], start=1):
+                parts.append(f"[image {i} in {name}] {self._vision.describe(raw, prompt)}")
+            text = "\n\n".join(parts)
+        self.recorder.record(
+            ToolEvent(
+                "inspect_image",
+                question_id,
+                {"doc_id": doc_id, "question": question},
+                {"images": len(images), "chars": len(text)},
+            )
+        )
+        return text
+
+    def query_table(
+        self,
+        doc_id: str,
+        filters: list[table_query.Filter],
+        sort_by: str | None,
+        descending: bool,
+        limit: int,
+        sources: list[SourceSpec],
+        question_id: str | None = None,
+    ) -> str:
+        """Exact filter / sort / limit over a spreadsheet's rows (table_query.py)."""
+        source = self._source_of(doc_id, sources)
+        if source is None:
+            return (
+                f"No document {doc_id!r} in the available sources. Use doc_ids from inspect_corpus."
+            )
+        rows = self._keyword_store.scan_chunks(
+            SearchFilter(any_of={"tags": [source.tag], "doc_id": [doc_id]}),
+            ["elements.type", "elements.text"],
+        )
+        blocks = [
+            e.get("text") or ""
+            for r in rows
+            for e in r.get("elements", [])
+            if e.get("type") == "table"
+        ]
+        tables = table_query.tables_from_markdown(blocks)
+        wanted = [f.column for f in filters] + ([sort_by] if sort_by else [])
+        table = table_query.pick_table(tables, wanted)
+        if table is None:
+            text = (
+                "No table in this document has the columns " + ", ".join(wanted) + ". "
+                "Available tables: " + " || ".join(" | ".join(t.header) for t in tables[:4])
+            )
+            matched = 0
+        else:
+            found, matched = table_query.query(
+                table, filters, sort_by, descending, max(1, min(limit, 50))
+            )
+            text = (
+                f"{matched} of {len(table.rows)} rows matched"
+                + (f"; showing {len(found)}" if matched > len(found) else "")
+                + ".\n\n"
+                + table_query.to_markdown(table.header, found)
+            )
+        self.recorder.record(
+            ToolEvent(
+                "query_table",
+                question_id,
+                {
+                    "doc_id": doc_id,
+                    "filters": [vars(f) for f in filters],
+                    "sort_by": sort_by,
+                    "descending": descending,
+                    "limit": limit,
+                },
+                {"matched": matched, "chars": len(text)},
+            )
+        )
+        return text
+
+
+def as_evidence(text: str, doc_id: str, label: str, role: SourceRole) -> RetrievedChunk:
+    """Wrap a tool's answer (an image reading, a table query) as one more piece
+    of evidence, so the draft and the validator see it like any passage."""
+    result = SearchResult(
+        chunk_id=f"{label}:{doc_id}:{hashlib.sha1(text.encode()).hexdigest()[:8]}",
+        score=1.0,
+        text=text,
+        source=label,
+        doc_id=doc_id,
+        element_types=["tool"],
+    )
+    return RetrievedChunk(chunk=result, source_role=role)
 
 
 def sources_for(roles: list[str], sources: list[SourceSpec]) -> list[SourceSpec]:

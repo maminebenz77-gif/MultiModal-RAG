@@ -36,6 +36,7 @@ from pydantic_ai.models import Model
 from .agents import DocgenAgents
 from .agents.deps import AnswerDeps, HumanChannel
 from .agents.writers import harmonize_prompt
+from .enhancements import NONE, Enhancements
 from .sources import SourceSpec
 from .state import Answer, Question
 from .tools import DocgenTools
@@ -60,6 +61,8 @@ class OrchestratorDeps:
     questions: list[Question]
     human: HumanChannel | None
     results: dict[str, QuestionResult] = field(default_factory=dict)
+    brief: str = ""
+    enhancements: Enhancements = NONE
 
 
 _INSTRUCTIONS = """You coordinate answering a list of questions about one document set. For \
@@ -113,6 +116,8 @@ def build_orchestrator(model: Model) -> Agent[OrchestratorDeps, str]:
             question=question["text"],
             related_context=related_context,
             human=d.human,
+            brief=d.brief,
+            enhancements=d.enhancements,
         )
         try:
             result = await d.agents.answerer.run("Answer the question.", deps=deps)
@@ -156,8 +161,12 @@ def run_pydantic_docgen(
     sources: list[SourceSpec],
     questions: list[Question],
     human: HumanChannel | None,
+    brief: str = "",
+    enhancements: Enhancements = NONE,
 ) -> dict[str, QuestionResult]:
-    deps = OrchestratorDeps(agents, tools, sources, questions, human)
+    deps = OrchestratorDeps(
+        agents, tools, sources, questions, human, brief=brief, enhancements=enhancements
+    )
     orchestrator.run_sync("Answer every question.", deps=deps)
 
     answered = {qid: r for qid, r in deps.results.items() if r.text is not None}

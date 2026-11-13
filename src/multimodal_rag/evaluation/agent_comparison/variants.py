@@ -22,6 +22,7 @@ from langgraph.types import Command
 from ... import usage_meter
 from ...docgen.agents import DocgenAgents
 from ...docgen.checkpointer import build_checkpointer
+from ...docgen.enhancements import NONE, Enhancements
 from ...docgen.graph import build_graph
 from ...docgen.hybrid_graph import build_hybrid_graph
 from ...docgen.pydantic_agent import build_orchestrator, run_pydantic_docgen
@@ -68,7 +69,9 @@ class RunRecord:
         return asdict(self)
 
 
-def _initial_state(questions: list[Question], sources: list[SourceSpec]) -> DocGenState:
+def _initial_state(
+    questions: list[Question], sources: list[SourceSpec], brief: str = ""
+) -> DocGenState:
     return {
         "sources": sources,
         "questions": questions,
@@ -77,7 +80,7 @@ def _initial_state(questions: list[Question], sources: list[SourceSpec]) -> DocG
         "review": {"decision": "pending", "flagged_question_ids": [], "guidance": None},
         "current": None,
         "usage": {"llm_calls": 0},
-        "request": {"text": "", "corrections": []},
+        "request": {"text": brief, "corrections": []},
         "output_path": None,
     }
 
@@ -126,6 +129,8 @@ def run_variant(
     field_name: str,
     dossier: str,
     repeat: int,
+    brief: str = "",
+    enhancements: Enhancements = NONE,
 ) -> RunRecord:
     record = RunRecord(variant, field_name, dossier, repeat)
     recorder = ToolRecorder()
@@ -151,6 +156,8 @@ def run_variant(
                     sources,
                     questions,
                     human,
+                    brief=brief,
+                    enhancements=enhancements,
                 )
                 record.outcomes = [
                     QuestionOutcome(
@@ -166,13 +173,21 @@ def run_variant(
                 with build_checkpointer(Path(tmp) / "checkpoints.sqlite") as checkpointer:
                     if variant == "langgraph":
                         graph = build_graph(
-                            stack, checkpointer=checkpointer, output_dir=Path(tmp), tools=tools
+                            stack,
+                            checkpointer=checkpointer,
+                            output_dir=Path(tmp),
+                            tools=tools,
+                            enhancements=enhancements,
                         )
                     else:
                         graph = build_hybrid_graph(
-                            agents, tools, checkpointer=checkpointer, output_dir=Path(tmp)
+                            agents,
+                            tools,
+                            checkpointer=checkpointer,
+                            output_dir=Path(tmp),
+                            enhancements=enhancements,
                         )
-                    final = _drive_graph(graph, _initial_state(questions, sources), human)
+                    final = _drive_graph(graph, _initial_state(questions, sources, brief), human)
                 record.outcomes = _graph_outcomes(final)
         except Exception:
             record.error = traceback.format_exc()[-2000:]

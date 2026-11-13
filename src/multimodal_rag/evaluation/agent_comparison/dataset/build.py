@@ -833,8 +833,10 @@ def main() -> None:
     # bytes -- and ingestion keys on content hash, so an already-ingested
     # corpus would be re-embedded from scratch. Overwrite only on purpose.
     if (ROOT / "comparison_qa.json").exists() and "--force" not in sys.argv:
-        raise SystemExit(f"{ROOT} already exists; pass --force to rebuild it (this changes "
-                         "every file's bytes, so the next comparison run re-ingests).")
+        raise SystemExit(
+            f"{ROOT} already exists; pass --force to rebuild it (this changes "
+            "every file's bytes, so the next comparison run re-ingests)."
+        )
     for field in ("fuel", "oil"):
         if (ROOT / field).exists():
             shutil.rmtree(ROOT / field)

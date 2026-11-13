@@ -25,9 +25,12 @@ from pydantic_ai import Agent, ModelRetry, RunContext
 from pydantic_ai.models import Model
 from pydantic_ai.tools import ToolDefinition
 
+from ..guidance import ANSWER_RULES, brief_section
 from ..nodes.retrieval import chunk_label
+from ..table_query import Filter
+from ..tools import as_evidence
 from .deps import AnswerDeps
-from .models import DraftAnswer, Verdict
+from .models import DraftAnswer, TableFilter, Verdict
 
 MAX_SELF_VALIDATIONS = 3
 """Rejections before the agent is told to ask the human -- the same budget
@@ -37,28 +40,55 @@ OUTPUT_RETRIES = 7
 """3 rejections, the ask-the-human nudge, then 3 more after the human
 replied -- mirrors the graph's 3 attempts, escalate, 3 fresh attempts."""
 
-_INSTRUCTIONS = """You answer ONE question about technical documents (aviation fuel and turbine \
-oil qualification dossiers, and the reference specifications they are checked against), using \
-ONLY what your tools return. Never use outside knowledge and never guess a value.
+# Domain-free on purpose: the first round's version named the field it was
+# tested on, which the LangGraph design's prompts never did -- an unfair
+# head start, and wrong for a tool meant for any document set. The domain
+# now comes only from the user's brief (deps.brief).
+_INSTRUCTIONS = """You answer ONE question about a set of documents, using ONLY what your tools \
+return. Never use outside knowledge and never guess a value.
 
 How to work:
 - If you are unsure which documents exist, call inspect_corpus: it lists every document with \
-its doc_id, type, sections and table columns. Pass doc_ids to search to look inside specific \
-documents (a scanned certificate, a log workbook, the additive register...).
-- search the 'task_docs' source for the batch/lot being examined and the 'reference_kb' \
-source for specification limits, approval lists and registers.
+its doc_id, type, sections, table columns and images. Pass doc_ids to search to look inside \
+specific documents.
+- The 'task_docs' source holds the documents being examined; 'reference_kb' holds the \
+requirements and reference documents they are checked against.
 - Search several times with different specific terms when the first results don't contain \
 the answer. Values can hide in tables, scanned images or large spreadsheets.
-- Apply rules exactly as the documents state them (conditional limits, engine-variant limits, \
-which revision is current) and convert units when needed.
+- Apply rules exactly as the documents state them -- conditions, categories, which revision \
+is current -- and convert units when needed.
 - If the documents genuinely do not contain the answer, say so (status 'not_in_documents').
 - Name the documents your values come from."""
+
+_CLARIFY_FIRST = """Before searching, decide whether the answer depends on a fact about the \
+person asking that no document could hold (which of their own assets, sites, agreements or \
+options they mean -- often phrased with "our", "my", "we"). If it does, call ask_human FIRST, \
+explaining what you would need to know, then answer for the case they describe."""
 
 
 def _only_with_human(
     ctx: RunContext[AnswerDeps], tool_def: ToolDefinition
 ) -> ToolDefinition | None:
     return tool_def if ctx.deps.human is not None else None
+
+
+def _only_with_images(
+    ctx: RunContext[AnswerDeps], tool_def: ToolDefinition
+) -> ToolDefinition | None:
+    return tool_def if ctx.deps.enhancements.image_tool else None
+
+
+def _only_with_tables(
+    ctx: RunContext[AnswerDeps], tool_def: ToolDefinition
+) -> ToolDefinition | None:
+    return tool_def if ctx.deps.enhancements.table_tool else None
+
+
+def _role_of(deps: AnswerDeps, doc_id: str) -> str | None:
+    for source in deps.sources:
+        if any(o.doc_id == doc_id for o in deps.tools.outline(source)):
+            return source.role
+    return None
 
 
 def build_answerer(
@@ -80,6 +110,12 @@ def build_answerer(
             f"QUESTION ({d.question_id}): {d.question}",
             f"Sources you may search: {', '.join(s.role for s in d.sources)}.",
         ]
+        if d.brief:
+            parts.insert(0, brief_section(d.brief).strip())
+        if d.enhancements.answer_rules:
+            parts.append(ANSWER_RULES)
+        if d.enhancements.clarify_first and d.human is not None and not d.human_guidance:
+            parts.append(_CLARIFY_FIRST)
         if d.related_context:
             parts.append(
                 f"Related earlier answers (for references like 'it'):\n{d.related_context}"
@@ -132,6 +168,57 @@ def build_answerer(
         )
         return f"{outcome.note}\n\n{body}" if outcome.note else body
 
+    @agent.tool(prepare=_only_with_images)
+    def inspect_image(ctx: RunContext[AnswerDeps], doc_id: str, question: str) -> str:
+        """Ask a specific question about the images (scans, photographed tables, charts) in one
+        document, read again by a vision model. Use it when a value may be printed in an image.
+
+        Args:
+            doc_id: The document holding the image (from inspect_corpus or a search result).
+            question: Exactly what to read from the image.
+        """
+        d = ctx.deps
+        text = d.tools.inspect_image(doc_id, question, d.sources, d.question_id)
+        role = _role_of(d, doc_id)
+        if role:
+            d.evidence.append(as_evidence(text, doc_id, "image reading", role))  # type: ignore[arg-type]
+        return text
+
+    @agent.tool(prepare=_only_with_tables)
+    def query_table(
+        ctx: RunContext[AnswerDeps],
+        doc_id: str,
+        filters: list[TableFilter],
+        sort_by: str | None = None,
+        descending: bool = False,
+        limit: int = 10,
+    ) -> str:
+        """Exact row lookup in a spreadsheet: keep the rows matching every filter, optionally
+        sorted by a column, and return the first `limit`. Use it for "which rows", "the highest /
+        lowest / latest", or one entity's rows, instead of hoping a search returns the right rows.
+
+        Args:
+            doc_id: The spreadsheet's doc_id.
+            filters: Column conditions that must all hold.
+            sort_by: Optional column to sort by (numbers sort numerically).
+            descending: Sort from highest to lowest.
+            limit: How many rows to return (at most 50).
+        """
+        d = ctx.deps
+        text = d.tools.query_table(
+            doc_id,
+            [Filter(f.column, f.op, f.value) for f in filters],
+            sort_by,
+            descending,
+            limit,
+            d.sources,
+            d.question_id,
+        )
+        role = _role_of(d, doc_id)
+        if role:
+            d.evidence.append(as_evidence(text, doc_id, "table query", role))  # type: ignore[arg-type]
+        return text
+
     @agent.tool(prepare=_only_with_human)
     def ask_human(
         ctx: RunContext[AnswerDeps],
@@ -181,7 +268,14 @@ def build_answerer(
         # usage is NOT shared with the parent run: a shared RunUsage would make
         # each nested run check the CUMULATIVE request count against its own
         # default limit. Cost is metered at the model instead (usage_meter).
-        verdict = await judge(validator, d.question, output.answer, d.evidence)
+        verdict = await judge(
+            validator,
+            d.question,
+            output.answer,
+            d.evidence,
+            brief=d.brief,
+            strict=d.enhancements.strict_validator,
+        )
         if verdict.valid:
             return output
         d.validation_failures += 1

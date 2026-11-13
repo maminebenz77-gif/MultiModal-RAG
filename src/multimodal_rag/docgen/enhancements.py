@@ -1,0 +1,66 @@
+"""Named switches for every docgen answering enhancement.
+
+Each enhancement is a switch rather than an edit to the baseline, for one
+reason: the agent-comparison tuning (evaluation/agent_comparison/tune.py)
+must be able to turn each one on and off, measure it, and keep or drop it --
+and record that history. A baseline that only existed as an older commit
+could not be re-measured next to its successors.
+
+Everything defaults to off, so production behaviour only changes when a
+configuration is chosen on purpose.
+
+Every prompt these switches add is written for documents in general --
+"a requirement", "a measured value", "a document" -- never for one domain.
+What makes a run about fuel, oil or anything else is the user's own brief
+(DocGenState.request.text), passed through to every prompt.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, fields, replace
+
+
+@dataclass(frozen=True)
+class Enhancements:
+    answer_rules: bool = False
+    """Answer/agent instructions v2: exact values + units + source, decisions
+    spelled out as value vs limit, all readings for an ambiguous question,
+    general statements are not evidence, follow pointers to other documents."""
+
+    strict_validator: bool = False
+    """Validator v2: also rejects unjustified pass/fail conclusions, answers
+    resting on general statements, silent choice of one reading, and
+    assumed facts about the requester."""
+
+    multi_search: bool = False
+    """Graph designs: the search plan may contain up to three searches, each
+    with its own document filter, instead of one."""
+
+    doubt_not_found: bool = False
+    """Graph designs: a first-attempt "not in the documents" answer is sent
+    back for one more, differently planned search before it is accepted."""
+
+    image_tool: bool = False
+    """inspect_image: re-read an image in a document with a specific question,
+    through the vision model."""
+
+    table_tool: bool = False
+    """query_table: filter and sort a spreadsheet's rows by column, instead of
+    hoping similarity search returns the right 30-row batch."""
+
+    clarify_first: bool = False
+    """Before answering, decide whether the question depends on a fact about
+    the requester that no document can hold; if so, ask at once."""
+
+    def on(self) -> list[str]:
+        return [f.name for f in fields(self) if getattr(self, f.name)]
+
+    def with_(self, *names: str) -> Enhancements:
+        return replace(self, **{n: True for n in names})
+
+    @classmethod
+    def of(cls, *names: str) -> Enhancements:
+        return cls().with_(*names)
+
+
+NONE = Enhancements()

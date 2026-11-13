@@ -1,0 +1,766 @@
+{
+ "variant": "langgraph",
+ "field": "fuel",
+ "dossier": "dossier-2",
+ "repeat": 1,
+ "seconds": 128.8261480331421,
+ "requests": 41,
+ "input_tokens": 50070,
+ "output_tokens": 3692,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d2-q1",
+   "answer": "The final boiling point reported for batch CP-0977 is 262.5 \u00b0C.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q2",
+   "answer": "The tank-sampling record for batch CP-0977 flagged for low conductivity is Tank S-CP-1187, with a measured conductivity of 797.4 pS/m. The remark notes that it is 'Below conductivity limit -- SDA re-dosed, resample passed.'",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q3",
+   "answer": "The flash point of batch CP-0977, as measured by the Abel closed-cup method, is 39.2 \u00b0C.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q4",
+   "answer": "The mercaptan sulfur content for batch CP-0977 is not specified, with the only reported sulfur content being the total sulfur at 0.14 % m/m.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q5",
+   "answer": "Batch CP-0977 does not meet the smoke point requirement of VAE-FS-201 Rev D, as its smoke point is 21.0 mm, which is below the minimum requirement of 25.0 mm. However, the fuel is acceptable because its naphthalenes content is 1.38% v/v, which is below the threshold of 1.50% v/v specified for fuels with lower smoke points.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d2-q6",
+   "answer": "Batch CP-0977 is suitable for the Varden TF-90 series engines, having been specifically prepared for them. It is classified as aviation turbine fuel, kerosene type, and has undergone a qualification review to confirm compliance with the necessary standards.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3372
+   },
+   "at": 1794570305.259294
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q1",
+   "args": {
+    "query": "final boiling point",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570308.3198762
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "low conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794570314.348023
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794570314.910601
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "low conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570322.125032
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570322.597992
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "low conductivity || conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570327.675031
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "conductivity low",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794570337.474306
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "low conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794570344.212903
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570344.58534
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "low conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794570351.694855
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570352.420628
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q2",
+   "args": {
+    "query": "remarks low conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "at": 1794570352.947529
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q3",
+   "args": {
+    "query": "flash point CP-0977",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570360.141818
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q4",
+   "args": {
+    "query": "mercaptan sulfur content",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796",
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796",
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570369.158453
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q4",
+   "args": {
+    "query": "mercaptan sulfur",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570369.6982982
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q4",
+   "args": {
+    "query": "sulfur content",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570370.105491
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q4",
+   "args": {
+    "query": "mercaptan sulfur content",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796",
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796",
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570377.680736
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570384.63045
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794570385.0641322
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570385.5995462
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1794570386.233899
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570396.8482869
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794570397.202422
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570397.6733959
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1794570398.0876539
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa"
+    ],
+    "doc_ids_applied": [
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa"
+    ]
+   },
+   "at": 1794570398.503118
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q5",
+   "args": {
+    "query": "smoke point",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1794570399.004556
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "suitable criteria for engines",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570410.681532
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "suitable criteria for engines",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794570411.088062
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "batch CP-0977 results",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796",
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ],
+    "doc_ids_applied": [
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796",
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "12d51957fe9a76ec33377da6d3bb1f600c37aca6dadcae6da6816f50802f5845"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa",
+     "44f2afbfa680c82216bb36d49eb42ee9b6447e4535559e859d2c676828ac7314",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570411.6685581
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "batch CP-0977 results",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794570412.135763
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "engine fuel specifications",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "02b1e0a66c9eb95397d857d1dfe4adfc777f81d03e9f1ee2650f982eabb05eaa",
+     "962e592fc2358eceb8f078aaf41d5c60910c9d0ade8c09432f66207853386e6a",
+     "b58fa6c8fc52736db2255204d9adf6368123a68d3a3be9f996482c207d552796"
+    ]
+   },
+   "at": 1794570412.545117
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d2-q6",
+   "args": {
+    "query": "engine fuel specifications",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793",
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793",
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793"
+    ]
+   },
+   "at": 1794570412.8918211
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "fuel-d2-q2",
+   "note": {
+    "what_i_searched": "'low conductivity || conductivity' for batch CP-0977",
+    "what_i_found": "The tank-sampling record for batch CP-0977 from Sample ID S-CP-1187 taken on 2025-07-30 from Tank T-3 showed a measured conductivity of 21.3 pS/m which was flagged as below the conductivity limit.",
+    "why_not_enough": "The only record found was S-CP-1187, but there might be other records flagged for low conductivity that were not mentioned. Additionally, the specific conductivity limit that defines 'low conductivity' isn't provided, making it unclear how many records are actually flagged and whether any other values meet the criteria.",
+    "question_for_human": "What is the defined conductivity limit for low conductivity for batch CP-0977?"
+   },
+   "action": "reformulate",
+   "reply_text": "Look at the remarks column of the tank sampling log.",
+   "at": 1794570334.796919
+  }
+ ],
+ "hint_reached_model": {
+  "fuel-d2-q2": true
+ }
+}

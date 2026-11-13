@@ -70,6 +70,7 @@ graph-building, error-handling, or usage-tracking concern.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any, Literal
 
@@ -80,6 +81,7 @@ from langgraph.types import RetryPolicy
 
 from ..providers.base import LLMProvider
 from ..providers.factory import get_llm
+from .enhancements import NONE, Enhancements
 from .node_tracing import traced_node
 from .nodes.answering import (
     escalate,
@@ -93,6 +95,7 @@ from .nodes.answering import (
     route_after_validation,
     select_next_question,
 )
+from .nodes.clarify import clarify_question, note_for
 from .nodes.configuration import (
     InterpretParseError,
     build_questions,
@@ -107,10 +110,30 @@ from .nodes.harmonize import HarmonizeParseError, harmonize_answers_text
 from .nodes.review import human_review, route_after_review
 from .stack import DocgenStack
 from .state import Attempt, DocGenState
-from .tools import DocgenTools
+from .table_query import Filter
+from .tools import DocgenTools, as_evidence
 from .validation import validate_answer
 
 _TRANSIENT_RETRY = RetryPolicy(max_attempts=3)
+
+_NOT_FOUND = re.compile(
+    r"\b(not (found|provided|included|specified|reported|mentioned|available|stated|given)"
+    r"|does not (include|provide|contain|specify|mention|state|report)|do not (include|provide|"
+    r"contain|specify|mention|state|report)|no (information|data|mention|record)|insufficient "
+    r"information|cannot be (determined|confirmed|verified))\b",
+    re.IGNORECASE,
+)
+
+
+DOUBT_REASON = (
+    "The answer says the information is missing after a single search plan. Before concluding, "
+    "search other documents in the outline (scans and images, spreadsheets, declarations, "
+    "reference documents) with different terms."
+)
+
+
+def says_not_found(answer: str) -> bool:
+    return bool(_NOT_FOUND.search(answer or ""))
 
 
 def _route_at_start(state: DocGenState) -> Literal["answer", "configure"]:
@@ -123,8 +146,68 @@ def build_graph(
     checkpointer: BaseCheckpointSaver | None = None,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     tools: DocgenTools | None = None,
+    enhancements: Enhancements = NONE,
 ) -> CompiledStateGraph:
     llm = llm or get_llm()
+    e = enhancements
+
+    def brief_of(state: DocGenState) -> str:
+        # The user's own words about what they are working on -- the only
+        # place a run's domain comes from (docgen/guidance.py).
+        return (state.get("request") or {}).get("text", "") or ""
+
+    def run_plan(plan: Any, question: Any, sources: list[Any]) -> list[Any]:
+        assert tools is not None
+        chunks: list[Any] = []
+        for query, doc_ids in plan.all_searches():
+            chunks.extend(tools.search_sources(query, sources, doc_ids, question["id"]))
+        role_of = {}
+        for source in sources:
+            for outline in tools.outline(source):
+                role_of[outline.doc_id] = source.role
+        if e.table_tool:
+            for t in plan.tables[:2]:
+                if t.doc_id in role_of:
+                    text = tools.query_table(
+                        t.doc_id,
+                        [Filter(**f) for f in t.filters],
+                        t.sort_by,
+                        t.descending,
+                        t.limit,
+                        sources,
+                        question["id"],
+                    )
+                    chunks.append(as_evidence(text, t.doc_id, "table query", role_of[t.doc_id]))
+        if e.image_tool:
+            for doc_id, image_question in plan.images[:2]:
+                if doc_id in role_of:
+                    text = tools.inspect_image(
+                        doc_id, image_question or question["text"], sources, question["id"]
+                    )
+                    chunks.append(as_evidence(text, doc_id, "image reading", role_of[doc_id]))
+        return chunks
+
+    def clarify_node(state: DocGenState) -> dict[str, Any]:
+        current = state["current"]
+        assert current is not None
+        if current.get("clarified") or current["human_guidance"] or current["attempts"]:
+            return {"current": {**current, "clarified": True}}
+        question = question_by_id(state["questions"], current["question_id"])
+        decision, called = clarify_question(question["text"], brief_of(state), llm)
+        update: dict[str, Any] = {
+            "current": {**current, "clarified": True},
+            "usage": {"llm_calls": state["usage"]["llm_calls"] + (1 if called else 0)},
+        }
+        if decision.needs_requester_info:
+            update["questions"] = escalate(state)["questions"]
+            update["current"]["escalation"] = note_for(decision, question["text"])
+            update["current"]["ask_first"] = True
+        return update
+
+    def route_after_clarify(state: DocGenState) -> Literal["ask", "attempt"]:
+        current = state["current"]
+        return "ask" if current is not None and current.get("ask_first") else "attempt"
+
     # The same inspect/search implementation the Pydantic AI agents wrap as
     # tools (docgen/tools.py) -- here called as fixed graph steps.
     tools = tools or DocgenTools(stack.retriever, stack.keyword_store)
@@ -203,13 +286,21 @@ def build_graph(
                 current["human_guidance"],
                 state.get("corpus_outline"),
                 llm,
+                brief=brief_of(state),
+                enhancements=e,
             )
-            query = plan.query
+            query = " || ".join(q for q, _ in plan.all_searches())
             calls += 1
             sources = [s for s in state["sources"] if s.role in question["sources_required"]]
-            chunks = tools.search_sources(query, sources, plan.doc_ids, question["id"])
+            chunks = run_plan(plan, question, sources)
             answer = generate_answer_text(
-                question["text"], chunks, current["attempts"], current["human_guidance"], llm
+                question["text"],
+                chunks,
+                current["attempts"],
+                current["human_guidance"],
+                llm,
+                brief=brief_of(state),
+                rules=e.answer_rules,
             )
             calls += 1
         except Exception as exc:
@@ -248,8 +339,28 @@ def build_graph(
             # rejected attempt above -- there is no answer to judge.
             return {}
         question = question_by_id(state["questions"], current["question_id"])
+        if e.doubt_not_found and not current["attempts"] and says_not_found(current["answer"]):
+            # One search plan is a thin basis for "it isn't there": send the
+            # first such answer back for a differently planned search, at no
+            # model cost. A genuinely absent fact survives the second look.
+            doubt: Attempt = {
+                "query": current["query"],
+                "chunks": current["chunks"],
+                "answer": current["answer"],
+                "reason": DOUBT_REASON,
+            }
+            return {
+                "current": {**current, "valid": False, "attempts": [*current["attempts"], doubt]}
+            }
         try:
-            result = validate_answer(question["text"], current["answer"], current["chunks"], llm)
+            result = validate_answer(
+                question["text"],
+                current["answer"],
+                current["chunks"],
+                llm,
+                brief=brief_of(state),
+                strict=e.strict_validator,
+            )
         except Exception as exc:
             # Reaching the except block means validate_answer did NOT
             # take its own zero-chunks short-circuit (that path never
@@ -346,7 +457,7 @@ def build_graph(
     builder.add_conditional_edges(
         "select_next_question",
         route_after_select,
-        {"attempt": "attempt_answer", "end": "harmonize_answers"},
+        {"attempt": "clarify" if e.clarify_first else "attempt_answer", "end": "harmonize_answers"},
     )
     builder.add_edge("harmonize_answers", "human_review")
     builder.add_conditional_edges(
@@ -355,6 +466,13 @@ def build_graph(
         {"approved": "generate_document", "edit_requested": "select_next_question"},
     )
     builder.add_edge("generate_document", END)
+    if e.clarify_first:
+        builder.add_node(
+            "clarify", traced_node("clarify", clarify_node), retry_policy=_TRANSIENT_RETRY
+        )
+        builder.add_conditional_edges(
+            "clarify", route_after_clarify, {"ask": "ask_human", "attempt": "attempt_answer"}
+        )
     builder.add_edge("attempt_answer", "validate_answer")
     builder.add_conditional_edges(
         "validate_answer",

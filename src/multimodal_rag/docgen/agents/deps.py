@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
+from ..enhancements import NONE, Enhancements
 from ..nodes.retrieval import RetrievedChunk
 from ..sources import SourceSpec
 from ..state import Attempt, EscalationNote
@@ -39,6 +40,9 @@ class AnswerDeps:
     """Only the sources THIS question may search (its sources_required)."""
     question_id: str
     question: str
+    brief: str = ""
+    """The user's own description of the job -- the only domain context."""
+    enhancements: Enhancements = NONE
     related_context: str = ""
     """Earlier answers the caller judged relevant -- empty for an unrelated
     question, so each question starts from a clean context."""

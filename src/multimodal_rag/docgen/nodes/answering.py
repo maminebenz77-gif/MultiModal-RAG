@@ -27,12 +27,14 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from ...providers.base import LLMProvider
 from ...providers.factory import get_llm
 from ...tracing import get_rendered_prompt, traced_span, update_span_output
+from ..enhancements import NONE, Enhancements
+from ..guidance import ANSWER_RULES, brief_section
 from ..state import Attempt, DocGenState, InProgress, Question
 from .retrieval import RetrievedChunk, format_chunks
 
@@ -52,7 +54,7 @@ _ANSWER_PROMPT_NAME = "docgen_answer_prompt"
 _ANSWER_PROMPT = """## ROLE
 You are a careful research assistant. Answer the QUESTION using only the CONTEXT given -- do \
 not use outside knowledge, and do not guess at anything the CONTEXT doesn't support.
-{{history}}
+{{brief}}{{rules}}{{history}}
 ## QUESTION
 {{question}}
 
@@ -147,12 +149,8 @@ def formulate_query(
     prior_qa_section = (
         _PRIOR_QA_SECTION.format(pairs=_format_prior_qa(prior_qa)) if prior_qa else ""
     )
-    guidance_section = (
-        _GUIDANCE_SECTION.format(guidance=human_guidance) if human_guidance else ""
-    )
-    history_section = (
-        _RETRY_SECTION.format(attempts=_format_attempts(attempts)) if attempts else ""
-    )
+    guidance_section = _GUIDANCE_SECTION.format(guidance=human_guidance) if human_guidance else ""
+    history_section = _RETRY_SECTION.format(attempts=_format_attempts(attempts)) if attempts else ""
     prompt = get_rendered_prompt(
         _QUERY_PROMPT_NAME,
         _QUERY_PROMPT,
@@ -177,7 +175,7 @@ You plan ONE search of a document retrieval system for a QUESTION.
 3. Using the CORPUS OUTLINE (each document's doc_id, name, type, sections and table columns), \
 choose the doc_ids of the documents most likely to contain the answer, or an empty list to \
 search everything. Narrow only when the outline makes the right documents clear.
-{{prior_qa}}{{history}}
+{{brief}}{{prior_qa}}{{history}}
 ## CORPUS OUTLINE
 {{outline}}
 
@@ -189,10 +187,61 @@ Respond with EXACTLY one JSON object, nothing else:
 {"query": "<search query>", "doc_ids": ["<doc_id>", ...]}"""
 
 
+_SEARCH_PLAN_V2_PROMPT_NAME = "docgen_search_plan_v2_prompt"
+
+_SEARCH_PLAN_V2_PROMPT = """## ROLE
+You plan how to find the evidence for a QUESTION in a set of documents.
+
+## TASK
+1. Resolve any pronouns or references in the QUESTION using the PRIOR QUESTIONS AND ANSWERS.
+2. Plan up to {{max_searches}} searches. Each has short, concrete search terms and, optionally, \
+the doc_ids (from the CORPUS OUTLINE) to search inside. Use separate searches for separate parts \
+of the question -- for example the measured result and the requirement it must meet -- and \
+search each document type where the value could be: a report, a scanned certificate, a \
+spreadsheet, a declaration, a reference document.{{tool_tasks}}
+{{brief}}{{prior_qa}}{{history}}
+## CORPUS OUTLINE
+{{outline}}
+
+## QUESTION
+{{question}}
+
+## OUTPUT FORMAT
+Respond with EXACTLY one JSON object, nothing else:
+{{output_format}}"""
+
+_TABLE_TASK = """
+3. If the answer needs specific rows of a spreadsheet (rows matching a value, the highest, \
+lowest or latest), add a table query: the spreadsheet's doc_id, filters on its columns (op is \
+one of =, !=, contains, >, >=, <, <=), an optional column to sort by, and how many rows."""
+
+_IMAGE_TASK = """
+4. If the answer may be printed inside an image (a scan, a photographed table, a chart), add an \
+image question: the doc_id of the document holding the image and the exact question to ask \
+about it."""
+
+
+@dataclass(frozen=True)
+class TableQuerySpec:
+    doc_id: str
+    filters: list[dict[str, str]]
+    sort_by: str | None = None
+    descending: bool = False
+    limit: int = 10
+
+
 @dataclass(frozen=True)
 class SearchPlan:
     query: str
     doc_ids: list[str] | None
+    searches: list[tuple[str, list[str] | None]] = field(default_factory=list)
+    """Every planned search (the first is `query`/`doc_ids`)."""
+    tables: list[TableQuerySpec] = field(default_factory=list)
+    images: list[tuple[str, str]] = field(default_factory=list)
+    """(doc_id, question) pairs for inspect_image."""
+
+    def all_searches(self) -> list[tuple[str, list[str] | None]]:
+        return self.searches or [(self.query, self.doc_ids)]
 
 
 def _parse_search_plan(raw: str) -> SearchPlan:
@@ -212,6 +261,52 @@ def _parse_search_plan(raw: str) -> SearchPlan:
     return SearchPlan(raw.strip(), None)
 
 
+def _ids(value: Any) -> list[str] | None:
+    return [str(i) for i in value] if isinstance(value, list) and value else None
+
+
+def _parse_search_plan_v2(raw: str, max_searches: int) -> SearchPlan:
+    match = _JSON_OBJECT_RE.search(raw)
+    parsed: Any = None
+    if match:
+        try:
+            parsed = json.loads(match.group(0))
+        except json.JSONDecodeError:
+            parsed = None
+    if not isinstance(parsed, dict):
+        return SearchPlan(raw.strip(), None)
+    searches = [
+        (str(item["query"]).strip(), _ids(item.get("doc_ids")))
+        for item in parsed.get("searches", [])
+        if isinstance(item, dict) and item.get("query")
+    ][:max_searches]
+    tables = []
+    for item in parsed.get("table_queries", []) or []:
+        if isinstance(item, dict) and item.get("doc_id"):
+            filters = [
+                f
+                for f in item.get("filters", []) or []
+                if isinstance(f, dict) and {"column", "op", "value"} <= set(f)
+            ]
+            tables.append(
+                TableQuerySpec(
+                    str(item["doc_id"]),
+                    [{k: str(f[k]) for k in ("column", "op", "value")} for f in filters],
+                    item.get("sort_by") or None,
+                    bool(item.get("descending", False)),
+                    int(item.get("limit", 10) or 10),
+                )
+            )
+    images = [
+        (str(item["doc_id"]), str(item.get("question", "")))
+        for item in parsed.get("image_questions", []) or []
+        if isinstance(item, dict) and item.get("doc_id")
+    ]
+    if not searches:
+        return SearchPlan(raw.strip(), None, [], tables, images)
+    return SearchPlan(searches[0][0], searches[0][1], searches, tables, images)
+
+
 def formulate_search(
     question: str,
     prior_qa: list[tuple[str, str]],
@@ -219,6 +314,8 @@ def formulate_search(
     human_guidance: str | None,
     outline: str | None,
     llm: LLMProvider | None = None,
+    brief: str = "",
+    enhancements: Enhancements = NONE,
 ) -> SearchPlan:
     """formulate_query plus document scoping: with a corpus outline, the
     model also picks which documents to search (inspect_corpus's fixed-step
@@ -232,12 +329,41 @@ def formulate_search(
         _PRIOR_QA_SECTION.format(pairs=_format_prior_qa(prior_qa)) if prior_qa else ""
     )
     guidance_section = _GUIDANCE_SECTION.format(guidance=human_guidance) if human_guidance else ""
-    history_section = (
-        _RETRY_SECTION.format(attempts=_format_attempts(attempts)) if attempts else ""
-    )
+    history_section = _RETRY_SECTION.format(attempts=_format_attempts(attempts)) if attempts else ""
+    e = enhancements
+    if e.multi_search or e.table_tool or e.image_tool:
+        max_searches = 3 if e.multi_search else 1
+        output = '{"searches": [{"query": "<terms>", "doc_ids": ["<doc_id>", ...]}]'
+        if e.table_tool:
+            output += (
+                ', "table_queries": [{"doc_id": "<id>", "filters": [{"column": "<name>", '
+                '"op": "=", "value": "<v>"}], "sort_by": "<column or null>", '
+                '"descending": true, "limit": 10}]'
+            )
+        if e.image_tool:
+            output += ', "image_questions": [{"doc_id": "<id>", "question": "<question>"}]'
+        output += "}  (use [] for any list you do not need)"
+        prompt = get_rendered_prompt(
+            _SEARCH_PLAN_V2_PROMPT_NAME,
+            _SEARCH_PLAN_V2_PROMPT,
+            max_searches=str(max_searches),
+            tool_tasks=(_TABLE_TASK if e.table_tool else "")
+            + (_IMAGE_TASK if e.image_tool else ""),
+            brief=brief_section(brief),
+            prior_qa=prior_qa_section,
+            history=guidance_section + history_section,
+            outline=outline,
+            question=question,
+            output_format=output,
+        )
+        with traced_span("docgen_formulate_search", as_type="generation", input=prompt) as span:
+            raw = llm.generate([{"role": "user", "content": prompt}])
+            update_span_output(span, raw)
+        return _parse_search_plan_v2(raw, max_searches)
     prompt = get_rendered_prompt(
         _SEARCH_PLAN_PROMPT_NAME,
         _SEARCH_PLAN_PROMPT,
+        brief=brief_section(brief),
         prior_qa=prior_qa_section,
         history=guidance_section + history_section,
         outline=outline,
@@ -259,6 +385,8 @@ def generate_answer_text(
     attempts: list[Attempt] | None = None,
     human_guidance: str | None = None,
     llm: LLMProvider | None = None,
+    brief: str = "",
+    rules: bool = False,
 ) -> str:
     """Drafts an answer from the retrieved chunks. Shows prior REJECTED
     attempts (query/answer/reason) when retrying, so the model doesn't
@@ -266,15 +394,15 @@ def generate_answer_text(
     human's own guidance (set only after ask_human's "reformulate"
     action), shown ahead of that automated history."""
     llm = llm or get_llm()
-    guidance_section = (
-        _GUIDANCE_SECTION.format(guidance=human_guidance) if human_guidance else ""
-    )
+    guidance_section = _GUIDANCE_SECTION.format(guidance=human_guidance) if human_guidance else ""
     history_section = (
         _HISTORY_HEADER.format(attempts=_format_attempts(attempts)) if attempts else ""
     )
     prompt = get_rendered_prompt(
         _ANSWER_PROMPT_NAME,
         _ANSWER_PROMPT,
+        brief=brief_section(brief),
+        rules=("\n" + ANSWER_RULES + "\n") if rules else "",
         history=guidance_section + history_section,
         question=question,
         context=format_chunks(chunks),

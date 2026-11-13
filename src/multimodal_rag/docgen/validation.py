@@ -23,6 +23,7 @@ from dataclasses import dataclass
 from ..providers.base import LLMProvider
 from ..providers.factory import get_llm
 from ..tracing import get_rendered_prompt, traced_span, update_span_output, update_span_score
+from .guidance import STRICT_VALIDATOR_RULES, brief_section
 from .nodes.retrieval import RetrievedChunk, format_chunks
 
 _JSON_OBJECT_RE = re.compile(r"\{.*\}", re.DOTALL)
@@ -44,8 +45,10 @@ The ANSWER is VALID only if both are true:
 back, no contradictions.
 - It actually addresses the QUESTION asked, not something else.
 
-If either fails, the ANSWER is INVALID. Explain why in one sentence, specific enough that \
+{{extra_rules}}
+If any check fails, the ANSWER is INVALID. Explain why in one sentence, specific enough that \
 someone retrying with a different search could avoid the same mistake.
+{{brief}}
 
 ## OUTPUT FORMAT
 Respond with EXACTLY one JSON object, nothing else -- no markdown code fences, no prose before \
@@ -101,6 +104,8 @@ def validate_answer(
     answer: str,
     chunks: list[RetrievedChunk],
     llm: LLMProvider | None = None,
+    brief: str = "",
+    strict: bool = False,
 ) -> ValidationResult:
     """Raises ValidationParseError if the judge's output can't be
     parsed; propagates any provider/network error from get_llm() as-is
@@ -124,6 +129,8 @@ def validate_answer(
         question=question,
         context=format_chunks(chunks),
         answer=answer,
+        extra_rules=("\n" + STRICT_VALIDATOR_RULES + "\n") if strict else "",
+        brief=brief_section(brief),
     )
     with traced_span("docgen_validate_answer", as_type="generation", input=prompt) as span:
         raw = llm.generate([{"role": "user", "content": prompt}])

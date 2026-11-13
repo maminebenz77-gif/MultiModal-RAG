@@ -88,14 +88,22 @@ def write_escalation_note(
     """Returns (note, whether a response actually came back) -- the second
     value is for docgen/graph.py's usage counter, which only counts calls
     that returned, the same rule every other LLM node follows."""
-    attempts = "\n".join(
-        f"- query {a['query']!r} -> answer {a['answer']!r} -> rejected: {a['reason']}"
-        for a in current["attempts"]
-    ) or "- (none)"
+    attempts = (
+        "\n".join(
+            f"- query {a['query']!r} -> answer {a['answer']!r} -> rejected: {a['reason']}"
+            for a in current["attempts"]
+        )
+        or "- (none)"
+    )
     chunks = current["chunks"] or [c for a in current["attempts"] for c in a["chunks"]]
     evidence = "\n\n".join(f"[{chunk_label(c)}] {c.chunk.text[:700]}" for c in chunks[:8])
-    prompt = get_rendered_prompt(_NOTE_PROMPT_NAME, _NOTE_PROMPT, question=question,
-                                 attempts=attempts, evidence=evidence or "(none)")
+    prompt = get_rendered_prompt(
+        _NOTE_PROMPT_NAME,
+        _NOTE_PROMPT,
+        question=question,
+        attempts=attempts,
+        evidence=evidence or "(none)",
+    )
     try:
         with traced_span("docgen_escalation_note", as_type="generation", input=prompt) as span:
             raw = llm.generate([{"role": "user", "content": prompt}])

@@ -31,7 +31,7 @@ variant's configuration nodes, which the comparison doesn't exercise.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
@@ -42,6 +42,9 @@ from .agents import DocgenAgents
 from .agents.deps import AnswerDeps
 from .agents.validator import judge_sync
 from .agents.writers import escalation_prompt, harmonize_prompt, note_from
+from .enhancements import NONE, Enhancements
+from .graph import DOUBT_REASON, says_not_found
+from .guidance import brief_section
 from .node_tracing import traced_node
 from .nodes.answering import (
     escalate,
@@ -53,6 +56,7 @@ from .nodes.answering import (
     route_after_validation,
     select_next_question,
 )
+from .nodes.clarify import ClarifyDecision, note_for
 from .nodes.escalation import ask_human, fallback_note
 from .nodes.export import DEFAULT_OUTPUT_DIR, generate_document
 from .nodes.review import human_review, route_after_review
@@ -71,7 +75,38 @@ def build_hybrid_graph(
     tools: DocgenTools,
     checkpointer: BaseCheckpointSaver | None = None,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
+    enhancements: Enhancements = NONE,
 ) -> CompiledStateGraph:
+    e = enhancements
+
+    def brief_of(state: DocGenState) -> str:
+        return (state.get("request") or {}).get("text", "") or ""
+
+    def clarify_node(state: DocGenState) -> dict[str, Any]:
+        current = state["current"]
+        assert current is not None
+        if current.get("clarified") or current["human_guidance"] or current["attempts"]:
+            return {"current": {**current, "clarified": True}}
+        question = question_by_id(state["questions"], current["question_id"])
+        update: dict[str, Any] = {"current": {**current, "clarified": True}}
+        try:
+            out = agents.clarifier.run_sync(
+                f"{brief_section(brief_of(state))}\n## QUESTION\n{question['text']}"
+            ).output
+        except Exception:
+            return update
+        update["usage"] = _calls(state, 1)
+        if out.needs_requester_info:
+            decision = ClarifyDecision(True, out.missing_fact, out.question_for_human)
+            update["questions"] = escalate(state)["questions"]
+            update["current"]["escalation"] = note_for(decision, question["text"])
+            update["current"]["ask_first"] = True
+        return update
+
+    def route_after_clarify(state: DocGenState) -> Literal["ask", "attempt"]:
+        current = state["current"]
+        return "ask" if current is not None and current.get("ask_first") else "attempt"
+
     def attempt_answer_node(state: DocGenState) -> dict[str, Any]:
         current = state["current"]
         assert current is not None
@@ -85,6 +120,8 @@ def build_hybrid_graph(
             related_context=related,
             human_guidance=current["human_guidance"],
             attempts=current["attempts"],
+            brief=brief_of(state),
+            enhancements=e,
         )
         try:
             result = agents.answerer.run_sync("Answer the question.", deps=deps)
@@ -105,6 +142,8 @@ def build_hybrid_graph(
                 "chunks": deps.evidence,
                 "answer": result.output.answer,
                 "valid": None,
+                "not_found": result.output.status == "not_in_documents"
+                or says_not_found(result.output.answer),
             },
             "usage": _calls(state, result.usage.requests),
         }
@@ -115,9 +154,24 @@ def build_hybrid_graph(
         if current["valid"] is False:
             return {}
         question = question_by_id(state["questions"], current["question_id"])
+        if e.doubt_not_found and not current["attempts"] and current.get("not_found"):
+            doubt: Attempt = {
+                "query": current["query"],
+                "chunks": current["chunks"],
+                "answer": current["answer"],
+                "reason": DOUBT_REASON,
+            }
+            return {
+                "current": {**current, "valid": False, "attempts": [*current["attempts"], doubt]}
+            }
         try:
             verdict = judge_sync(
-                agents.validator, question["text"], current["answer"], current["chunks"]
+                agents.validator,
+                question["text"],
+                current["answer"],
+                current["chunks"],
+                brief=brief_of(state),
+                strict=e.strict_validator,
             )
             valid, reason = verdict.valid, verdict.reason
         except Exception as exc:
@@ -212,8 +266,15 @@ def build_hybrid_graph(
     builder.add_conditional_edges(
         "select_next_question",
         route_after_select,
-        {"attempt": "attempt_answer", "end": "harmonize_answers"},
+        {"attempt": "clarify" if e.clarify_first else "attempt_answer", "end": "harmonize_answers"},
     )
+    if e.clarify_first:
+        builder.add_node(
+            "clarify", traced_node("clarify", clarify_node), retry_policy=_TRANSIENT_RETRY
+        )
+        builder.add_conditional_edges(
+            "clarify", route_after_clarify, {"ask": "ask_human", "attempt": "attempt_answer"}
+        )
     builder.add_edge("attempt_answer", "validate_answer")
     builder.add_conditional_edges(
         "validate_answer",

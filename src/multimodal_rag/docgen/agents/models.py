@@ -70,3 +70,18 @@ class Harmonized(BaseModel):
     answers: list[HarmonizedAnswer] = Field(
         description="One entry per question given, same ids, rewritten text."
     )
+
+
+class TableFilter(BaseModel):
+    column: str = Field(description="Column name as shown in the outline or a previous result.")
+    op: Literal["=", "!=", "contains", ">", ">=", "<", "<="]
+    value: str
+
+
+class ClarifyOut(BaseModel):
+    needs_requester_info: bool = Field(
+        description="True only if the answer would differ depending on a fact about the person "
+        "asking that no document could hold."
+    )
+    missing_fact: str = Field(default="", description="What is unknown, or empty.")
+    question_for_human: str = Field(default="", description="One specific question, or empty.")

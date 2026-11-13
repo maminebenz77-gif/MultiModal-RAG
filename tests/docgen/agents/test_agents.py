@@ -186,3 +186,31 @@ def test_hybrid_graph_escalates_with_the_writer_agents_note_and_uses_the_humans_
     assert final["questions"][0]["status"] == "answered"
     assert final["answers"]["q1"]["text"] == "Final."
     assert guidance_seen == [False, False, False, True]  # only the post-hint attempt is steered
+
+
+def test_new_tools_are_offered_only_when_their_switch_is_on_and_feed_the_evidence() -> None:
+    from multimodal_rag.docgen.enhancements import Enhancements
+
+    offered: list[list[str]] = []
+
+    def script(role: str, messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        offered.append([t.name for t in info.function_tools])
+        if "query_table" in offered[-1] and not tool_returns(messages):
+            return call("query_table", doc_id="doc-report",
+                        filters=[{"column": "Engine", "op": "=", "value": "E-1"}])
+        return _draft(info, "An answer.")
+
+    tools, _ = make_tools()
+    agents = build_agents(scripted_model(script))
+    plain = AnswerDeps(tools=tools, sources=[TASK], question_id="q1", question="?")
+    agents.answerer.run_sync("Answer the question.", deps=plain)
+    assert "query_table" not in offered[0] and "inspect_image" not in offered[0]
+
+    offered.clear()
+    enhanced = AnswerDeps(tools=tools, sources=[TASK], question_id="q1", question="?",
+                          brief="I review reports.",
+                          enhancements=Enhancements.of("table_tool", "image_tool", "answer_rules"))
+    agents.answerer.run_sync("Answer the question.", deps=enhanced)
+    assert {"query_table", "inspect_image"} <= set(offered[0])
+    assert any(c.chunk.source == "table query" for c in enhanced.evidence)
+    assert tools.recorder.events[-1].tool == "query_table"

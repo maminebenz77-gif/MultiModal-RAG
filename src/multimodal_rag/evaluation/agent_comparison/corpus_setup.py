@@ -10,6 +10,7 @@ skips a byte-identical file it has already seen.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 
 from ...docgen.ingest import ingest_folder
@@ -32,7 +33,7 @@ def build_comparison_stack() -> DocgenStack:
 
 
 def ingest_all(
-    stack: DocgenStack, log: bool = True, only: list[tuple[str, str]] | None = None
+    stack: DocgenStack, log: bool = True, only: Sequence[tuple[str, str]] | None = None
 ) -> None:
     """`only`: (field, dossier folder) pairs -- those dossiers plus their
     field's reference folder. None means all 12 folders."""

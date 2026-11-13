@@ -6,6 +6,7 @@ import base64
 import litellm
 import magic
 
+from .. import usage_meter
 from ..image_utils import downscale_image
 from ..tracing import record_generation_result, traced_generation
 from .base import VisionProvider
@@ -101,6 +102,9 @@ class LiteLLMVisionProvider(VisionProvider):
                 )
                 content = response.choices[0].message.content or ""
                 record_generation_result(generation, response, content)
+                usage = getattr(response, "usage", None)
+                if usage is not None:  # inspect_image's cost counts like any model call
+                    usage_meter.record(usage.prompt_tokens, usage.completion_tokens, prompt_text)
         finally:
             if owned_loop is not None:
                 owned_loop.close()
