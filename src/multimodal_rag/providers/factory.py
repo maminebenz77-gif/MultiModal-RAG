@@ -31,6 +31,7 @@ def get_llm(settings: Settings | None = None) -> LLMProvider:
             model=settings.llm_model,
             base_url=settings.llm_base_url,
             api_key=settings.llm_api_key,
+            temperature=settings.llm_temperature,
         )
     if settings.llm_provider == "internal_server":
         return InternalServerLLM(base_url=settings.llm_base_url, api_key=settings.llm_api_key)
@@ -52,7 +53,7 @@ def get_pydantic_ai_model(settings: Settings | None = None) -> Any:
             f"got {settings.llm_provider!r}."
         )
     return build_openai_compatible_model(
-        settings.llm_model, settings.llm_base_url, settings.llm_api_key
+        settings.llm_model, settings.llm_base_url, settings.llm_api_key, settings.llm_temperature
     )
 
 
@@ -63,10 +64,13 @@ def llm_from_override(
     api_key: str | None,
     *,
     allow_external: bool,
+    temperature: float | None = None,
 ) -> LLMProvider:
     enforce_privacy_guard(base_url, allow_external)
     if provider == "litellm":
-        return LiteLLMProvider(model=model, base_url=base_url, api_key=api_key)
+        return LiteLLMProvider(
+            model=model, base_url=base_url, api_key=api_key, temperature=temperature
+        )
     if provider == "internal_server":
         return InternalServerLLM(base_url=base_url, api_key=api_key)
     raise ValueError(f"Unknown llm_provider: {provider!r}")
@@ -135,8 +139,7 @@ def get_reranker(settings: Settings | None = None) -> Reranker:
 
     if settings.reranker_provider is None:
         raise NotImplementedError(
-            "Reranker is not configured for this profile — set RERANKER_PROVIDER "
-            "in your .env file."
+            "Reranker is not configured for this profile — set RERANKER_PROVIDER in your .env file."
         )
 
     # Even the fully-local cross_encoder path downloads its model from HF

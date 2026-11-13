@@ -129,3 +129,33 @@ def to_markdown(header: list[str], rows: list[list[str]]) -> str:
     lines = ["| " + " | ".join(header) + " |", "| " + " | ".join("---" for _ in header) + " |"]
     lines += ["| " + " | ".join(r) + " |" for r in rows]
     return "\n".join(lines)
+
+
+def explain_no_match(table: Table, filters: list[Filter]) -> str:
+    """What to tell the caller when nothing matched, so a retry can correct
+    the query instead of repeating it: each filter's own match count, whether
+    a numeric comparison was given a non-number, and real example values of
+    every filtered column."""
+    lines = []
+    for f in filters:
+        idx = _column(table, f.column)
+        if idx is None:
+            lines.append(
+                f"- column {f.column!r} does not exist; columns are: " + ", ".join(table.header)
+            )
+            continue
+        if f.op in (">", ">=", "<", "<=") and _number(f.value) is None:
+            lines.append(f"- {f.column} {f.op} {f.value!r}: the value must be a number")
+        alone = sum(1 for r in table.rows if idx < len(r) and _matches(r[idx], f))
+        examples: list[str] = []
+        for r in table.rows:
+            v = r[idx] if idx < len(r) else ""
+            if v and v not in examples:
+                examples.append(v)
+            if len(examples) == 8:
+                break
+        lines.append(
+            f"- {f.column} {f.op} {f.value!r} alone matches {alone} rows; example values "
+            f"in this column: {', '.join(examples)}"
+        )
+    return "\n".join(lines)

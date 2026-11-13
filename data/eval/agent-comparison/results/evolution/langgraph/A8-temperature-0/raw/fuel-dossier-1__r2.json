@@ -1,0 +1,484 @@
+{
+ "variant": "langgraph",
+ "field": "fuel",
+ "dossier": "dossier-1",
+ "repeat": 2,
+ "seconds": 108.03107404708862,
+ "requests": 22,
+ "input_tokens": 25201,
+ "output_tokens": 2252,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d1-q1",
+   "answer": "The density at 15 \u00b0C of batch NR-24-0412 is not provided in the given context.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q2",
+   "answer": "The context does not provide a freezing point for batch NR-24-0412.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q3",
+   "answer": "The water content of batch NR-24-0412 is not provided in the given context.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q4",
+   "answer": "The lubricity (BOCLE wear scar diameter) measured for batch NR-24-0412 is not provided in the given context.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q5",
+   "answer": "The static dissipator additive, StatGuard 450, is added to batch NR-24-0412 at a concentration of 1.2 mg/L, which is within the approved maximum of 3.0 mg/L. The water separation index (MSEP) for this batch is reported as 92, meeting the minimum requirement of 70 for fuel containing a static dissipator additive.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q6",
+   "answer": "Batch NR-24-0412 is acceptable for use on your engines, as it was produced under an approved quality system and is specifically supplied for use on Varden TF-90. Additionally, the batch has undergone testing and meets the necessary specifications outlined in the relevant documentation.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3493
+   },
+   "at": 1794576427.867418
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q1",
+   "args": {
+    "query": "density at 15 \u00b0C batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794576432.7502348
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q2",
+   "args": {
+    "query": "freezing point batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794576442.134007
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q2",
+   "args": {
+    "doc_id": "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+    "filters": [
+     {
+      "column": "Batch",
+      "op": "=",
+      "value": "NR-24-0412"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 0,
+    "chars": 141
+   },
+   "at": 1794576442.205013
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q2",
+   "args": {
+    "query": "freezing point batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794576452.1292899
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q2",
+   "args": {
+    "doc_id": "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+    "filters": [
+     {
+      "column": "Batch",
+      "op": "=",
+      "value": "NR-24-0412"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 141
+   },
+   "at": 1794576452.226261
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q3",
+   "args": {
+    "query": "water content NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794576460.603809
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q3",
+   "args": {
+    "doc_id": "5f6caad791961ab0d11d357cd0ecf3b04e1a0a4e601199019c8c41dd537ab31d",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "NR-24-0412"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 219
+   },
+   "at": 1794576479.673955
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "query": "lubricity BOCLE wear scar diameter batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794576488.059981
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "query": "static dissipator additive dose batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794576500.4479191
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "query": "static dissipator additive dose batch NR-24-0412",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794576500.844919
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "query": "water-separation MSEP limit batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794576501.4824939
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "query": "water-separation MSEP limit batch NR-24-0412",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794576502.022135
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "doc_id": "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690",
+    "filters": [
+     {
+      "column": "Additive",
+      "op": "=",
+      "value": "static dissipator"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 0,
+    "chars": 159
+   },
+   "at": 1794576502.054349
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "batch NR-24-0412 acceptable use",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "5f6caad791961ab0d11d357cd0ecf3b04e1a0a4e601199019c8c41dd537ab31d",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794576513.550136
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "batch NR-24-0412 acceptable use",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "at": 1794576514.112983
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "VAE-FS-201 Rev D requirements",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "5f6caad791961ab0d11d357cd0ecf3b04e1a0a4e601199019c8c41dd537ab31d",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794576514.8476758
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "VAE-FS-201 Rev D requirements",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1794576515.655072
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "batch NR-24-0412 results",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "5f6caad791961ab0d11d357cd0ecf3b04e1a0a4e601199019c8c41dd537ab31d"
+    ]
+   },
+   "at": 1794576516.8379068
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "batch NR-24-0412 results",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794576517.212238
+  }
+ ],
+ "escalations": [],
+ "hint_reached_model": {}
+}

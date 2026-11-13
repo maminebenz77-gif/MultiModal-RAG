@@ -56,7 +56,7 @@ def _request_text(messages: list[ModelMessage]) -> str:
 
 
 def build_openai_compatible_model(
-    model_name: str, base_url: str | None, api_key: str | None
+    model_name: str, base_url: str | None, api_key: str | None, temperature: float | None = None
 ) -> Any:
     # litellm-style "openai/gpt-4o-mini" names mean nothing to the OpenAI
     # SDK -- strip the routing prefix so .env can stay shared between both.
@@ -64,7 +64,13 @@ def build_openai_compatible_model(
     # Bounded on purpose: the SDK default is a 600 s timeout with 2 retries,
     # so one response that never arrives could stall a run for 30 minutes
     # (seen during the agent comparison, alongside a Langfuse export timeout).
-    client = AsyncOpenAI(base_url=base_url, api_key=api_key, timeout=REQUEST_TIMEOUT_SECONDS,
-                         max_retries=3)
-    return MeteredModel(OpenAIChatModel(name, provider=OpenAIProvider(openai_client=client))
+    client = AsyncOpenAI(
+        base_url=base_url, api_key=api_key, timeout=REQUEST_TIMEOUT_SECONDS, max_retries=3
+    )
+    return MeteredModel(
+        OpenAIChatModel(
+            name,
+            provider=OpenAIProvider(openai_client=client),
+            settings=None if temperature is None else {"temperature": temperature},
+        )
     )

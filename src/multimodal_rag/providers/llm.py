@@ -43,7 +43,13 @@ class LiteLLMProvider(LLMProvider):
     .env" possible: no code path here is provider-specific.
     """
 
-    def __init__(self, model: str, base_url: str | None = None, api_key: str | None = None) -> None:
+    def __init__(
+        self,
+        model: str,
+        base_url: str | None = None,
+        api_key: str | None = None,
+        temperature: float | None = None,
+    ) -> None:
         # LiteLLM defaults to phoning home anonymous usage telemetry,
         # independent of whatever base_url/model we configured — that's a
         # network call our privacy guard (which only checks base_url) can't
@@ -52,6 +58,7 @@ class LiteLLMProvider(LLMProvider):
         self._model = self._normalize_model(model, base_url)
         self._base_url = base_url
         self._api_key = api_key
+        self._extra: dict[str, Any] = {} if temperature is None else {"temperature": temperature}
 
     def generate(self, messages: list[dict[str, str]]) -> str:
         owned_loop = _ensure_current_event_loop()
@@ -64,6 +71,7 @@ class LiteLLMProvider(LLMProvider):
                     api_key=self._api_key,
                     timeout=REQUEST_TIMEOUT_SECONDS,
                     num_retries=2,
+                    **self._extra,
                 )
                 content = response.choices[0].message.content or ""
                 record_generation_result(generation, response, content)
@@ -91,6 +99,7 @@ class LiteLLMProvider(LLMProvider):
                     api_key=self._api_key,
                     timeout=REQUEST_TIMEOUT_SECONDS,
                     num_retries=2,
+                    **self._extra,
                 )
                 if tool_choice is not None:
                     kwargs["tool_choice"] = tool_choice
@@ -109,9 +118,7 @@ class LiteLLMProvider(LLMProvider):
                     for call in (message.tool_calls or [])
                 ]
                 result = ToolResponse(content=message.content, tool_calls=tool_calls)
-                record_generation_result(
-                    generation, response, result.model_dump(mode="json")
-                )
+                record_generation_result(generation, response, result.model_dump(mode="json"))
                 _meter(response, messages)
         finally:
             if owned_loop is not None:
@@ -209,7 +216,9 @@ class LiteLLMProvider(LLMProvider):
                     yield ToolCallsChunk(tool_calls=tool_calls)
 
                 if generation is not None:
-                    result = ToolResponse(content="".join(text_parts) or None, tool_calls=tool_calls)
+                    result = ToolResponse(
+                        content="".join(text_parts) or None, tool_calls=tool_calls
+                    )
                     record_generation_result(
                         generation,
                         self._rebuild_full_response(raw_chunks, messages),

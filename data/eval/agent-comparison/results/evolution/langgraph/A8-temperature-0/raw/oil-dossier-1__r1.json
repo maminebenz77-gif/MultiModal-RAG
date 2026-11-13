@@ -1,0 +1,271 @@
+{
+ "variant": "langgraph",
+ "field": "oil",
+ "dossier": "dossier-1",
+ "repeat": 1,
+ "seconds": 71.85067009925842,
+ "requests": 19,
+ "input_tokens": 20309,
+ "output_tokens": 1581,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "oil-d1-q1",
+   "answer": "The kinematic viscosity at 100 \u00b0C measured for oil lot HL-5C-2207 was 5.12 mm\u00b2/s.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q2",
+   "answer": "Oil lot HL-5C-2207 exhibited a fluoroelastomer (FKM) swell of 14.2% when tested for 72 hours at 204 \u00b0C.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q3",
+   "answer": "The viscosity of oil lot HL-5C-2207 is not provided in the given context.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q4",
+   "answer": "The shear stability result reported for oil lot HL-5C-2207 is not provided in the given context.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q5",
+   "answer": "For engine ESN 90B-4417, the silver (Ag) reading recorded at 612 oil hours was 0.6, categorized as 'Elevated Ag,' indicating it exceeds the acceptable limits compared to the condition monitoring limits for its variant and sampling point.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q6",
+   "answer": "Yes, oil lot HL-5C-2207 is approved for use on our engines, as it is Halvorsen HTS-5, which is listed as approved for TF-90A and TF-90B engines.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3441
+   },
+   "at": 1794576121.813685
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q1",
+   "args": {
+    "query": "kinematic viscosity 100 \u00b0C HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794576127.9083571
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q2",
+   "args": {
+    "query": "fluoroelastomer swell HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900"
+    ]
+   },
+   "at": 1794576134.093434
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q3",
+   "args": {
+    "query": "viscosity of oil lot HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ],
+    "doc_ids_applied": [
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794576141.780629
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q4",
+   "args": {
+    "query": "shear stability HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794576147.833278
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver reading 90B-4417 612 oil hours",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794576158.590383
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver reading 90B-4417 612 oil hours",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794576159.04696
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "condition monitoring limits 90B-4417",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794576159.8774972
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "condition monitoring limits 90B-4417",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794576160.287574
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "HL-5C-2207 approved",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794576166.939831
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "HL-5C-2207 approved",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1794576167.3870919
+  }
+ ],
+ "escalations": [],
+ "hint_reached_model": {}
+}

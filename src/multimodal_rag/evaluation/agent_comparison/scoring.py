@@ -56,8 +56,15 @@ _JSON = re.compile(r"\{.*\}", re.DOTALL)
 
 def judge_llm(model: str) -> LLMProvider:
     s = get_settings()
+    # Temperature 0: a judge that scores the same answer differently run to run
+    # adds noise to exactly the small differences the tuning has to see.
     return llm_from_override(
-        "litellm", model, s.llm_base_url, s.llm_api_key, allow_external=s.allow_external
+        "litellm",
+        model,
+        s.llm_base_url,
+        s.llm_api_key,
+        allow_external=s.allow_external,
+        temperature=0.0,
     )
 
 

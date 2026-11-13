@@ -119,6 +119,10 @@ class Settings(BaseSettings):
     llm_model: str
     llm_base_url: str | None = None
     llm_api_key: str | None = None
+    llm_temperature: float | None = None
+    """Unset = the provider's default (1.0 for OpenAI). 0 makes answers
+    repeatable run to run -- for a compliance answer, randomness is a defect,
+    and the agent-comparison tuning showed it also drowns real differences."""
 
     # Embeddings
     embed_provider: str

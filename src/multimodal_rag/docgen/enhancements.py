@@ -48,6 +48,11 @@ class Enhancements:
     """query_table: filter and sort a spreadsheet's rows by column, instead of
     hoping similarity search returns the right 30-row batch."""
 
+    explore_retries: bool = False
+    """Graph designs: with a deterministic first attempt (LLM_TEMPERATURE=0), re-plan a
+    rejected attempt at temperature 0.7 -- at temperature 0 the planner re-issues the
+    identical failing search plan, so retries stop being retries."""
+
     clarify_first: bool = False
     """Before answering, decide whether the question depends on a fact about
     the requester that no document can hold; if so, ask at once."""

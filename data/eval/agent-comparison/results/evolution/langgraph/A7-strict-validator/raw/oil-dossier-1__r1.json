@@ -1,0 +1,420 @@
+{
+ "variant": "langgraph",
+ "field": "oil",
+ "dossier": "dossier-1",
+ "repeat": 1,
+ "seconds": 144.08308100700378,
+ "requests": 28,
+ "input_tokens": 32470,
+ "output_tokens": 2280,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "oil-d1-q1",
+   "answer": "The kinematic viscosity at 100 \u00b0C for oil lot HL-5C-2207 is measured at 5.12 mm\u00b2/s.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q2",
+   "answer": "Oil lot HL-5C-2207 exhibited a fluoroelastomer (FKM) swell of 14.2%.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q3",
+   "answer": "The kinematic viscosity of oil lot HL-5C-2207 at 100 \u00b0C is recorded as 5.12 mm\u00b2/s.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q4",
+   "answer": "No shear stability results are provided for oil lot HL-5C-2207; the context mentions only kinematic viscosity tests at 100 \u00b0C and 40 \u00b0C.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q5",
+   "answer": "For engine ESN 90B-4417, a silver (Ag) reading of 0.6 was recorded at 612 oil hours, which is considered 'elevated Ag' and exceeds the condition monitoring limits for both its variant and sampling point.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d1-q6",
+   "answer": "The context does not clarify whether oil lot HL-5C-2207 is approved for use in the engines; while test results and manufacturing details are available, approval status for specific engine types is not confirmed.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3441
+   },
+   "at": 1794575140.154547
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q1",
+   "args": {
+    "query": "kinematic viscosity 100 \u00b0C HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3"
+    ],
+    "doc_ids_applied": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794575150.334177
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d1-q1",
+   "args": {
+    "doc_id": "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "HL-5C-2207"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": true,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 227
+   },
+   "at": 1794575183.16223
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q2",
+   "args": {
+    "query": "fluoroelastomer swell HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900"
+    ]
+   },
+   "at": 1794575193.173177
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q2",
+   "args": {
+    "query": "FKM swell HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900"
+    ]
+   },
+   "at": 1794575193.801493
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q3",
+   "args": {
+    "query": "viscosity of oil lot HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ],
+    "doc_ids_applied": [
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900"
+    ]
+   },
+   "at": 1794575201.622296
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q4",
+   "args": {
+    "query": "shear stability",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794575208.896626
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q4",
+   "args": {
+    "query": "shear stability result HL-5C-2207",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "535b356ad839ba97a79f3fdbf6f2b3640b76de868ad5dc54c6f9e8f3e7b0f0a3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794575216.867394
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver reading 90B-4417 612 oil hours",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794575228.2799208
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "silver reading 90B-4417 612 oil hours",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794575229.155715
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "condition monitoring limits 90B-4417",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1a90c4a1298734a9371ba99cb5e137619745b575a6273e65afc55a42471e58c3",
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794575229.730378
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q5",
+   "args": {
+    "query": "condition monitoring limits 90B-4417",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794575230.397891
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "HL-5C-2207 approved",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794575238.4184031
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "HL-5C-2207 approved",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1794575238.8228679
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "HL-5C-2207 approved",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5",
+     "aa342483c91890c36fdf54edf45819a219b06a61368d74b2bb79871dd34a5900",
+     "e42a2a77d9066ad22bf81fd9e451aa1ec69fce297c1ebe476df523afb4da1d9b"
+    ]
+   },
+   "at": 1794575246.360642
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "HL-5C-2207 approved",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1794575246.837844
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "HL-5C-2207 approval",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ],
+    "doc_ids_applied": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5d78692055675119dd97fd6249692db8199453e0b4a41d82e52466fa132c75b5"
+    ]
+   },
+   "at": 1794575255.092073
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d1-q6",
+   "args": {
+    "query": "HL-5C-2207 approval",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ],
+    "doc_ids_applied": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1794575255.500152
+  }
+ ],
+ "escalations": [],
+ "hint_reached_model": {}
+}

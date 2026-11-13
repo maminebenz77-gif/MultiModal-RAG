@@ -24,6 +24,7 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from typing import Any
 
+from ...config import get_settings
 from ...docgen.agents import build_agents
 from ...docgen.enhancements import Enhancements
 from ...docgen.state import Question
@@ -95,6 +96,45 @@ def seed_first_round() -> None:
         )
 
 
+def rescore_all() -> None:
+    """Re-judge every logged step with the current (temperature-0) judge, so
+    the evolution graphs compare steps scored the same way. Answers are never
+    re-generated: only the scores and error labels are recomputed. Step 0's
+    answers come from the first full run, whose own files are left untouched."""
+    items = _items()
+    llm = judge_llm(_JUDGE)
+    dev = set(DEV)
+    log = _load_log()
+    for entry in log:
+        out = EVOLUTION / entry["design"] / entry["name"]
+        if entry["name"] == "0-first-round":
+            run = DATA_ROOT / "results" / "full-run" / "raw"
+            records = [
+                json.loads(p.read_text()) for p in sorted(run.glob(f"{entry['design']}__*.json"))
+            ]
+            records = [r for r in records if (r["field"], r["dossier"]) in dev]
+        else:
+            records = [
+                json.loads(p.read_text())
+                for p in sorted((out / "raw").glob("*__r*.json"))
+                if not p.name.startswith("score__")
+            ]
+        out.mkdir(parents=True, exist_ok=True)
+        scores: list[dict[str, Any]] = []
+        for r in records:
+            scores += [asdict(s) for s in score_run(r, items, llm)]
+        (out / "rescored.json").write_text(json.dumps(scores, indent=1))
+        labels = classify_all(records, items, _JUDGE)
+        (out / "labels_rescored.json").write_text(json.dumps(labels, indent=1))
+        entry["summary_rescored"] = summarize(records, scores, labels, items)
+        print(
+            f"{entry['design']}/{entry['name']}: {entry['summary']['correctness']:.3f} -> "
+            f"{entry['summary_rescored']['correctness']:.3f}",
+            flush=True,
+        )
+        LOG.write_text(json.dumps(log, indent=1))
+
+
 def _print_comparison(entry: dict[str, Any], base: dict[str, Any] | None) -> None:
     s = entry["summary"]
     rows = [
@@ -140,9 +180,13 @@ def main() -> None:
     parser.add_argument("--no-brief", action="store_true")
     parser.add_argument("--seed", action="store_true")
     parser.add_argument("--decide", nargs=3, metavar=("NAME", "KEPT_OR_DROPPED", "WHY"))
+    parser.add_argument("--rescore", action="store_true", help="re-judge every logged step")
     args = parser.parse_args()
     if args.seed:
         seed_first_round()
+        return
+    if args.rescore:
+        rescore_all()
         return
     if args.decide:
         name, verdict, why = args.decide
@@ -222,6 +266,7 @@ def main() -> None:
         "name": args.name,
         "enhancements": enh.on(),
         "brief": not args.no_brief,
+        "temperature": get_settings().llm_temperature,
         "note": args.note,
         "split": args.split,
         "repeats": args.repeats,

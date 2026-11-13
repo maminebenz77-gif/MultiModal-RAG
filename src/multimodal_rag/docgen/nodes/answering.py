@@ -213,7 +213,10 @@ Respond with EXACTLY one JSON object, nothing else:
 _TABLE_TASK = """
 3. If the answer needs specific rows of a spreadsheet (rows matching a value, the highest, \
 lowest or latest), add a table query: the spreadsheet's doc_id, filters on its columns (op is \
-one of =, !=, contains, >, >=, <, <=), an optional column to sort by, and how many rows."""
+one of =, !=, contains, >, >=, <, <=), an optional column to sort by, and how many rows. A filter \
+value must be a real cell value (an identifier or number from the question or the documents), \
+never a placeholder; to find rows someone flagged, use "contains" on a free-text column; to find \
+the latest or highest, filter to the entity and sort descending."""
 
 _IMAGE_TASK = """
 4. If the answer may be printed inside an image (a scan, a photographed table, a chart), add an \

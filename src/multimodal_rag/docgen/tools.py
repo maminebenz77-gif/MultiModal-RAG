@@ -295,7 +295,11 @@ class DocgenTools:
                 f"{matched} of {len(table.rows)} rows matched"
                 + (f"; showing {len(found)}" if matched > len(found) else "")
                 + ".\n\n"
-                + table_query.to_markdown(table.header, found)
+                + (
+                    table_query.to_markdown(table.header, found)
+                    if found
+                    else "Why nothing matched:\n" + table_query.explain_no_match(table, filters)
+                )
             )
         self.recorder.record(
             ToolEvent(

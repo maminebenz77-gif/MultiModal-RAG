@@ -132,6 +132,24 @@ DOUBT_REASON = (
 )
 
 
+EXPLORE_TEMPERATURE = 0.7
+
+
+def _explore_llm() -> LLMProvider:
+    from ..config import get_settings
+    from ..providers.factory import llm_from_override
+
+    s = get_settings()
+    return llm_from_override(
+        s.llm_provider,
+        s.llm_model,
+        s.llm_base_url,
+        s.llm_api_key,
+        allow_external=s.allow_external,
+        temperature=EXPLORE_TEMPERATURE,
+    )
+
+
 def says_not_found(answer: str) -> bool:
     return bool(_NOT_FOUND.search(answer or ""))
 
@@ -150,13 +168,14 @@ def build_graph(
 ) -> CompiledStateGraph:
     llm = llm or get_llm()
     e = enhancements
+    explore_llm = _explore_llm() if e.explore_retries else llm
 
     def brief_of(state: DocGenState) -> str:
         # The user's own words about what they are working on -- the only
         # place a run's domain comes from (docgen/guidance.py).
         return (state.get("request") or {}).get("text", "") or ""
 
-    def run_plan(plan: Any, question: Any, sources: list[Any]) -> list[Any]:
+    def run_plan(plan: Any, question: Any, sources: list[Any], tool_notes: list[str]) -> list[Any]:
         assert tools is not None
         chunks: list[Any] = []
         for query, doc_ids in plan.all_searches():
@@ -177,7 +196,16 @@ def build_graph(
                         sources,
                         question["id"],
                     )
-                    chunks.append(as_evidence(text, t.doc_id, "table query", role_of[t.doc_id]))
+                    if not text.startswith("0 of "):
+                        # A zero-match explanation helps the retry planner (below),
+                        # not the draft: as evidence it is clutter the answer may
+                        # be built on.
+                        chunks.append(as_evidence(text, t.doc_id, "table query", role_of[t.doc_id]))
+                    # The retry planner only sees an attempt's `query` text, so the
+                    # table query and its outcome go there too -- otherwise a query
+                    # that matched nothing is repeated blind on the next attempt.
+                    filt = " and ".join(f"{f['column']} {f['op']} {f['value']}" for f in t.filters)
+                    tool_notes.append(f"table query [{filt}] -> {text.splitlines()[0]}")
         if e.image_tool:
             for doc_id, image_question in plan.images[:2]:
                 if doc_id in role_of:
@@ -279,20 +307,23 @@ def build_graph(
         question = question_by_id(state["questions"], current["question_id"])
         calls = 0
         try:
+            # A retry (rejected attempts exist) plans with the exploring model.
+            planner = explore_llm if current["attempts"] else llm
             plan = formulate_search(
                 question["text"],
                 prior_qa_pairs(state),
                 current["attempts"],
                 current["human_guidance"],
                 state.get("corpus_outline"),
-                llm,
+                planner,
                 brief=brief_of(state),
                 enhancements=e,
             )
-            query = " || ".join(q for q, _ in plan.all_searches())
             calls += 1
             sources = [s for s in state["sources"] if s.role in question["sources_required"]]
-            chunks = run_plan(plan, question, sources)
+            tool_notes: list[str] = []
+            chunks = run_plan(plan, question, sources, tool_notes)
+            query = " || ".join([q for q, _ in plan.all_searches()] + tool_notes)
             answer = generate_answer_text(
                 question["text"],
                 chunks,
