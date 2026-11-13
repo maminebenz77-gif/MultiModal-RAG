@@ -19,7 +19,6 @@
 | A9-explore-retries | strict_validator, multi_search, doubt_not_found, image_tool, table_tool, explore_retries · T=0 | 58% | 17% | 50% | 8% | $1.63 | kept | Back to A7's level (0.58 over 2 repeats; was 0.45 at plain temperature 0) while staying repeatable (3/36 questions differ between repeats). Cost +60% and 30 s/question from the exploratory retries. |
 | A10-clarify-first | strict_validator, multi_search, doubt_not_found, image_tool, table_tool, explore_retries, clarify_first · T=0 | 60% | 14% | 23% | 100% | $1.64 | kept | Asked the human on 12/12 needs-human questions (was 8%), 2 false alarms in 72 answers; right decisions 50% -> 77%, confidently wrong 17% -> 14%; +2 points overall. But after the hint needs-human answers are still right only 23% of the time. |
 | A11-guided-search | strict_validator, multi_search, doubt_not_found, image_tool, table_tool, explore_retries, guided_search, clarify_first · T=0 | 57% | 15% | 36% | 100% | $1.91 | dropped | -3 points; needs-human answers only 23% -> 27% after the hint, cost +16%. Ran while the store was overloaded by a parallel run, so complex questions may be under-scored -- but no sign of the gain it targeted. |
-| 0-first-round-held-out | — | 52% | 11% | 32% | 25% | $1.07 | — | First full run (no brief, no enhancements), tuning-set questions only, 3 repeats. |
 
 ## B · Pydantic AI
 
@@ -32,7 +31,6 @@
 | B2-tools-strict | strict_validator, image_tool, table_tool | 65% | 11% | 17% | 67% | $13.10 | kept | -3 points (noise) but confidently wrong 22% -> 11%, wrong decisions 57% -> 17%, ambiguous 42% -> 58% -- the same risk reduction the strict validator gave the graph. |
 | B3-clarify-first | strict_validator, image_tool, table_tool, clarify_first | 68% | 8% | 0% | 67% | $11.80 | kept | +2 points; confidently wrong 11% -> 8% (lowest of any step); no wrong decision given. It did not raise how often B asks (67%), and needs-human answers stay at 17% right. |
 | B4-temperature-0 | strict_validator, image_tool, table_tool, clarify_first · T=0 | 64% | 10% | 30% | 33% | $19.91 | dropped | -4 points and cost +70% (.9 per 1,000 q): at temperature 0 the agent loops on query_table (6.6 calls/question) and more questions end unanswered after exhausting retries. Barely more repeatable (6/36 questions differ between repeats vs A9's 3/36). |
-| 0-first-round-held-out | — | 66% | 29% | 42% | 33% | $2.66 | — | First full run (no brief, no enhancements), tuning-set questions only, 3 repeats. |
 
 ## C · Hybrid
 
@@ -45,5 +43,4 @@
 | C2-tools-strict | strict_validator, image_tool, table_tool | 65% | 8% | 25% | 83% | $9.84 | kept | +1 point; confidently wrong 17% -> 8%, right decisions 43% -> 75%. The strict validator now rejects assumed answers so needs-human questions reach the human (83%) -- but only after 3 rejections, and all of them then ended unanswered. |
 | C3-clarify-doubt | strict_validator, doubt_not_found, image_tool, table_tool, clarify_first | 63% | 8% | 20% | 100% | $6.39 | dropped | -2 points. Needs-human handled best yet (asked 100%, 45% right after the hint) but the clarifier agent over-fired: 17 needless ask-first interruptions in 36 questions ('which document are you referring to?') vs 2 in 72 for the graph's clarify step with the same rule text. |
 | C3b-clarify-fixed | strict_validator, image_tool, table_tool, clarify_first | 67% | 8% | 20% | 100% | $7.06 | kept | +2 points (C's best); false ask-first alarms 17 -> 1 after one sentence in the typed field ('not knowing which document/value/requirement is never a reason'); still asks on every needs-human question; confidently wrong 8%; cost down to $7.06. |
-| 0-first-round-held-out | — | 66% | 22% | 48% | 33% | $2.89 | — | First full run (no brief, no enhancements), tuning-set questions only, 3 repeats. |
 | C4-temp0-explore | strict_validator, doubt_not_found, image_tool, table_tool, explore_retries, clarify_first · T=0 | 63% | 3% | 0% | 100% | $14.08 | dropped | -4 points at twice the cost ($14.08 per 1,000 q). Confidently wrong fell to 2.8% (lowest of any step) largely by answering less: 9 questions ended unanswered. A safer-but-slower option, not the default. |

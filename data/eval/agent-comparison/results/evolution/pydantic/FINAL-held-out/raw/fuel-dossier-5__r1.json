@@ -1,0 +1,1027 @@
+{
+ "variant": "pydantic",
+ "field": "fuel",
+ "dossier": "dossier-5",
+ "repeat": 1,
+ "seconds": 204.29323983192444,
+ "requests": 73,
+ "input_tokens": 350844,
+ "output_tokens": 7394,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d5-q1",
+   "answer": "The total acidity reported for batch PA-118 was 0.009 mg KOH/g.",
+   "status": "answered",
+   "reasoning_summary": "I searched for 'total acidity PA-118' in the task documents. The value of total acidity was found in the 'PA-118_Batch_Qualification_Report.pdf' on page 11, which reports it as 0.009 mg KOH/g.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q2",
+   "answer": "The JFTOT tube deposit rating reported for batch PA-118 is 3.",
+   "status": "answered",
+   "reasoning_summary": "I searched for the term 'JFTOT tube deposit rating batch PA-118' in the task_documents. The relevant data was found in the 'PA-118_Laboratory_Certificate_scan.docx' which states a tube deposit rating of 3 as per ASTM D3241 standard.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q3",
+   "answer": "The electrical conductivity of batch PA-118 is 455 pS/m at the point of delivery, as stated in the PA-118 Qualification Review document.",
+   "status": "answered",
+   "reasoning_summary": "I determined the electrical conductivity of batch PA-118 to be 455 pS/m based on the value noted in the PA-118 Qualification Review. This value is relevant to the delivery point of the batch, ensuring it meets specifications.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q4",
+   "answer": "The documents do not report any existent gum value for batch PA-118. Searches in the Batch Qualification Report, Supplier Quality Declaration, Laboratory Certificate, and Qualification Review yielded no results for this parameter.",
+   "status": "answered",
+   "reasoning_summary": "I searched for 'gum value' across all relevant documents in the task_docs corpus, including Batch Qualification Report, Laboratory Certificate, Qualification Review, and Supplier Quality Declaration. However, no values for 'gum' related to batch PA-118 were found in any of the reviewed documents.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q5",
+   "answer": "The static dissipator additive \"Conductex 9\" used in batch PA-118 is not acceptable under the Varden Additive Register because it is marked as \"Withdrawn\" with an effective date of June 30, 2025. This information comes from the Varden Approved Fuel Additives Register, indicating it may not be used in any new batches.",
+   "status": "answered",
+   "reasoning_summary": "I searched for the static dissipator additive in the task documents and found that 'Conductex 9' was utilized in batch PA-118, detailed in the PA-118 Supplier Quality Declaration. Additionally, I consulted the Varden Approved Fuel Additives Register and confirmed that 'Conductex 9' is listed as 'Withdrawn', meaning it cannot be used in new batches.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q6",
+   "answer": null,
+   "status": "skipped",
+   "reasoning_summary": "",
+   "note": "Exceeded maximum output retries (7) | last rejection: The answer gives a pass/fail conclusion without stating specific limits for comparison with the reported values."
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d5-q1",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1964
+   },
+   "at": 1794604173.375658
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q1",
+   "args": {
+    "query": "total acidity PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604175.802507
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q2",
+   "args": {
+    "query": "JFTOT tube deposit rating batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604183.104446
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1964
+   },
+   "at": 1794604189.0512059
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "electrical conductivity PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604194.7002618
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "doc_id": "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "=",
+      "value": "PA-118"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 0,
+    "chars": 208
+   },
+   "at": 1794604213.4324071
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "Electrical conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604216.0555332
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "doc_id": "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "PA-118"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 10,
+    "chars": 368
+   },
+   "at": 1794604222.965417
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "electrical conductivity PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604223.613576
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "doc_id": "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "PA-118"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 10,
+    "chars": 368
+   },
+   "at": 1794604225.47707
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "Electrical conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604226.181092
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1964
+   },
+   "at": 1794604236.104641
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum value PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604237.5923882
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604241.531858
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "at": 1794604243.368844
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604245.615424
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ],
+    "doc_ids_applied": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "at": 1794604247.513335
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "at": 1794604249.717244
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3375
+   },
+   "at": 1794604256.168401
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "Varden Additive Register",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "VAE_Approved_Fuel_Additives_Register.xlsx"
+    ],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793"
+    ]
+   },
+   "at": 1794604259.5566132
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604259.565863
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "doc_id": "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+    "filters": [
+     {
+      "column": "Additive",
+      "op": "=",
+      "value": "Conductex 9"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 299
+   },
+   "at": 1794604261.5061061
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3375
+   },
+   "at": 1794604268.7360451
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "VAE-FS-201-RevD_Approved_Fuel_Specification",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "at": 1794604271.154485
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "Conductex 9",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794604271.1678798
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "at": 1794604271.299031
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604276.5981078
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "doc_id": "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+    "question": "What are the thermal stability values for batch PA-118 from the laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 304
+   },
+   "at": 1794604280.8573482
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "6 0 0 0",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604283.000961
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604284.697721
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "tube deposit rating limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604293.498404
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "filter pressure differential limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604293.509684
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "tube deposit rating",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604301.449482
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "filter pressure differential",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604301.479436
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "filter pressure differential limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604310.1806002
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "tube deposit rating limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604310.534944
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "free water limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604319.978673
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "aromatics limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604320.092521
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "freezing point limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604320.159019
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "doc_id": "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "=",
+      "value": "S-PA-1486"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 347
+   },
+   "at": 1794604323.005522
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "freezing point for batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604323.4053462
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "aromatics for batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604323.523854
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "doc_id": "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "=",
+      "value": "S-PA-1183"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 340
+   },
+   "at": 1794604333.5151381
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "aromatics limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604334.094224
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "freezing point",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794604342.868355
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "aromatics for batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604342.930536
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "doc_id": "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "=",
+      "value": "S-PA-1183"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 340
+   },
+   "at": 1794604351.435324
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "aromatics",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1794604353.7720451
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "fuel-d5-q6",
+   "note": {
+    "what_i_searched": "batch PA-118, VAE-FS-201-RevD_Approved_Fuel_Specification, Conductex 9",
+    "what_i_found": "Batch PA-118 is associated with the Vauclin Independent Laboratory Certificate, stating it is aviation turbine fuel, kerosene type. However, the additive 'Conductex 9' used in batch PA-118 has been marked as 'Withdrawn' effective June 30, 2025, per the VAE Approved Fuel Additives Register. The controlling specification for the fuel is VAE-FS-201 Rev D.",
+    "why_not_enough": "While the batch PA-118 is a type of aviation turbine fuel, the presence of the withdrawn additive Conductex 9 raises concerns about its conformity with the manufacturer's fuel specifications. Without additional context about your approval criteria for the trial, I cannot determine if batch PA-118 meets the requirements.",
+    "question_for_human": "Can you clarify your organization's criteria for approving a fuel batch for the trial?"
+   },
+   "action": "reformulate",
+   "reply_text": "The trial is a TF-90A ground run and we only care about thermal stability.",
+   "at": 1794604274.3806
+  }
+ ],
+ "hint_reached_model": {
+  "fuel-d5-q6": true
+ }
+}

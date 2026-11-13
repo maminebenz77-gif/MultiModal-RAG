@@ -3458,5 +3458,261 @@
   },
   "decision": "dropped",
   "decision_why": "-4 points at twice the cost ($14.08 per 1,000 q). Confidently wrong fell to 2.8% (lowest of any step) largely by answering less: 9 questions ended unanswered. A safer-but-slower option, not the default."
+ },
+ {
+  "design": "langgraph",
+  "name": "FINAL-held-out",
+  "enhancements": [
+   "strict_validator",
+   "multi_search",
+   "doubt_not_found",
+   "image_tool",
+   "table_tool",
+   "explore_retries",
+   "clarify_first"
+  ],
+  "brief": true,
+  "temperature": 0.0,
+  "note": "Tuned configuration A10, held-out dossiers, 3 repeats.",
+  "split": "held_out",
+  "repeats": 3,
+  "at": "2026-11-13T21:04:45+00:00",
+  "summary": {
+   "answers": 72,
+   "correctness": 0.6597222222222222,
+   "key_fact_recall": 0.5583333333333333,
+   "confidently_wrong": 0.1388888888888889,
+   "decision_right": 0.625,
+   "decision_wrong": 0.2916666666666667,
+   "needs_human_asked": 1.0,
+   "unnecessary_escalation": 0.1388888888888889,
+   "right_after_hint": 0.2857142857142857,
+   "error_types": {
+    "chose_one_reading": 1,
+    "hallucinated": 3,
+    "incomplete": 15,
+    "missed_evidence": 9,
+    "no_answer": 4,
+    "none": 33,
+    "wrong_reasoning": 3,
+    "wrong_value": 4
+   },
+   "by_category": {
+    "ambiguous": 0.24166666666666667,
+    "clear": 0.8875000000000001,
+    "complex": 0.5833333333333334,
+    "needs_human": 0.44166666666666665,
+    "no_answer": 0.9166666666666666
+   },
+   "seconds_per_question": 23.6645747423172,
+   "requests_per_question": 6.125,
+   "tokens_per_question": [
+    7293.069444444444,
+    508.93055555555554
+   ],
+   "cost_per_1000": 1.39931875,
+   "tools_per_question": {
+    "inspect_corpus": 0.16666666666666666,
+    "inspect_image": 0.027777777777777776,
+    "query_table": 0.4166666666666667,
+    "search": 4.680555555555555
+   },
+   "crashed_runs": 0,
+   "per_question": {
+    "fuel-d4-q1": 1.0,
+    "fuel-d4-q2": 0.8000000000000002,
+    "fuel-d4-q3": 0.0,
+    "fuel-d4-q4": 1.0,
+    "fuel-d4-q5": 1.0,
+    "fuel-d4-q6": 0.0,
+    "fuel-d5-q1": 1.0,
+    "fuel-d5-q2": 0.8000000000000002,
+    "fuel-d5-q3": 0.3333333333333333,
+    "fuel-d5-q4": 0.6666666666666666,
+    "fuel-d5-q5": 1.0,
+    "fuel-d5-q6": 0.0,
+    "oil-d4-q1": 1.0,
+    "oil-d4-q2": 0.5,
+    "oil-d4-q3": 0.6333333333333333,
+    "oil-d4-q4": 1.0,
+    "oil-d4-q5": 0.0,
+    "oil-d4-q6": 0.7666666666666666,
+    "oil-d5-q1": 1.0,
+    "oil-d5-q2": 1.0,
+    "oil-d5-q3": 0.0,
+    "oil-d5-q4": 1.0,
+    "oil-d5-q5": 0.3333333333333333,
+    "oil-d5-q6": 1.0
+   }
+  }
+ },
+ {
+  "design": "pydantic",
+  "name": "FINAL-held-out",
+  "enhancements": [
+   "strict_validator",
+   "image_tool",
+   "table_tool",
+   "clarify_first"
+  ],
+  "brief": true,
+  "temperature": null,
+  "note": "Tuned configuration B3, held-out dossiers, 3 repeats.",
+  "split": "held_out",
+  "repeats": 3,
+  "at": "2026-11-13T21:53:08+00:00",
+  "summary": {
+   "answers": 72,
+   "correctness": 0.7083333333333334,
+   "key_fact_recall": 0.6833333333333333,
+   "confidently_wrong": 0.125,
+   "decision_right": 0.7368421052631579,
+   "decision_wrong": 0.2631578947368421,
+   "needs_human_asked": 0.6666666666666666,
+   "unnecessary_escalation": 0.2222222222222222,
+   "right_after_hint": 0.3333333333333333,
+   "error_types": {
+    "assumed_context": 1,
+    "chose_one_reading": 4,
+    "hallucinated": 1,
+    "incomplete": 11,
+    "missed_evidence": 1,
+    "no_answer": 8,
+    "none": 39,
+    "wrong_reasoning": 3,
+    "wrong_value": 4
+   },
+   "by_category": {
+    "ambiguous": 0.6,
+    "clear": 0.8333333333333334,
+    "complex": 0.775,
+    "needs_human": 0.20833333333333334,
+    "no_answer": 1.0
+   },
+   "seconds_per_question": 38.37942861848407,
+   "requests_per_question": 12.819444444444445,
+   "tokens_per_question": [
+    58401.055555555555,
+    1354.4444444444443
+   ],
+   "cost_per_1000": 9.572825,
+   "tools_per_question": {
+    "inspect_corpus": 0.9722222222222222,
+    "inspect_image": 0.19444444444444445,
+    "query_table": 2.638888888888889,
+    "search": 4.444444444444445
+   },
+   "crashed_runs": 0,
+   "per_question": {
+    "fuel-d4-q1": 1.0,
+    "fuel-d4-q2": 0.8666666666666667,
+    "fuel-d4-q3": 0.5,
+    "fuel-d4-q4": 1.0,
+    "fuel-d4-q5": 1.0,
+    "fuel-d4-q6": 0.3333333333333333,
+    "fuel-d5-q1": 1.0,
+    "fuel-d5-q2": 0.8000000000000002,
+    "fuel-d5-q3": 0.5,
+    "fuel-d5-q4": 1.0,
+    "fuel-d5-q5": 1.0,
+    "fuel-d5-q6": 0.0,
+    "oil-d4-q1": 0.8333333333333334,
+    "oil-d4-q2": 0.16666666666666666,
+    "oil-d4-q3": 0.7333333333333334,
+    "oil-d4-q4": 1.0,
+    "oil-d4-q5": 0.9333333333333332,
+    "oil-d4-q6": 0.16666666666666666,
+    "oil-d5-q1": 1.0,
+    "oil-d5-q2": 1.0,
+    "oil-d5-q3": 0.6666666666666666,
+    "oil-d5-q4": 1.0,
+    "oil-d5-q5": 0.16666666666666666,
+    "oil-d5-q6": 0.3333333333333333
+   }
+  }
+ },
+ {
+  "design": "hybrid",
+  "name": "FINAL-held-out",
+  "enhancements": [
+   "strict_validator",
+   "image_tool",
+   "table_tool",
+   "clarify_first"
+  ],
+  "brief": true,
+  "temperature": null,
+  "note": "Tuned configuration C3b, held-out dossiers, 3 repeats.",
+  "split": "held_out",
+  "repeats": 3,
+  "at": "2026-11-13T22:34:27+00:00",
+  "summary": {
+   "answers": 72,
+   "correctness": 0.6555555555555556,
+   "key_fact_recall": 0.6444444444444444,
+   "confidently_wrong": 0.1111111111111111,
+   "decision_right": 0.8125,
+   "decision_wrong": 0.125,
+   "needs_human_asked": 1.0,
+   "unnecessary_escalation": 0.25,
+   "right_after_hint": 0.3333333333333333,
+   "error_types": {
+    "chose_one_reading": 2,
+    "hallucinated": 1,
+    "incomplete": 12,
+    "missed_evidence": 1,
+    "no_answer": 11,
+    "none": 38,
+    "wrong_reasoning": 2,
+    "wrong_value": 5
+   },
+   "by_category": {
+    "ambiguous": 0.48333333333333334,
+    "clear": 0.8083333333333332,
+    "complex": 0.7916666666666666,
+    "needs_human": 0.125,
+    "no_answer": 0.9166666666666666
+   },
+   "seconds_per_question": 32.38001745939255,
+   "requests_per_question": 11.5,
+   "tokens_per_question": [
+    31963.902777777777,
+    1030.8472222222222
+   ],
+   "cost_per_1000": 5.413093749999999,
+   "tools_per_question": {
+    "inspect_corpus": 0.9861111111111112,
+    "inspect_image": 0.2638888888888889,
+    "query_table": 2.25,
+    "search": 4.722222222222222
+   },
+   "crashed_runs": 0,
+   "per_question": {
+    "fuel-d4-q1": 1.0,
+    "fuel-d4-q2": 0.8000000000000002,
+    "fuel-d4-q3": 0.3333333333333333,
+    "fuel-d4-q4": 1.0,
+    "fuel-d4-q5": 1.0,
+    "fuel-d4-q6": 0.16666666666666666,
+    "fuel-d5-q1": 1.0,
+    "fuel-d5-q2": 0.5,
+    "fuel-d5-q3": 0.5,
+    "fuel-d5-q4": 0.6666666666666666,
+    "fuel-d5-q5": 1.0,
+    "fuel-d5-q6": 0.0,
+    "oil-d4-q1": 1.0,
+    "oil-d4-q2": 0.16666666666666666,
+    "oil-d4-q3": 0.43333333333333335,
+    "oil-d4-q4": 1.0,
+    "oil-d4-q5": 1.0,
+    "oil-d4-q6": 0.0,
+    "oil-d5-q1": 1.0,
+    "oil-d5-q2": 1.0,
+    "oil-d5-q3": 0.6666666666666666,
+    "oil-d5-q4": 1.0,
+    "oil-d5-q5": 0.16666666666666666,
+    "oil-d5-q6": 0.3333333333333333
+   }
+  }
  }
 ]

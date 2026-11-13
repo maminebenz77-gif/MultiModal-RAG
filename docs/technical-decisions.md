@@ -679,3 +679,26 @@ A got the two abilities the agents would otherwise have had alone. The outline i
 - **The human in the loop is weak in every design.** Excluding "not in the documents" questions, only 11–17% of escalated questions end correct after the hint. In A and C, escalation fires on validation failures rather than on missing requester context. The validator accepts boilerplate ("no contamination recorded") as grounding for a decision.
 
 The full write-up, the agent diagrams and the 60-question catalogue are in the shared report "Docgen agent comparison: full report". It proposes a second round of four changes before a final choice: multi-search planning for A, an ask-first check, a decision-checking validator, and a spreadsheet query tool.
+
+
+## 24. Round 2: tuning each design, measured on held-out dossiers
+
+**Every enhancement is a switch, every step is logged.** `docgen/enhancements.py` holds one off-by-default switch per enhancement. `evaluation/agent_comparison/tune.py` runs one step on a 6-dossier tuning set and records it in `results/evolution/log.json` with a kept/dropped decision and its reason. 4 dossiers stay held out for the final comparison. Prompts are domain-free (`docgen/guidance.py`); the domain comes from the user's brief (`DocGenState.request.text`). The full write-up is `docs/agent-comparison-round2.md`.
+
+**Result on the held-out dossiers** (3 repeats each, round 1 → tuned):
+
+| | LangGraph | Pydantic AI | Hybrid |
+|---|---|---|---|
+| Correct | 52% → 66% | 66% → 71% | 66% → 66% |
+| Confidently wrong | 11% → 14% | 29% → 12.5% | 22% → 11% |
+| Right decisions | 28% → 62% | 54% → 74% | 48% → 81% |
+| Cost per 1,000 questions | $1.07 → $1.40 | $2.66 → $9.57 | $2.89 → $5.41 |
+
+**Lessons that carry beyond this data.**
+
+- **Checking beats dictating.** A strict validator (reject unjustified verdicts, general-statement conclusions and silent one-reading answers) cut risk in every design. Detailed reasoning rules in the answer prompt made a small model confidently wrong.
+- **Retry loops need variation.** At temperature 0 the graph re-issued the identical failing plan, and exact repeated searches doubled. Deterministic first attempts with exploring retries kept both repeatability and accuracy.
+- **A typed "ask the human?" field over-fires** unless it says what is *not* a reason to ask: one sentence in the field description took false alarms from 17 to 1.
+- **Tools must explain their failures.** `query_table` only helped once a zero-match query returned per-filter counts and real example values to the retry planner (and not to the draft).
+
+**Defaults.** Production behaviour is unchanged until a configuration is chosen: all switches stay off and `LLM_TEMPERATURE` is unset. The tuned configurations are A10, B3 and C3b in the log.
