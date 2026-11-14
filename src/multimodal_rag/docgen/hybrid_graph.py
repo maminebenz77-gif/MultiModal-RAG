@@ -44,10 +44,11 @@ from .agents.validator import judge_sync
 from .agents.writers import escalation_prompt, harmonize_prompt, note_from
 from .enhancements import NONE, Enhancements
 from .graph import DOUBT_REASON, EXPLORE_TEMPERATURE, says_not_found
-from .guidance import brief_section
+from .guidance import brief_section, unverified
 from .node_tracing import traced_node
 from .nodes.answering import (
     escalate,
+    out_of_retries_after_hint,
     prior_qa_pairs,
     question_by_id,
     record_answer,
@@ -60,7 +61,7 @@ from .nodes.clarify import ClarifyDecision, note_for
 from .nodes.escalation import ask_human, fallback_note
 from .nodes.export import DEFAULT_OUTPUT_DIR, generate_document
 from .nodes.review import human_review, route_after_review
-from .state import Attempt, DocGenState
+from .state import Attempt, DocGenState, InProgress
 from .tools import DocgenTools
 
 _TRANSIENT_RETRY = RetryPolicy(max_attempts=3)
@@ -197,9 +198,15 @@ def build_hybrid_graph(
             "answer": current["answer"],
             "reason": reason,
         }
+        attempts = [*current["attempts"], attempt]
+        usage = _calls(state, 1 if current["chunks"] else 0)
+        if e.answer_after_hint and out_of_retries_after_hint(state, current, attempts):
+            done: InProgress = {**current, "attempts": attempts}
+            text = unverified(current["answer"], reason)
+            return {**record_answer(state, done, text, "unverified"), "usage": usage}
         return {
-            "current": {**current, "valid": False, "attempts": [*current["attempts"], attempt]},
-            "usage": _calls(state, 1 if current["chunks"] else 0),
+            "current": {**current, "valid": False, "attempts": attempts},
+            "usage": usage,
         }
 
     def escalate_node(state: DocGenState) -> dict[str, Any]:

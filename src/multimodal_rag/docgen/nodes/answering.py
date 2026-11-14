@@ -471,6 +471,16 @@ def route_after_validation(state: DocGenState) -> Literal["select_next", "retry"
     return "retry" if len(current["attempts"]) < max_retries else "escalate"
 
 
+def out_of_retries_after_hint(
+    state: DocGenState, current: InProgress, attempts: list[Attempt]
+) -> bool:
+    """The person has already replied and the fresh retries that reply bought
+    are used up -- escalating again would only end in "no answer"
+    (Enhancements.answer_after_hint keeps the last draft instead)."""
+    max_retries = state["configuration"]["max_retries"]
+    return bool(current["human_guidance"]) and len(attempts) >= max_retries
+
+
 def route_after_human(state: DocGenState) -> Literal["retry", "select_next"]:
     """ask_human leaves `current` populated (non-None) only for its
     "reformulate" action -- "answer" and "skip" both clear it via
@@ -481,7 +491,10 @@ def route_after_human(state: DocGenState) -> Literal["retry", "select_next"]:
 
 
 def record_answer(
-    state: DocGenState, current: InProgress, text: str, accepted_by: Literal["validation", "human"]
+    state: DocGenState,
+    current: InProgress,
+    text: str,
+    accepted_by: Literal["validation", "human", "unverified"],
 ) -> dict[str, Any]:
     """Writes the final Answer and marks the question done -- shared by
     docgen/graph.py's validate_node (on a valid verdict) and

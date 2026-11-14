@@ -1,0 +1,1090 @@
+{
+ "variant": "langgraph",
+ "field": "fuel",
+ "dossier": "dossier-3",
+ "repeat": 1,
+ "seconds": 1082.2587819099426,
+ "requests": 42,
+ "input_tokens": 85169,
+ "output_tokens": 6163,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d3-q1",
+   "answer": "The existent gum value reported for batch IF-3310 is 4 mg/100 mL, as stated in IF-3310_Batch_Qualification_Report.pdf, p.12.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d3-q2",
+   "answer": "The laboratory certificate for batch IF-3310 reported a kinematic viscosity at -20 \u00b0C of 8.240 mm\u00b2/s, as documented in IF-3310_Laboratory_Certificate_scan.docx.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d3-q3",
+   "answer": "Batch IF-3310 was tested on April 4, 2025, according to the document IF-3310_Laboratory_Certificate_scan.docx from Isar Fuels.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d3-q4",
+   "answer": "None of the provided documents\u2014including IF-3310_Batch_Qualification_Report.pdf, IF-3310_Laboratory_Certificate_scan.docx, IF-3310_Supplier_Quality_Declaration.docx, and IF-3310_Qualification_Review.pptx\u2014report a value for the net heat of combustion for batch IF-3310.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d3-q5",
+   "answer": "Batch IF-3310 fails the following VAE-FS-201 Rev D requirement: Kinematic viscosity at -20 \u00b0C. The result for batch IF-3310 is 8.240 mm\u00b2/s (from IF-3310_Laboratory_Certificate_scan.docx), exceeding the maximum allowed of 8.000 mm\u00b2/s (VAE-FS-201-RevD_Approved_Fuel_Specification.pdf, p.4). No other failures are evident; the additives declaration lists only AeroShield AO-7 (antioxidant, 15 mg/L), with no indication of unapproved use or limit exceedance. While the absence of a static dissipator additive is noted, VAE-FS-201 Rev D does not mandate its use for all batches. All other reported properties are within the specified limits.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d3-q6",
+   "answer": "Batch IF-3310 has a measured kinematic viscosity at -20 \u00b0C of 8.240 mm\u00b2/s (from IF-3310_Laboratory_Certificate_scan.docx). The maximum allowed by the approved fuel specification for TF-90A is 8.000 mm\u00b2/s (from VAE-FS-201-RevD_Approved_Fuel_Specification.pdf, p.4). However, Concession CN-118 permits a viscosity of up to 8.300 mm\u00b2/s for TF-90A ground-test use only. Since 8.240 mm\u00b2/s is below this concession limit, batch IF-3310 can be accepted for TF-90A ground-test use under Concession CN-118, with no other specification limits relaxed.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3348
+   },
+   "at": 1794689934.776968
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q1",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "at": 1794689937.9731798
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q1",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794689938.339138
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q2",
+   "args": {
+    "query": "kinematic viscosity at -20 \u00b0C",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690172.14179
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q2",
+   "args": {
+    "query": "kinematic viscosity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690381.431181
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q2",
+   "args": {
+    "query": "viscosity -20",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690412.415475
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q3",
+   "args": {
+    "query": "test date OR testing date OR analysis date OR sampling date OR laboratory date",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690419.2902122
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d3-q3",
+   "args": {
+    "doc_id": "ab4723333793ea833d130fbf4d32f2bd0be400baf34e1b2214ad708d1ab491b7",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "IF-3310"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 216
+   },
+   "at": 1794690438.127174
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q4",
+   "args": {
+    "query": "net heat of combustion IF-3310",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "at": 1794690500.2391129
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q4",
+   "args": {
+    "query": "net heat of combustion",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690538.709779
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d3-q4",
+   "args": {
+    "doc_id": "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "net heat of combustion"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 327
+   },
+   "at": 1794690538.797379
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q4",
+   "args": {
+    "query": "net heat of combustion",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "at": 1794690543.06709
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q4",
+   "args": {
+    "query": "net heat of combustion",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690543.440872
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q4",
+   "args": {
+    "query": "net heat of combustion",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "1c6a8f9cf4954e6b267761864a6b767adf0f8061559286b5c0e31022618cbd29",
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963",
+     "ab4723333793ea833d130fbf4d32f2bd0be400baf34e1b2214ad708d1ab491b7"
+    ],
+    "doc_ids_applied": [
+     "1c6a8f9cf4954e6b267761864a6b767adf0f8061559286b5c0e31022618cbd29",
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963",
+     "ab4723333793ea833d130fbf4d32f2bd0be400baf34e1b2214ad708d1ab491b7"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "1c6a8f9cf4954e6b267761864a6b767adf0f8061559286b5c0e31022618cbd29",
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ]
+   },
+   "at": 1794690544.123424
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d3-q4",
+   "args": {
+    "doc_id": "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "net heat of combustion"
+     }
+    ],
+    "sort_by": null,
+    "descending": true,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 327
+   },
+   "at": 1794690544.123602
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d3-q4",
+   "args": {
+    "doc_id": "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185",
+    "question": "What is the net heat of combustion reported for batch IF-3310 in the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 132
+   },
+   "at": 1794690545.809658
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Table 1 property limits requirements",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "at": 1794690551.04272
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Table 1 property limits requirements",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794690624.000869
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Test results batch IF-3310",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185",
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185",
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185",
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ]
+   },
+   "at": 1794690624.602892
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Test results batch IF-3310",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794690625.129183
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Table 1 property limits",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "at": 1794690630.2111628
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Table 1 property limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794690703.999545
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Test results batch IF-3310",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690789.804064
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Test results batch IF-3310",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794690790.489692
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Table 1 property limits VAE-FS-201 Rev D",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "ab4723333793ea833d130fbf4d32f2bd0be400baf34e1b2214ad708d1ab491b7"
+    ]
+   },
+   "at": 1794690798.187728
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Table 1 property limits VAE-FS-201 Rev D",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794690799.6879392
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Result IF-3310",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690800.122436
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Result IF-3310",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794690800.532236
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "doc_id": "ab4723333793ea833d130fbf4d32f2bd0be400baf34e1b2214ad708d1ab491b7",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "IF-3310"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 216
+   },
+   "at": 1794690800.533938
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "doc_id": "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185",
+    "question": "What are the test results reported for batch IF-3310 in the laboratory certificate image, and do any of these results fail to meet the VAE-FS-201 Rev D limits?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 353
+   },
+   "at": 1794690803.55137
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Table 1 property limits",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "at": 1794690814.64149
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Table 1 property limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794690963.021782
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Test results IF-3310",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690963.4573739
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Test results IF-3310",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794690963.91489
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Additives declaration IF-3310",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ],
+    "doc_ids_applied": [
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ]
+   },
+   "at": 1794690964.257865
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "Additives declaration IF-3310",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793"
+    ]
+   },
+   "at": 1794690964.7080011
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "viscosity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690973.394198
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "viscosity",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1794690974.1412458
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "additive",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ],
+    "doc_ids_applied": [
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "ddfcd0ce6a1f434e10d98ac3275c7ac361cea39ba1f8e188e21e57ef59502963"
+    ]
+   },
+   "at": 1794690974.657208
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "additive",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794690977.284957
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "property limits Table 1",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a",
+     "ab4723333793ea833d130fbf4d32f2bd0be400baf34e1b2214ad708d1ab491b7"
+    ]
+   },
+   "at": 1794690977.741215
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "query": "property limits Table 1",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1794690978.509797
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d3-q5",
+   "args": {
+    "doc_id": "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185",
+    "question": "Is there a reported kinematic viscosity result for batch IF-3310 in the scanned laboratory certificate image? If so, what is the value and at what temperature?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 181
+   },
+   "at": 1794690982.035703
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q6",
+   "args": {
+    "query": "concession CN-118",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "at": 1794690989.1340952
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q6",
+   "args": {
+    "query": "concession CN-118",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794690989.754737
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q6",
+   "args": {
+    "query": "kinematic viscosity at -20 \u00b0C",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ],
+    "doc_ids_applied": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a23f75fe551f1208995ba093aca193f29ad848b9434cab52e7d3a073a34ab185"
+    ]
+   },
+   "at": 1794690991.0282938
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q6",
+   "args": {
+    "query": "kinematic viscosity at -20 \u00b0C",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1794690991.731318
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q6",
+   "args": {
+    "query": "TF-90A ground-test use",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ],
+    "doc_ids_applied": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0dde2c461629e99b3549340716e3d71d019dacf11c58ce6c303895adec7c056a"
+    ]
+   },
+   "at": 1794690992.239089
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d3-q6",
+   "args": {
+    "query": "TF-90A ground-test use",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "at": 1794690992.609571
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "fuel-d3-q5",
+   "note": {
+    "what_i_searched": "Table 1 property limits requirements || Test results batch IF-3310; Table 1 property limits || Result IF-3310; Table 1 property limits VAE-FS-201 Rev D || Result IF-3310",
+    "what_i_found": "The relevant findings include: Appearance: 'Clear and bright' (from IF-3310_Batch_Qualification_Report.pdf, p.12); Density at 15\u00b0C: 818.3 kg/m\u00b3 (from IF-3310_Batch_Qualification_Report.pdf, p.12); Flash point minimum: 38.0\u00b0C (from VAE-FS-201-RevD_Approved_Fuel_Specification.pdf, p.1); Free water maximum: 30 ppm (from VAE-FS-201-RevD_Approved_Fuel_Specification.pdf, p.1).",
+    "why_not_enough": "The test results for batch IF-3310 do not provide specific limits for density, distillation, or thermal stability from VAE-FS-201 Rev D, making it impossible to determine if batch IF-3310 fails any requirements related to those properties. Additionally, while the appearance meets the requirement, it is unclear if it is 'visually free of solid matter and undissolved water' as required.",
+    "question_for_human": "What are the specific limits for density, distillation, and thermal stability in VAE-FS-201 Rev D?"
+   },
+   "action": "reformulate",
+   "reply_text": "Check the certificate for viscosity and the declaration about additives.",
+   "at": 1794690812.4529998
+  },
+  {
+   "question_id": "fuel-d3-q6",
+   "note": {
+    "what_i_searched": "Nothing yet: I first checked whether the documents alone can answer this question.",
+    "what_i_found": "Not searched yet -- the answer would change with a fact only you know.",
+    "why_not_enough": "the specific concession discussed",
+    "question_for_human": "What specific concession are you referring to regarding batch IF-3310?"
+   },
+   "action": "reformulate",
+   "reply_text": "Concession CN-118 allows viscosity at -20 \u00b0C up to 8.300 mm\u00b2/s for TF-90A ground-test use only; nothing else is relaxed.",
+   "at": 1794690986.773782
+  }
+ ],
+ "hint_reached_model": {
+  "fuel-d3-q5": true,
+  "fuel-d3-q6": true
+ },
+ "tokens_by_model": {
+  "gpt-4o-mini-2024-07-18": [
+   20266,
+   1425
+  ],
+  "gpt-4.1-2025-04-14": [
+   39162,
+   4595
+  ],
+  "openai/gpt-4o-mini": [
+   25741,
+   143
+  ]
+ },
+ "trace_id": "7d1a8e96b143084a8260e5d11e7b8d72",
+ "question_spans": {
+  "fuel-d3-q1": "91bbf60994df84cf",
+  "fuel-d3-q2": "648a497ac94c2162",
+  "fuel-d3-q3": "3eef49d2e781792d",
+  "fuel-d3-q4": "dce69d343abce472",
+  "fuel-d3-q5": "f680c7232254528d",
+  "fuel-d3-q6": "7b30a4f231f904f2"
+ }
+}

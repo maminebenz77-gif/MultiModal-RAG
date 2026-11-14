@@ -75,6 +75,13 @@ class Enhancements:
     their own assets, sites, agreements or cases), never a value or rule the
     documents might hold -- round-2 escalations often asked for the limit."""
 
+    answer_after_hint: bool = False
+    """Once the person has replied, a question never ends with no answer: if the
+    checker still rejects the answer after the fresh retries, the last draft is
+    kept, marked as not fully confirmed with the checker's reason. Without it,
+    the agent asks again, a person who already said all they know has nothing
+    to add, and the question is dropped -- most of the "no answer" losses."""
+
     def on(self) -> list[str]:
         return [f.name for f in fields(self) if getattr(self, f.name)]
 

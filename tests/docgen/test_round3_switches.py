@@ -32,3 +32,25 @@ def test_a_mixed_model_run_is_priced_per_model() -> None:
     record = {"input_tokens": 2_000_000, "output_tokens": 0, "tokens_by_model": usage.by_model}
     # $2.00 + $0.15 per million input tokens, at list price.
     assert round(run_cost_usd([record]), 2) == 2.15
+
+
+def test_a_kept_draft_says_what_the_checker_doubted() -> None:
+    from multimodal_rag.docgen.guidance import unverified
+
+    text = unverified("It passes.", "The limit  is\nnot in the evidence.")
+    assert text == (
+        "It passes.\n\n(Not fully confirmed against the documents: "
+        "The limit is not in the evidence.)"
+    )
+
+
+def test_out_of_retries_after_hint_needs_both_a_reply_and_a_spent_budget() -> None:
+    from typing import Any
+
+    from multimodal_rag.docgen.nodes.answering import out_of_retries_after_hint
+
+    state: Any = {"configuration": {"max_retries": 3}}
+    three: Any = [{}] * 3
+    assert out_of_retries_after_hint(state, {"human_guidance": "Tank T-4."}, three)  # type: ignore[arg-type]
+    assert not out_of_retries_after_hint(state, {"human_guidance": None}, three)  # type: ignore[arg-type]
+    assert not out_of_retries_after_hint(state, {"human_guidance": "Tank T-4."}, three[:2])  # type: ignore[arg-type]

@@ -6,6 +6,7 @@ import pytest
 from langgraph.types import Command
 
 from multimodal_rag.docgen.checkpointer import build_checkpointer
+from multimodal_rag.docgen.enhancements import Enhancements
 from multimodal_rag.docgen.graph import build_graph
 from multimodal_rag.docgen.ingest import ingest_folder
 from multimodal_rag.docgen.sources import SourceSpec
@@ -199,8 +200,10 @@ def test_escalation_can_reformulate_instead_of_answering_directly(
     llm = _ScriptedLLM(
         ["a search query", "a bad answer", rejection] * 3
         # escalate writes the human-facing note before ask_human pauses
-        + ['{"what_i_searched": "a", "what_i_found": "b", "why_not_enough": "c", '
-           '"question_for_human": "d"}']
+        + [
+            '{"what_i_searched": "a", "what_i_found": "b", "why_not_enough": "c", '
+            '"question_for_human": "d"}'
+        ]
         + ["a human-steered search query", "120ms on average.", accepted]
     )
     config = {"configurable": {"thread_id": "test-thread"}}
@@ -229,6 +232,46 @@ def test_escalation_can_reformulate_instead_of_answering_directly(
     # rejections belonged to the attempt that just got replaced, not to
     # this one, so they don't carry into the final Answer's attempts.
     assert result["answers"]["q1"]["attempts"] == []
+
+
+def test_after_the_persons_reply_a_still_rejected_answer_is_kept_not_dropped(
+    stack: DocgenStack, tmp_path: Path
+) -> None:
+    """answer_after_hint: the person already replied, the fresh retries are
+    rejected too -- the last draft is kept with the checker's doubt, instead
+    of asking again and ending with no answer."""
+    source = _ingest_task_docs(stack, tmp_path)
+    rejection = '{"valid": false, "reason": "Still not grounded."}'
+    llm = _ScriptedLLM(
+        ["a search query", "a bad answer", rejection] * 3
+        + [
+            '{"what_i_searched": "a", "what_i_found": "b", "why_not_enough": "c", '
+            '"question_for_human": "d"}'
+        ]
+        + ["a human-steered search query", "120ms on average.", rejection] * 3
+    )
+    config = {"configurable": {"thread_id": "test-thread"}}
+
+    with build_checkpointer(tmp_path / "checkpoints.sqlite") as checkpointer:
+        graph = build_graph(
+            stack,
+            llm=llm,
+            checkpointer=checkpointer,
+            output_dir=tmp_path / "output",
+            enhancements=Enhancements.of("answer_after_hint"),
+        )
+        graph.invoke(_initial_state(source), config)
+        resume = {"action": "reformulate", "text": "Look at the hosted API row."}
+        paused_for_review = graph.invoke(Command(resume=resume), config)
+        # straight to review: no second question to the person
+        assert paused_for_review["__interrupt__"][0].value["kind"] == "human_review"
+        result = graph.invoke(Command(resume=_APPROVE_REVIEW), config)
+
+    answer = result["answers"]["q1"]
+    assert answer["accepted_by"] == "unverified"
+    assert answer["text"].startswith("120ms on average.")
+    assert "Still not grounded." in answer["text"]
+    assert len(answer["attempts"]) == 3
 
 
 def _unconfirmed_state(source: SourceSpec, request_text: str) -> DocGenState:

@@ -436,7 +436,7 @@ class DocgenQuestionOut(BaseModel):
 
 class DocgenAnswerOut(BaseModel):
     text: str
-    accepted_by: Literal["validation", "human"]
+    accepted_by: Literal["validation", "human", "unverified"]
 
 
 class DocgenAttemptOut(BaseModel):

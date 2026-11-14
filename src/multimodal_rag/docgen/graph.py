@@ -83,11 +83,13 @@ from ..providers.base import LLMProvider
 from ..providers.factory import get_llm
 from ..tracing import labelled_model_call, traced_span, update_span
 from .enhancements import NONE, Enhancements
+from .guidance import unverified
 from .node_tracing import traced_node
 from .nodes.answering import (
     escalate,
     formulate_search,
     generate_answer_text,
+    out_of_retries_after_hint,
     prior_qa_pairs,
     question_by_id,
     record_answer,
@@ -111,7 +113,7 @@ from .nodes.harmonize import HarmonizeParseError, harmonize_answers_text
 from .nodes.retrieval import chunk_label
 from .nodes.review import human_review, route_after_review
 from .stack import DocgenStack
-from .state import Attempt, DocGenState
+from .state import Attempt, DocGenState, InProgress
 from .table_query import Filter
 from .tools import DocgenTools, as_evidence
 from .validation import validate_answer
@@ -479,9 +481,14 @@ def build_graph(
             "answer": current["answer"],
             "reason": result.reason,
         }
+        attempts = [*current["attempts"], attempt]
+        if e.answer_after_hint and out_of_retries_after_hint(state, current, attempts):
+            done: InProgress = {**current, "attempts": attempts}
+            text = unverified(current["answer"], result.reason)
+            return {**record_answer(state, done, text, "unverified"), "usage": usage}
         return {
             "usage": usage,
-            "current": {**current, "valid": False, "attempts": [*current["attempts"], attempt]},
+            "current": {**current, "valid": False, "attempts": attempts},
         }
 
     def generate_document_node(state: DocGenState) -> dict[str, Any]:

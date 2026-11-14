@@ -1,0 +1,684 @@
+{
+ "variant": "langgraph",
+ "field": "oil",
+ "dossier": "dossier-2",
+ "repeat": 1,
+ "seconds": 1950.9820532798767,
+ "requests": 31,
+ "input_tokens": 38494,
+ "output_tokens": 4702,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "oil-d2-q1",
+   "answer": "The pour point for oil lot BW-T5-0315 is reported as -56\u202f\u00b0C, according to both the BW-T5-0315_Laboratory_Certificate_scan.docx and BW-T5-0315_Qualification_Review.pptx (slide 4).",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d2-q2",
+   "answer": "Oil lot BW-T5-0315 has a measured kinematic viscosity at 100\u202f\u00b0C of 5.46\u202fmm\u00b2/s, as documented in BW-T5-0315_Lot_Qualification_Report.pdf, page 10.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d2-q3",
+   "answer": "For oil lot BW-T5-0315, the Total Acid Number (TAN) change after test is +1.4\u202fmg KOH/g, as indicated in BW-T5-0315_Supplier_Technical_Declaration.docx.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d2-q4",
+   "answer": "There is no bearing-rig coking (deposit) rating reported for oil lot BW-T5-0315 in any of the provided documents. The laboratory certificate from Calloway Lubricant Testing (BW-T5-0315_Laboratory_Certificate_scan.docx) does not include this result, and none of the other supplied documents mention a bearing-rig coking (deposit) rating for this lot.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d2-q5",
+   "answer": "Based on the supplied documents, there is no evidence that oil lot BW-T5-0315 fails any VAE-LS-305 Rev C requirements. The new-oil total acid number is 0.06\u202fmg KOH/g, which is within the VAE-LS-305 Rev C maximum of 0.10\u202fmg KOH/g. The foaming tendency (sequence I) is 15\u202fmL and the pour point is -56\u202f\u00b0C, but the relevant VAE-LS-305 Rev C specification limits for these properties are not provided in the context, so no nonconformance can be determined. No other test results or specification limits from VAE-LS-305 Rev C are available in the context that would indicate a failure. Therefore, oil lot BW-T5-0315 does not fail any VAE-LS-305 Rev C requirements based on the available information.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d2-q6",
+   "answer": "No, oil lot BW-T5-0315 should not continue to be used on the engines in your hangar. Its kinematic viscosity at 100\u202f\u00b0C is 5.46\u202fmm\u00b2/s (from BW-T5-0315_Lot_Qualification_Report.pdf, p.10), which exceeds the specified limit of 4.90 to 5.40\u202fmm\u00b2/s required by the engine manufacturer's oil specification (VAE-LS-305-RevC_Approved_Turbine_Oil_Specification.pdf, p.4). As a result, this oil lot does not meet the new-oil viscosity at 100\u202f\u00b0C requirement for TF-90A engines.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3495
+   },
+   "at": 1794681980.964567
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q1",
+   "args": {
+    "query": "pour point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ],
+    "doc_ids_applied": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794681985.749571
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q1",
+   "args": {
+    "doc_id": "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+    "filters": [
+     {
+      "column": "Parameter",
+      "op": "contains",
+      "value": "pour point"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 167
+   },
+   "at": 1794681985.755795
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q1",
+   "args": {
+    "doc_id": "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "pour point"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 1,
+    "chars": 81
+   },
+   "at": 1794681985.760001
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q2",
+   "args": {
+    "query": "kinematic viscosity at 100 \u00b0C",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ],
+    "doc_ids_applied": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "at": 1794681992.013686
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "query": "TAN",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ],
+    "doc_ids_applied": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "at": 1794681998.93196
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d2-q3",
+   "args": {
+    "doc_id": "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "BW-T5-0315"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 227
+   },
+   "at": 1794682022.7699
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "bearing-rig coking deposit rating",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ],
+    "doc_ids_applied": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "at": 1794682028.772533
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "bearing-rig coking",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ],
+    "doc_ids_applied": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794682032.893565
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "coking deposit rating",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48"
+    ],
+    "doc_ids_applied": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48"
+    ]
+   },
+   "at": 1794682033.270655
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "query": "bearing-rig coking deposit",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ],
+    "doc_ids_applied": [
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "at": 1794682078.2102048
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d2-q4",
+   "args": {
+    "doc_id": "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+    "question": "What is the bearing-rig coking (deposit) rating reported for oil lot BW-T5-0315 on the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 201
+   },
+   "at": 1794682080.254526
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "VAE-LS-305 Rev C new-oil requirements",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ea0ab91e89ef448980f17fdbc0631025bf59ff2ae27ff7def7ef2c2fd12226fc"
+    ]
+   },
+   "at": 1794682087.4678268
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "VAE-LS-305 Rev C new-oil requirements",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794683178.1054778
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "BW-T5-0315 test results",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ],
+    "doc_ids_applied": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794683179.4979498
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "BW-T5-0315 test results",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1794683184.6036139
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "Table 1 new-oil limits requirements VAE-LS-305 Rev C",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794683192.7585769
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "Table 1 new-oil limits requirements VAE-LS-305 Rev C",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794683193.1598332
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "BW-T5-0315 test results properties",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ],
+    "doc_ids_applied": [
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f"
+    ]
+   },
+   "at": 1794683400.490367
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "BW-T5-0315 test results properties",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1794683401.0790231
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "nonconformance fail not meeting requirement",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ],
+    "doc_ids_applied": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48"
+    ]
+   },
+   "at": 1794683401.475837
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "query": "nonconformance fail not meeting requirement",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1794683899.865773
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d2-q5",
+   "args": {
+    "doc_id": "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+    "question": "Are any of the reported test results for BW-T5-0315 outside the VAE-LS-305 Rev C specification limits as shown in the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 486
+   },
+   "at": 1794683902.843859
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "query": "kinematic viscosity at 100 \u00b0C",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ],
+    "doc_ids_applied": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "c563a874ace4004d60a98e625c10976d76be353d9482e82274a837ba5f66a08f",
+     "ba9af50a89ff7dae7269ec229901891a84aadba1ff6038ec35a69228bbb1c62b",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "at": 1794683911.8433769
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "query": "kinematic viscosity at 100 \u00b0C",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "8a30d4e1a23be159df53b803ac3c61b86ee81afc2aae0288078a5fdb35634306"
+    ]
+   },
+   "at": 1794683912.229822
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "query": "kinematic viscosity at 100 \u00b0C limit TF-90",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0cb5cfb3e27abde3d96afd2c7d0ad5e7b075e31688e2b33d21caa616435d4e48",
+     "a1fe148f5295bd9efa03a8b3eab99fd49e1482b436b46e8f3d01b7d5c87e4d00"
+    ]
+   },
+   "at": 1794683913.3818839
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d2-q6",
+   "args": {
+    "query": "kinematic viscosity at 100 \u00b0C limit TF-90",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1794683914.272609
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "oil-d2-q6",
+   "note": {
+    "what_i_searched": "Nothing yet: I first checked whether the documents alone can answer this question.",
+    "what_i_found": "Not searched yet -- the answer would change with a fact only you know.",
+    "why_not_enough": "which engines in their hangar are being referred to",
+    "question_for_human": "Which specific engines in your hangar are you asking about for continued use of oil lot BW-T5-0315?"
+   },
+   "action": "reformulate",
+   "reply_text": "We only have TF-90A engines and we only care about the new-oil viscosity at 100 \u00b0C requirement.",
+   "at": 1794683908.740184
+  }
+ ],
+ "hint_reached_model": {
+  "oil-d2-q6": true
+ },
+ "tokens_by_model": {
+  "gpt-4.1-2025-04-14": [
+   37822,
+   4547
+  ],
+  "openai/gpt-4.1": [
+   672,
+   155
+  ]
+ },
+ "trace_id": "b848cdedd6e024d508ec5e1863160a13",
+ "question_spans": {
+  "oil-d2-q1": "3664164da83e4c34",
+  "oil-d2-q2": "f738f6e5ea4c9c3b",
+  "oil-d2-q3": "e9fef26154662014",
+  "oil-d2-q4": "902b05502abf6f1a",
+  "oil-d2-q5": "b74cf34f7edc867a",
+  "oil-d2-q6": "99aafb20f9a89dab"
+ }
+}

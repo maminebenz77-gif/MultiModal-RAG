@@ -77,6 +77,18 @@ limit, a rule or what a document says: those belong to the documents, and findin
 assistant's job. If the documents simply do not contain the answer, say that instead of asking."""
 
 
+UNVERIFIED_NOTE = "(Not fully confirmed against the documents: {reason})"
+
+
+def unverified(answer: str, reason: str) -> str:
+    """The last draft, kept after the person replied (answer_after_hint), with
+    the checker's doubt stated so a reader knows what to verify."""
+    reason = " ".join(reason.split())
+    if len(reason) > 300:
+        reason = reason[:299] + "…"
+    return f"{answer.strip()}\n\n" + UNVERIFIED_NOTE.format(reason=reason)
+
+
 def hint_section(hint: str | None) -> str:
     """What the person said when asked, for the validator (hint_to_validator)."""
     if not hint or not hint.strip():

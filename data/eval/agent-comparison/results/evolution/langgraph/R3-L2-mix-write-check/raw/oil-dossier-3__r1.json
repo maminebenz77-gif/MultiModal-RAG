@@ -1,0 +1,455 @@
+{
+ "variant": "langgraph",
+ "field": "oil",
+ "dossier": "dossier-3",
+ "repeat": 1,
+ "seconds": 429.9502251148224,
+ "requests": 33,
+ "input_tokens": 37779,
+ "output_tokens": 3266,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "oil-d3-q1",
+   "answer": "The kinematic viscosity at -40 \u00b0C reported for oil lot SS-880 is 12,310 mm\u00b2/s, as stated in SS-880_Lot_Qualification_Report.pdf, p.9.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d3-q2",
+   "answer": "The certificate of analysis for oil lot SS-880 indicates a total acid number of 0.12 mg KOH/g, as reported in SS-880_Laboratory_Certificate_scan.docx.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d3-q3",
+   "answer": "The flash point of oil lot SS-880 is 482 \u00b0F (measured by the Cleveland open cup method, ASTM D92), as reported in SS-880_Supplier_Technical_Declaration.docx. Additionally, an informative value of 236 \u00b0C (measured by the Pensky-Martens closed cup method) is provided in SS-880_Qualification_Review.pptx, slide 4.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d3-q4",
+   "answer": "None of the provided documents\u2014SS-880_Supplier_Technical_Declaration.docx, SS-880_Lot_Qualification_Report.pdf (p.9), SS-880_Laboratory_Certificate_scan.docx, or SS-880_Oil_Analysis_Programme.xlsx\u2014report a value for sediment content for oil lot SS-880.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d3-q5",
+   "answer": "Oil lot SS-880 does not meet the flash point and evaporation loss requirements of VAE-LS-305 Rev C. According to VAE-LS-305-RevC_Approved_Turbine_Oil_Specification.pdf, p.4, the requirements are: Flash point (Cleveland open cup, ASTM D92): minimum 246 \u00b0C; Evaporation loss, 6.5 h at 204 \u00b0C (ASTM D972): maximum 10.0 % m/m. The results for SS-880 are: Flash point (Cleveland open cup): 482 \u00b0F (from SS-880_Supplier_Technical_Declaration.docx), which converts to 250 \u00b0C, meeting the minimum requirement; Evaporation loss, 6.5 h at 204 \u00b0C: 10.4 % m/m (from SS-880_Lot_Qualification_Report.pdf, p.9), which exceeds the maximum allowed value. Therefore, while the flash point requirement is met, the evaporation loss requirement is not met.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d3-q6",
+   "answer": "The latest iron (Fe) reading on engine ESN 90A-2051 is 1.1 ppm, from sample OA-SS-0124, Tank sampling point, dated 2025-04-23, as reported in SS-880_Oil_Analysis_Programme.xlsx.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3398
+   },
+   "at": 1794685627.267922
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q1",
+   "args": {
+    "query": "kinematic viscosity -40 \u00b0C SS-880",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373",
+     "b3ee864f77d0fa33cad2e9e1870bd4e92d3928530aa813f0aada53df4deb9c0f",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a"
+    ],
+    "doc_ids_applied": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373",
+     "b3ee864f77d0fa33cad2e9e1870bd4e92d3928530aa813f0aada53df4deb9c0f",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48"
+    ]
+   },
+   "at": 1794685635.4278111
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d3-q1",
+   "args": {
+    "doc_id": "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "SS-880"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": true,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 223
+   },
+   "at": 1794685660.650709
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q2",
+   "args": {
+    "query": "total acid number SS-880",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa",
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48"
+    ],
+    "doc_ids_applied": [
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa",
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa"
+    ]
+   },
+   "at": 1794685827.62623
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q3",
+   "args": {
+    "query": "flash point SS-880",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a",
+     "b3ee864f77d0fa33cad2e9e1870bd4e92d3928530aa813f0aada53df4deb9c0f"
+    ]
+   },
+   "at": 1794685953.318974
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q4",
+   "args": {
+    "query": "sediment content SS-880",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a",
+     "b3ee864f77d0fa33cad2e9e1870bd4e92d3928530aa813f0aada53df4deb9c0f",
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa"
+    ]
+   },
+   "at": 1794685960.0891762
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q4",
+   "args": {
+    "query": "sediment content SS-880",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa",
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373",
+     "b3ee864f77d0fa33cad2e9e1870bd4e92d3928530aa813f0aada53df4deb9c0f",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a"
+    ],
+    "doc_ids_applied": [
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa",
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373",
+     "b3ee864f77d0fa33cad2e9e1870bd4e92d3928530aa813f0aada53df4deb9c0f",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a",
+     "b3ee864f77d0fa33cad2e9e1870bd4e92d3928530aa813f0aada53df4deb9c0f",
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa"
+    ]
+   },
+   "at": 1794685966.69363
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q4",
+   "args": {
+    "query": "sediment content SS-880",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa",
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a"
+    ],
+    "doc_ids_applied": [
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa",
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a",
+     "e891fa0350064a9463878c2b6b5aea9e49012c2d0b20ecf4b1c88d1ba843bcaa"
+    ]
+   },
+   "at": 1794685974.4080992
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q4",
+   "args": {
+    "query": "sediment content",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373"
+    ]
+   },
+   "at": 1794685975.715487
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q5",
+   "args": {
+    "query": "flash point",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48",
+     "b2f34504c26748135fbc35ab55689c6883509771cf1d9d884e9130650e84b88a",
+     "b3ee864f77d0fa33cad2e9e1870bd4e92d3928530aa813f0aada53df4deb9c0f"
+    ]
+   },
+   "at": 1794685981.479834
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q5",
+   "args": {
+    "query": "flash point",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "8a30d4e1a23be159df53b803ac3c61b86ee81afc2aae0288078a5fdb35634306",
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1794685981.906525
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q5",
+   "args": {
+    "query": "evaporation loss",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b1956c8b941fc7b7c62f20e07a9a09b1c5f67fc02851f25efb1be8612e474e48"
+    ]
+   },
+   "at": 1794685982.458981
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q5",
+   "args": {
+    "query": "evaporation loss",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "8a30d4e1a23be159df53b803ac3c61b86ee81afc2aae0288078a5fdb35634306"
+    ]
+   },
+   "at": 1794686019.367512
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q6",
+   "args": {
+    "query": "iron reading",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373"
+    ],
+    "doc_ids_applied": [
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373"
+    ]
+   },
+   "at": 1794686027.650128
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d3-q6",
+   "args": {
+    "doc_id": "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373",
+    "filters": [
+     {
+      "column": "ESN",
+      "op": "=",
+      "value": "90A-2051"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": true,
+    "limit": 1
+   },
+   "result": {
+    "matched": 116,
+    "chars": 450
+   },
+   "at": 1794686027.652669
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d3-q6",
+   "args": {
+    "query": "iron reading ESN 90A-2051",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373"
+    ],
+    "doc_ids_applied": [
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373"
+    ]
+   },
+   "at": 1794686035.0877151
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d3-q6",
+   "args": {
+    "doc_id": "4de080db196d66e90d60485800c60914fb22602cb6a2b72fbff8ae33a59fc373",
+    "filters": [
+     {
+      "column": "ESN",
+      "op": "=",
+      "value": "90A-2051"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": true,
+    "limit": 1
+   },
+   "result": {
+    "matched": 116,
+    "chars": 450
+   },
+   "at": 1794686035.088295
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "oil-d3-q6",
+   "note": {
+    "what_i_searched": "Nothing yet: I first checked whether the documents alone can answer this question.",
+    "what_i_found": "Not searched yet -- the answer would change with a fact only you know.",
+    "why_not_enough": "which engine the requester is referring to",
+    "question_for_human": "Which specific engine are you asking about?"
+   },
+   "action": "reformulate",
+   "reply_text": "Our engine is ESN 90A-2051.",
+   "at": 1794686023.890607
+  }
+ ],
+ "hint_reached_model": {
+  "oil-d3-q6": true
+ },
+ "tokens_by_model": {
+  "gpt-4o-mini-2024-07-18": [
+   21657,
+   2068
+  ],
+  "gpt-4.1-2025-04-14": [
+   16122,
+   1198
+  ]
+ },
+ "trace_id": "6d0a5e8eef1d46a8b12c2d96deeb90e5",
+ "question_spans": {
+  "oil-d3-q1": "cbdc7731e2f9e0bf",
+  "oil-d3-q2": "74fa3e58dfab2b26",
+  "oil-d3-q3": "a5c9a826ac7304b2",
+  "oil-d3-q4": "4ef140fe1fcf5d30",
+  "oil-d3-q5": "efffd19435390063",
+  "oil-d3-q6": "08a0c5d22207d167"
+ }
+}

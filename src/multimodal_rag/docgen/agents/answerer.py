@@ -25,7 +25,14 @@ from pydantic_ai import Agent, ModelRetry, RunContext
 from pydantic_ai.models import Model
 from pydantic_ai.tools import ToolDefinition
 
-from ..guidance import ANSWER_RULES, FOCUSED_ASK, GUIDED_ANSWER, GUIDED_PLAN, brief_section
+from ..guidance import (
+    ANSWER_RULES,
+    FOCUSED_ASK,
+    GUIDED_ANSWER,
+    GUIDED_PLAN,
+    brief_section,
+    unverified,
+)
 from ..nodes.retrieval import chunk_label
 from ..table_query import Filter
 from ..tools import as_evidence
@@ -285,6 +292,15 @@ def build_answerer(
             return output
         d.validation_failures += 1
         d.last_rejection = verdict.reason
+        if d.human_guidance:
+            d.failures_after_hint += 1
+            if d.enhancements.answer_after_hint and d.failures_after_hint >= MAX_SELF_VALIDATIONS:
+                # Same rule as the graphs' out_of_retries_after_hint: the person
+                # already replied, so asking again only ends in no answer.
+                d.kept_unverified = True
+                return output.model_copy(
+                    update={"answer": unverified(output.answer, verdict.reason)}
+                )
         if d.validation_failures == MAX_SELF_VALIDATIONS and d.human_asks == 0:
             raise ModelRetry(
                 f"Rejected by the grounding check ({d.validation_failures} times): "

@@ -54,7 +54,9 @@ class Answer(TypedDict):
     """Every rejected attempt, oldest first -- not the accepted answer,
     which is `text` above. len(attempts) IS the retry count; there is
     no separate counter that could drift out of sync with it."""
-    accepted_by: Literal["validation", "human"]
+    accepted_by: Literal["validation", "human", "unverified"]
+    """"unverified": kept after the person replied although the checker still
+    doubted it (Enhancements.answer_after_hint) -- the text says why."""
 
 
 class Configuration(TypedDict):

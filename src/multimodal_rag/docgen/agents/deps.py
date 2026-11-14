@@ -59,3 +59,6 @@ class AnswerDeps:
     validation_failures: int = 0
     human_asks: int = 0
     last_rejection: str = ""
+    failures_after_hint: int = 0
+    kept_unverified: bool = False
+    """answer_after_hint kept a draft the checker still doubted."""
