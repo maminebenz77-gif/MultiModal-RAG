@@ -1,0 +1,582 @@
+{
+ "variant": "langgraph",
+ "field": "fuel",
+ "dossier": "dossier-4",
+ "repeat": 1,
+ "seconds": 121.45606589317322,
+ "requests": 28,
+ "input_tokens": 27344,
+ "output_tokens": 2784,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d4-q1",
+   "answer": "The total sulfur content for batch ME-5521 is reported as 0.11% m/m.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q2",
+   "answer": "Sample S-ME-3021 recorded the highest free water reading in the ME-5521 tank sampling log, with a value of 44 ppm.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q3",
+   "answer": "Batch ME-5521 has a density of 812.6\u202fkg/m\u00b3 at 15\u202f\u00b0C.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q4",
+   "answer": "No particulate contamination (mg/L) measurement is reported for batch ME-5521 in the available documentation.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q5",
+   "answer": "Batch ME-5521 contains IceBar DG as the icing inhibitor at a concentration of 0.12% v/v. IceBar DG is listed as an approved fuel system icing inhibitor (FSII) with an approved concentration range of 0.10 to 0.15% v/v. Thus, both the additive and its concentration in this batch meet the approved specifications.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d4-q6",
+   "answer": "The documentation does not explicitly confirm whether the ME-5521 delivery to the Rosvik tank farm, tank T-4, passed its receipt checks. While sampling results from tank T-4 indicate clear and bright appearance, acceptable density, free water, and conductivity, and include remarks such as \"Routine,\" \"Daily sump drain,\" and \"Visual OK,\" there is no direct statement or summary confirming that all receipt checks were formally passed. Therefore, it cannot be definitively determined from the provided information whether the delivery passed its receipt checks.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3381
+   },
+   "at": 1794651994.897953
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q1",
+   "args": {
+    "query": "total sulfur",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794652001.545302
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q1",
+   "args": {
+    "query": "total sulfur",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762"
+    ],
+    "doc_ids_applied": [
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762"
+    ]
+   },
+   "at": 1794652001.971445
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q1",
+   "args": {
+    "query": "total sulfur",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb"
+    ],
+    "doc_ids_applied": [
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb"
+    ]
+   },
+   "at": 1794652002.931869
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d4-q1",
+   "args": {
+    "doc_id": "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "sulfur"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 3
+   },
+   "result": {
+    "matched": 1,
+    "chars": 122
+   },
+   "at": 1794652003.027092
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d4-q1",
+   "args": {
+    "doc_id": "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "sulfur"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 3
+   },
+   "result": {
+    "matched": 1,
+    "chars": 87
+   },
+   "at": 1794652003.0332758
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d4-q1",
+   "args": {
+    "doc_id": "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762",
+    "question": "What total sulfur content is reported for batch ME-5521 on the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 129
+   },
+   "at": 1794652004.484438
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q2",
+   "args": {
+    "query": "{\"searches\": [], \"table_queries\": [{\"doc_id\": \"2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542\", \"filters\": [], \"sort_by\": \"Free water (ppm)\", \"descending\": true, \"limit\": 1}], \"image_questions\": []}",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794652009.82669
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d4-q2",
+   "args": {
+    "doc_id": "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+    "filters": [],
+    "sort_by": "Free water (ppm)",
+    "descending": true,
+    "limit": 1
+   },
+   "result": {
+    "matched": 4000,
+    "chars": 438
+   },
+   "at": 1794652048.511921
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q3",
+   "args": {
+    "query": "density",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762",
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762",
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794652057.634658
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d4-q3",
+   "args": {
+    "doc_id": "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+    "filters": [],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 4000,
+    "chars": 1235
+   },
+   "at": 1794652057.6354291
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "particulate contamination mg/L",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794652063.453904
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "particulate contamination mg/L",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762"
+    ],
+    "doc_ids_applied": [
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762"
+    ]
+   },
+   "at": 1794652063.840149
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "query": "particulate contamination mg/L",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb"
+    ],
+    "doc_ids_applied": [
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb"
+    ]
+   },
+   "at": 1794652064.499887
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "doc_id": "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "particulate"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 316
+   },
+   "at": 1794652064.500832
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "doc_id": "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "particulate"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 142
+   },
+   "at": 1794652064.5008562
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d4-q4",
+   "args": {
+    "doc_id": "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762",
+    "question": "What is the measured particulate contamination (mg/L) for batch ME-5521 shown on the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 238
+   },
+   "at": 1794652067.171733
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor concentration",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ],
+    "doc_ids_applied": [
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794652072.349252
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor concentration",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794652072.763603
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor additive",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ],
+    "doc_ids_applied": [
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794652075.953944
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor additive",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794652076.3829062
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor approved concentration",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "at": 1794652076.9425821
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q5",
+   "args": {
+    "query": "icing inhibitor approved concentration",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ],
+    "doc_ids_applied": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794652078.124987
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d4-q6",
+   "args": {
+    "query": "receipt check result OR receipt inspection OR delivery acceptance OR receipt checklist OR Rosvik tank farm OR T-4",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ],
+    "doc_ids_applied": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71",
+     "b9ba5833fc7b16aca5247ad0ebf233cb68741c655ab91a4d538cf86177fe41cb",
+     "7a0d750cb13d45be0ddbd6af52f1f53e364ec5bf2eb495f999a2bc03af94ee9c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "324343820894ee10ba620efb01dd1be07d2a5e8c601676efafa62ed9f0d86b71"
+    ]
+   },
+   "at": 1794652088.333623
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d4-q6",
+   "args": {
+    "doc_id": "2d17a54d848738cb2e346cb4b577c69a6ee31252039e86d401f220a12de26542",
+    "filters": [
+     {
+      "column": "Tank",
+      "op": "=",
+      "value": "T-4"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": true,
+    "limit": 5
+   },
+   "result": {
+    "matched": 650,
+    "chars": 778
+   },
+   "at": 1794652088.33535
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d4-q6",
+   "args": {
+    "doc_id": "bc6bf58e51bb57c4fac233be1e814c3bd670dadcf542ccc8c9d2a78d1d2ae762",
+    "question": "Does the laboratory certificate for batch ME-5521 indicate that the delivery to Rosvik tank farm, tank T-4, passed its receipt checks or acceptance criteria?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 324
+   },
+   "at": 1794652090.0172212
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "fuel-d4-q6",
+   "note": {
+    "what_i_searched": "Nothing yet: I first checked whether the documents alone can answer this question.",
+    "what_i_found": "Not searched yet -- the answer would change with a fact only you know.",
+    "why_not_enough": "which station is 'our station'",
+    "question_for_human": "Which station do you mean by 'our station' for the ME-5521 delivery?"
+   },
+   "action": "reformulate",
+   "reply_text": "Our station is the Rosvik tank farm, tank T-4.",
+   "at": 1794652081.769057
+  }
+ ],
+ "hint_reached_model": {
+  "fuel-d4-q6": true
+ }
+}
