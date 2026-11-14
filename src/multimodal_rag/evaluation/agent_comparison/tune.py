@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from dataclasses import asdict
 from datetime import UTC, datetime
 from typing import Any
@@ -213,6 +214,10 @@ def _print_comparison(entry: dict[str, Any], base: dict[str, Any] | None) -> Non
 
 
 def main() -> None:
+    # Measure the prompts in the code, never a stale copy stored in Langfuse
+    # (config.Settings.prompt_source).
+    os.environ["PROMPT_SOURCE"] = "code"
+    get_settings.cache_clear()
     parser = argparse.ArgumentParser()
     parser.add_argument("--design", choices=["langgraph", "pydantic", "hybrid"])
     parser.add_argument("--name")

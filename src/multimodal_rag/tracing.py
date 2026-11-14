@@ -596,7 +596,7 @@ def get_rendered_prompt(prompt_name: str, fallback_template: str, **variables: A
     syntax, not two that could quietly drift apart.
     """
     client = get_langfuse_client()
-    if client is None:
+    if client is None or get_settings().prompt_source == "code":
         return TemplateParser.compile_template(fallback_template, variables)
     try:
         prompt = client.get_prompt(prompt_name, label="production", fallback=fallback_template)
@@ -614,7 +614,20 @@ def get_rendered_prompt(prompt_name: str, fallback_template: str, **variables: A
             _logger.warning(
                 "Langfuse prompt seeding failed for %r; continuing.", prompt_name, exc_info=True
             )
+    elif prompt.prompt != fallback_template and prompt_name not in _drift_warned:
+        # Either someone edited it in the UI (fine) or the code changed after
+        # the first seed (then the code change is silently NOT in effect).
+        _drift_warned.add(prompt_name)
+        _logger.warning(
+            "Langfuse prompt %r differs from the code's version; the Langfuse version is "
+            "used. If the code changed since it was seeded, that change is not in effect "
+            "(set PROMPT_SOURCE=code, or publish the new text in Langfuse).",
+            prompt_name,
+        )
     return prompt.compile(**variables)
+
+
+_drift_warned: set[str] = set()
 
 
 _pydantic_ai_instrumented = False
