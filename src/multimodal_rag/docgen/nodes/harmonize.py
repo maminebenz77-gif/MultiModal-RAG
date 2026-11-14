@@ -19,7 +19,7 @@ import re
 
 from ...providers.base import LLMProvider
 from ...providers.factory import get_llm
-from ...tracing import get_rendered_prompt, traced_span, update_span_output
+from ...tracing import get_rendered_prompt, labelled_model_call
 from ..state import Answer, Question
 
 _JSON_OBJECT_RE = re.compile(r"\{.*\}", re.DOTALL)
@@ -92,7 +92,6 @@ def harmonize_answers_text(
     prompt = get_rendered_prompt(
         _PROMPT_NAME, _HARMONIZE_PROMPT, qa_pairs=_format_qa_pairs(questions, answers)
     )
-    with traced_span("docgen_harmonize_answers", as_type="generation", input=prompt) as span:
+    with labelled_model_call("harmonize tone"):
         raw = llm.generate([{"role": "user", "content": prompt}])
-        update_span_output(span, raw)
     return _parse_harmonized(raw)

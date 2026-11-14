@@ -33,7 +33,12 @@ def _meter(response: Any, messages: list[dict[str, Any]]) -> None:
     usage = getattr(response, "usage", None)
     if usage is not None:
         text = "\n".join(str(m.get("content") or "") for m in messages)
-        usage_meter.record(usage.prompt_tokens, usage.completion_tokens, text)
+        usage_meter.record(
+            usage.prompt_tokens,
+            usage.completion_tokens,
+            text,
+            str(getattr(response, "model", "") or ""),
+        )
 
 
 class LiteLLMProvider(LLMProvider):

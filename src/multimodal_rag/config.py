@@ -10,11 +10,11 @@ else.
 
 import logging
 import os
+import warnings
 from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
-import warnings
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -152,6 +152,13 @@ class Settings(BaseSettings):
     langfuse_public_key: str | None = None
     langfuse_secret_key: str | None = None
     langfuse_host: str | None = None
+    prompt_source: Literal["langfuse", "code"] = "langfuse"
+    """Where docgen prompt templates come from (tracing.get_rendered_prompt).
+    "langfuse": Langfuse's "production" version, seeded from the code the first
+    time -- editable in the Langfuse UI, but a later edit in the CODE is not
+    picked up while the old seed stays production. "code": always the code's
+    text; the evaluation harness forces this so a measured change is the change
+    actually made (a stale seed once hid three round-2 prompt edits)."""
     langfuse_allow_cloud_host: bool = False
     """The public Langfuse Cloud is refused unconditionally by default,
     regardless of allow_external (see tracing.py) -- real query/answer/

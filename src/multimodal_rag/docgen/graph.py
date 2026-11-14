@@ -81,6 +81,7 @@ from langgraph.types import RetryPolicy
 
 from ..providers.base import LLMProvider
 from ..providers.factory import get_llm
+from ..tracing import labelled_model_call, traced_span, update_span
 from .enhancements import NONE, Enhancements
 from .node_tracing import traced_node
 from .nodes.answering import (
@@ -107,6 +108,7 @@ from .nodes.configuration import (
 from .nodes.escalation import ask_human, write_escalation_note
 from .nodes.export import DEFAULT_OUTPUT_DIR, generate_document
 from .nodes.harmonize import HarmonizeParseError, harmonize_answers_text
+from .nodes.retrieval import chunk_label
 from .nodes.review import human_review, route_after_review
 from .stack import DocgenStack
 from .state import Attempt, DocGenState
@@ -165,10 +167,22 @@ def build_graph(
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     tools: DocgenTools | None = None,
     enhancements: Enhancements = NONE,
+    step_llms: dict[str, LLMProvider] | None = None,
 ) -> CompiledStateGraph:
+    """`step_llms` gives chosen steps their own model -- keys "clarify", "plan",
+    "plan_retry", "write", "check", "note", "harmonize"; any other step uses
+    `llm`. This is how a stronger model is spent only where it pays off."""
     llm = llm or get_llm()
     e = enhancements
-    explore_llm = _explore_llm() if e.explore_retries else llm
+    step_llms = step_llms or {}
+
+    def llm_for(step: str) -> LLMProvider:
+        return step_llms.get(step, llm)
+
+    if "plan_retry" in step_llms:
+        explore_llm = step_llms["plan_retry"]
+    else:
+        explore_llm = _explore_llm() if e.explore_retries else llm_for("plan")
 
     def brief_of(state: DocGenState) -> str:
         # The user's own words about what they are working on -- the only
@@ -177,25 +191,54 @@ def build_graph(
 
     def run_plan(plan: Any, question: Any, sources: list[Any], tool_notes: list[str]) -> list[Any]:
         assert tools is not None
-        chunks: list[Any] = []
-        for query, doc_ids in plan.all_searches():
-            chunks.extend(tools.search_sources(query, sources, doc_ids, question["id"]))
-        role_of = {}
+        role_of, name_of = {}, {}
         for source in sources:
             for outline in tools.outline(source):
                 role_of[outline.doc_id] = source.role
+                name_of[outline.doc_id] = outline.filename
+        chunks: list[Any] = []
+        for query, doc_ids in plan.all_searches():
+            searched_in = [name_of.get(d, d) for d in doc_ids or []] or "all documents"
+            with traced_span(
+                "search", as_type="retriever", input={"query": query, "in": searched_in}
+            ) as span:
+                found = tools.search_sources(query, sources, doc_ids, question["id"])
+                update_span(
+                    span,
+                    output=[
+                        f"{chunk_label(c)}: {' '.join(c.chunk.text.split())[:200]}" for c in found
+                    ],
+                    status_message=f"{len(found)} passages",
+                )
+            chunks.extend(found)
         if e.table_tool:
             for t in plan.tables[:2]:
                 if t.doc_id in role_of:
-                    text = tools.query_table(
-                        t.doc_id,
-                        [Filter(**f) for f in t.filters],
-                        t.sort_by,
-                        t.descending,
-                        t.limit,
-                        sources,
-                        question["id"],
-                    )
+                    with traced_span(
+                        "table lookup",
+                        as_type="tool",
+                        input={
+                            "in": name_of.get(t.doc_id, t.doc_id),
+                            "filters": t.filters,
+                            "sort by": t.sort_by,
+                            "descending": t.descending,
+                        },
+                    ) as span:
+                        text = tools.query_table(
+                            t.doc_id,
+                            [Filter(**f) for f in t.filters],
+                            t.sort_by,
+                            t.descending,
+                            t.limit,
+                            sources,
+                            question["id"],
+                        )
+                        update_span(
+                            span,
+                            output=text,
+                            status_message=text.splitlines()[0] if text else "no result",
+                            level="WARNING" if text.startswith("0 of ") else None,
+                        )
                     if not text.startswith("0 of "):
                         # A zero-match explanation helps the retry planner (below),
                         # not the draft: as evidence it is clutter the answer may
@@ -209,9 +252,17 @@ def build_graph(
         if e.image_tool:
             for doc_id, image_question in plan.images[:2]:
                 if doc_id in role_of:
-                    text = tools.inspect_image(
-                        doc_id, image_question or question["text"], sources, question["id"]
-                    )
+                    asked = image_question or question["text"]
+                    with (
+                        traced_span(
+                            "read image",
+                            as_type="tool",
+                            input={"in": name_of.get(doc_id, doc_id), "question": asked},
+                        ) as span,
+                        labelled_model_call("read image"),
+                    ):
+                        text = tools.inspect_image(doc_id, asked, sources, question["id"])
+                        update_span(span, output=text)
                     chunks.append(as_evidence(text, doc_id, "image reading", role_of[doc_id]))
         return chunks
 
@@ -221,7 +272,7 @@ def build_graph(
         if current.get("clarified") or current["human_guidance"] or current["attempts"]:
             return {"current": {**current, "clarified": True}}
         question = question_by_id(state["questions"], current["question_id"])
-        decision, called = clarify_question(question["text"], brief_of(state), llm)
+        decision, called = clarify_question(question["text"], brief_of(state), llm_for("clarify"))
         update: dict[str, Any] = {
             "current": {**current, "clarified": True},
             "usage": {"llm_calls": state["usage"]["llm_calls"] + (1 if called else 0)},
@@ -254,7 +305,9 @@ def build_graph(
         question = question_by_id(state["questions"], current["question_id"])
         # Written HERE, not in ask_human: ask_human re-runs from its top on
         # every resume, and an LLM call there would repeat on each one.
-        note, called = write_escalation_note(question["text"], current, llm)
+        note, called = write_escalation_note(
+            question["text"], current, llm_for("note"), focused=e.focused_escalation
+        )
         return {
             **update,
             "current": {**current, "escalation": note},
@@ -286,7 +339,9 @@ def build_graph(
 
     def harmonize_node(state: DocGenState) -> dict[str, Any]:
         try:
-            harmonized = harmonize_answers_text(state["questions"], state["answers"], llm)
+            harmonized = harmonize_answers_text(
+                state["questions"], state["answers"], llm_for("harmonize")
+            )
         except HarmonizeParseError:
             # The call succeeded; its output just didn't parse -- fail
             # soft and keep the original answers, but still a real,
@@ -308,7 +363,7 @@ def build_graph(
         calls = 0
         try:
             # A retry (rejected attempts exist) plans with the exploring model.
-            planner = explore_llm if current["attempts"] else llm
+            planner = explore_llm if current["attempts"] else llm_for("plan")
             plan = formulate_search(
                 question["text"],
                 prior_qa_pairs(state),
@@ -329,7 +384,7 @@ def build_graph(
                 chunks,
                 current["attempts"],
                 current["human_guidance"],
-                llm,
+                llm_for("write"),
                 brief=brief_of(state),
                 rules=e.answer_rules,
                 guided=e.guided_search,
@@ -389,9 +444,10 @@ def build_graph(
                 question["text"],
                 current["answer"],
                 current["chunks"],
-                llm,
+                llm_for("check"),
                 brief=brief_of(state),
                 strict=e.strict_validator,
+                hint=current["human_guidance"] if e.hint_to_validator else None,
             )
         except Exception as exc:
             # Reaching the except block means validate_answer did NOT

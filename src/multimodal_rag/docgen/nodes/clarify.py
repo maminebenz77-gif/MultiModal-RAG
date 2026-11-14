@@ -17,7 +17,7 @@ import re
 from dataclasses import dataclass
 
 from ...providers.base import LLMProvider
-from ...tracing import get_rendered_prompt, traced_span, update_span_output
+from ...tracing import get_rendered_prompt, labelled_model_call
 from ..guidance import CLARIFY_PROMPT, brief_section
 from ..state import EscalationNote
 
@@ -37,9 +37,8 @@ def clarify_question(question: str, brief: str, llm: LLMProvider) -> tuple[Clari
         "docgen_clarify_prompt", CLARIFY_PROMPT, brief=brief_section(brief), question=question
     )
     try:
-        with traced_span("docgen_clarify", as_type="generation", input=prompt) as span:
+        with labelled_model_call("clarify: does it need the person?"):
             raw = llm.generate([{"role": "user", "content": prompt}])
-            update_span_output(span, raw)
     except Exception:
         return ClarifyDecision(False), False
     match = _JSON.search(raw)

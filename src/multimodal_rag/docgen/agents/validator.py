@@ -11,7 +11,7 @@ from __future__ import annotations
 from pydantic_ai import Agent, RunUsage
 from pydantic_ai.models import Model
 
-from ..guidance import STRICT_VALIDATOR_RULES, brief_section
+from ..guidance import STRICT_VALIDATOR_RULES, brief_section, hint_section
 from ..nodes.retrieval import RetrievedChunk, format_chunks
 from .models import Verdict
 
@@ -50,10 +50,11 @@ def validator_prompt(
     evidence: list[RetrievedChunk],
     brief: str = "",
     strict: bool = False,
+    hint: str | None = None,
 ) -> str:
     rules = f"## ADDITIONAL CHECKS\n{STRICT_VALIDATOR_RULES}\n\n" if strict else ""
     return (
-        f"{brief_section(brief)}{rules}## QUESTION\n{question}\n\n## EVIDENCE\n"
+        f"{brief_section(brief)}{rules}{hint_section(hint)}## QUESTION\n{question}\n\n## EVIDENCE\n"
         f"{format_chunks(evidence[-MAX_EVIDENCE_CHUNKS:])}\n\n## ANSWER\n{answer}"
     )
 
@@ -66,13 +67,14 @@ async def judge(
     usage: RunUsage | None = None,
     brief: str = "",
     strict: bool = False,
+    hint: str | None = None,
 ) -> Verdict:
     if not evidence:
         # Same short-circuit as validation.validate_answer: nothing retrieved
         # means nothing can ground the answer, so no judge call is needed.
         return Verdict(valid=False, reason="No passages were retrieved to support this answer.")
     result = await validator.run(
-        validator_prompt(question, answer, evidence, brief, strict), usage=usage
+        validator_prompt(question, answer, evidence, brief, strict, hint), usage=usage
     )
     return result.output
 
@@ -84,7 +86,10 @@ def judge_sync(
     evidence: list[RetrievedChunk],
     brief: str = "",
     strict: bool = False,
+    hint: str | None = None,
 ) -> Verdict:
     if not evidence:
         return Verdict(valid=False, reason="No passages were retrieved to support this answer.")
-    return validator.run_sync(validator_prompt(question, answer, evidence, brief, strict)).output
+    return validator.run_sync(
+        validator_prompt(question, answer, evidence, brief, strict, hint)
+    ).output

@@ -22,8 +22,8 @@ from dataclasses import dataclass
 
 from ..providers.base import LLMProvider
 from ..providers.factory import get_llm
-from ..tracing import get_rendered_prompt, traced_span, update_span_output, update_span_score
-from .guidance import STRICT_VALIDATOR_RULES, brief_section
+from ..tracing import get_rendered_prompt, labelled_model_call
+from .guidance import STRICT_VALIDATOR_RULES, brief_section, hint_section
 from .nodes.retrieval import RetrievedChunk, format_chunks
 
 _JSON_OBJECT_RE = re.compile(r"\{.*\}", re.DOTALL)
@@ -48,7 +48,7 @@ back, no contradictions.
 {{extra_rules}}
 If any check fails, the ANSWER is INVALID. Explain why in one sentence, specific enough that \
 someone retrying with a different search could avoid the same mistake.
-{{brief}}
+{{brief}}{{hint}}
 
 ## OUTPUT FORMAT
 Respond with EXACTLY one JSON object, nothing else -- no markdown code fences, no prose before \
@@ -106,6 +106,7 @@ def validate_answer(
     llm: LLMProvider | None = None,
     brief: str = "",
     strict: bool = False,
+    hint: str | None = None,
 ) -> ValidationResult:
     """Raises ValidationParseError if the judge's output can't be
     parsed; propagates any provider/network error from get_llm() as-is
@@ -131,12 +132,9 @@ def validate_answer(
         answer=answer,
         extra_rules=("\n" + STRICT_VALIDATOR_RULES + "\n") if strict else "",
         brief=brief_section(brief),
+        hint=hint_section(hint),
     )
-    with traced_span("docgen_validate_answer", as_type="generation", input=prompt) as span:
+    with labelled_model_call("check answer"):
         raw = llm.generate([{"role": "user", "content": prompt}])
-        result = _parse_verdict(raw)
-        update_span_output(span, raw)
-        update_span_score(
-            span, "docgen_grounding", 1.0 if result.valid else 0.0, comment=result.reason
-        )
-    return result
+    # The verdict itself shows on the validate step's own span (node_tracing).
+    return _parse_verdict(raw)

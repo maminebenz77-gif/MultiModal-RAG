@@ -16,11 +16,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
 
+from ...config import get_settings
 from ...docgen.agents import build_agents
 from ...docgen.state import Question
 from ...tracing import enable_pydantic_ai_instrumentation, get_langfuse_client
@@ -38,6 +40,10 @@ def _load_items() -> dict[str, dict[str, Any]]:
 
 
 def main() -> None:
+    # Measure the prompts in the code, never a stale copy stored in Langfuse
+    # (config.Settings.prompt_source).
+    os.environ["PROMPT_SOURCE"] = "code"
+    get_settings.cache_clear()
     parser = argparse.ArgumentParser()
     parser.add_argument("--variants", default=",".join(VARIANTS))
     parser.add_argument("--repeats", type=int, default=3)

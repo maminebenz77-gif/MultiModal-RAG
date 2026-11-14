@@ -615,3 +615,18 @@ def test_get_rendered_prompt_still_returns_a_result_when_seeding_fails(
     result = tracing.get_rendered_prompt("docgen_test_prompt", "Hi {{name}}", name="Bob")
 
     assert result == "Hi Bob"
+
+
+def test_prompt_source_code_never_consults_the_langfuse_prompt_store(monkeypatch):
+    # A stale prompt seeded in Langfuse once hid three code edits from an
+    # evaluation; with prompt_source="code" the code's text is the one used.
+    from types import SimpleNamespace
+
+    class StoreThatMustNotBeUsed:
+        def get_prompt(self, *args, **kwargs):
+            raise AssertionError("the Langfuse prompt store was consulted")
+
+    monkeypatch.setattr(tracing, "get_langfuse_client", lambda: StoreThatMustNotBeUsed())
+    monkeypatch.setattr(tracing, "get_settings", lambda: SimpleNamespace(prompt_source="code"))
+    rendered = tracing.get_rendered_prompt("any_prompt", "Hello {{name}}", name="code")
+    assert rendered == "Hello code"

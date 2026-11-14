@@ -104,7 +104,9 @@ class LiteLLMVisionProvider(VisionProvider):
                 record_generation_result(generation, response, content)
                 usage = getattr(response, "usage", None)
                 if usage is not None:  # inspect_image's cost counts like any model call
-                    usage_meter.record(usage.prompt_tokens, usage.completion_tokens, prompt_text)
+                    usage_meter.record(
+                        usage.prompt_tokens, usage.completion_tokens, prompt_text, self._model
+                    )
         finally:
             if owned_loop is not None:
                 owned_loop.close()

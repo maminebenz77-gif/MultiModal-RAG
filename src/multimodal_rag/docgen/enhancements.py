@@ -63,6 +63,18 @@ class Enhancements:
     """Before answering, decide whether the question depends on a fact about
     the requester that no document can hold; if so, ask at once."""
 
+    hint_to_validator: bool = False
+    """The validator also sees what the person said when asked. Without it, an
+    answer that correctly applies the person's reply ("use the current
+    revision") can be rejected as unsupported, and after the second rejection
+    the question ends with no answer at all -- the largest single loss of the
+    agent designs in round 2."""
+
+    focused_escalation: bool = False
+    """Questions to the person ask only what they alone can know (which of
+    their own assets, sites, agreements or cases), never a value or rule the
+    documents might hold -- round-2 escalations often asked for the limit."""
+
     def on(self) -> list[str]:
         return [f.name for f in fields(self) if getattr(self, f.name)]
 

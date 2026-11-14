@@ -31,7 +31,8 @@ from typing import Any, Literal, TypedDict
 from langgraph.types import interrupt
 
 from ...providers.base import LLMProvider
-from ...tracing import get_rendered_prompt, traced_span, update_span_output
+from ...tracing import get_rendered_prompt, labelled_model_call
+from ..guidance import FOCUSED_ASK
 from ..state import DocGenState, EscalationNote, InProgress
 from .answering import question_by_id, record_answer
 from .retrieval import chunk_label
@@ -51,7 +52,7 @@ EVIDENCE retrieved, explain in plain language:
 - what_i_found: the most relevant things actually found (quote values and document names);
 - why_not_enough: why that does not answer the question (missing value, ambiguity, a fact only \
 the requester knows, conflicting sources, ...);
-- question_for_human: ONE specific question whose answer would unblock it.
+- question_for_human: ONE specific question whose answer would unblock it.{{ask_rule}}
 
 ## OUTPUT FORMAT
 Respond with EXACTLY one JSON object, nothing else:
@@ -83,7 +84,7 @@ def fallback_note(question: str, current: InProgress) -> EscalationNote:
 
 
 def write_escalation_note(
-    question: str, current: InProgress, llm: LLMProvider
+    question: str, current: InProgress, llm: LLMProvider, focused: bool = False
 ) -> tuple[EscalationNote, bool]:
     """Returns (note, whether a response actually came back) -- the second
     value is for docgen/graph.py's usage counter, which only counts calls
@@ -103,11 +104,11 @@ def write_escalation_note(
         question=question,
         attempts=attempts,
         evidence=evidence or "(none)",
+        ask_rule=(" " + FOCUSED_ASK) if focused else "",
     )
     try:
-        with traced_span("docgen_escalation_note", as_type="generation", input=prompt) as span:
+        with labelled_model_call("write note for the human"):
             raw = llm.generate([{"role": "user", "content": prompt}])
-            update_span_output(span, raw)
     except Exception:
         return fallback_note(question, current), False
     try:

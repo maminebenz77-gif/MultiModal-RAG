@@ -30,7 +30,7 @@ from langgraph.types import interrupt
 
 from ...providers.base import LLMProvider
 from ...providers.factory import get_llm
-from ...tracing import get_rendered_prompt, traced_span, update_span_output
+from ...tracing import get_rendered_prompt, labelled_model_call
 from ..sources import SourceRole
 from ..state import Configuration, DocGenState, Question
 
@@ -152,9 +152,8 @@ def interpret_request_text(
         request_text=request_text,
         corrections=corrections_section,
     )
-    with traced_span("docgen_interpret_request", as_type="generation", input=prompt) as span:
+    with labelled_model_call("read the request"):
         raw = llm.generate([{"role": "user", "content": prompt}])
-        update_span_output(span, raw)
     return _parse_interpretation(raw)
 
 

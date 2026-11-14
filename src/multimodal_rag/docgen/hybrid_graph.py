@@ -181,6 +181,7 @@ def build_hybrid_graph(
                 current["chunks"],
                 brief=brief_of(state),
                 strict=e.strict_validator,
+                hint=current["human_guidance"] if e.hint_to_validator else None,
             )
             valid, reason = verdict.valid, verdict.reason
         except Exception as exc:
@@ -208,7 +209,7 @@ def build_hybrid_graph(
         question = question_by_id(state["questions"], current["question_id"])
         try:
             out = agents.escalation_writer.run_sync(
-                escalation_prompt(question["text"], current["attempts"])
+                escalation_prompt(question["text"], current["attempts"], e.focused_escalation)
             ).output
             note, calls = note_from(out), 1
         except Exception:

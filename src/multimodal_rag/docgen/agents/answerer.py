@@ -25,7 +25,7 @@ from pydantic_ai import Agent, ModelRetry, RunContext
 from pydantic_ai.models import Model
 from pydantic_ai.tools import ToolDefinition
 
-from ..guidance import ANSWER_RULES, GUIDED_ANSWER, GUIDED_PLAN, brief_section
+from ..guidance import ANSWER_RULES, FOCUSED_ASK, GUIDED_ANSWER, GUIDED_PLAN, brief_section
 from ..nodes.retrieval import chunk_label
 from ..table_query import Filter
 from ..tools import as_evidence
@@ -279,6 +279,7 @@ def build_answerer(
             d.evidence,
             brief=d.brief,
             strict=d.enhancements.strict_validator,
+            hint=d.human_guidance if d.enhancements.hint_to_validator else None,
         )
         if verdict.valid:
             return output
@@ -289,6 +290,7 @@ def build_answerer(
                 f"Rejected by the grounding check ({d.validation_failures} times): "
                 f"{verdict.reason} You cannot settle this alone -- call ask_human now, "
                 "explaining what you searched, what you found and why it is not enough."
+                + (f" {FOCUSED_ASK}" if d.enhancements.focused_escalation else "")
             )
         raise ModelRetry(
             f"Rejected by the grounding check: {verdict.reason} Search again "
