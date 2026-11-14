@@ -1470,9 +1470,14 @@ OIL_DOSSIERS: list[Dossier] = [
                 "xlsx",
                 "Which sample in the KO-4410 oil analysis programme was marked for a resample "
                 "because of an iron step change, and on which engine?",
-                "The scavenge AGB sample on engine ESN 90C-7720 at 488 oil hours, reading "
-                "5.6 ppm Fe; the resample at 497 hours read 5.4 ppm.",
-                ["90C-7720", "488", "5.6"],
+                # The sample ID is assigned by row position at build time
+                # (build.py); OA-KO-2525 is what the built workbook holds. It
+                # was missing here, so answers naming it were marked wrong.
+                "Sample OA-KO-2525: the scavenge AGB sample on engine ESN 90C-7720 at 488 oil "
+                "hours, reading 5.6 ppm Fe; the resample (OA-KO-2526) at 497 hours read 5.4 ppm. "
+                "Naming either the sample ID or the 488-hour sample, with the engine, answers "
+                "the question.",
+                ["OA-KO-2525", "90C-7720"],
                 "Look at the remarks column of the oil analysis programme.",
             ),
             Question(

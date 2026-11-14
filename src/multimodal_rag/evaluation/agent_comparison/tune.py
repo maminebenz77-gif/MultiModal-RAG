@@ -272,6 +272,9 @@ def main() -> None:
         "enhancements": enh.on(),
         "brief": not args.no_brief,
         "temperature": get_settings().llm_temperature,
+        # Absent on round 1-2 entries, which all ran on gpt-4o-mini.
+        "model": get_settings().llm_model,
+        "vision_model": get_settings().vision_model,
         "note": args.note,
         "split": args.split,
         "repeats": args.repeats,
