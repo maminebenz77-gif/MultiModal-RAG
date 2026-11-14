@@ -7,6 +7,7 @@ from __future__ import annotations
 from pydantic_ai import Agent
 from pydantic_ai.models import Model
 
+from ..guidance import FOCUSED_ASK
 from ..nodes.retrieval import chunk_label
 from ..state import Answer, Attempt, EscalationNote, Question
 from .models import EscalationNoteModel, Harmonized
@@ -37,7 +38,7 @@ def build_escalation_writer(model: Model) -> Agent[None, EscalationNoteModel]:
     )
 
 
-def escalation_prompt(question: str, attempts: list[Attempt]) -> str:
+def escalation_prompt(question: str, attempts: list[Attempt], focused: bool = False) -> str:
     lines = [f"## QUESTION\n{question}\n\n## ATTEMPTS"]
     for a in attempts:
         lines.append(
@@ -46,6 +47,8 @@ def escalation_prompt(question: str, attempts: list[Attempt]) -> str:
     chunks = [c for a in attempts for c in a["chunks"]][-8:]
     lines.append("\n## EVIDENCE")
     lines.extend(f"[{chunk_label(c)}] {c.chunk.text[:700]}" for c in chunks)
+    if focused:
+        lines.append(f"\n## HOW TO ASK\n{FOCUSED_ASK}")
     return "\n".join(lines)
 
 

@@ -135,13 +135,40 @@ def rescore_all(only: list[str] | None = None) -> None:
         (out / "rescored.json").write_text(json.dumps(scores, indent=1))
         labels = classify_all(records, items, _JUDGE)
         (out / "labels_rescored.json").write_text(json.dumps(labels, indent=1))
-        entry["summary_rescored"] = summarize(records, scores, labels, items)
+        entry["summary_rescored"] = summarize(
+            records, scores, labels, items, entry.get("model") or "gpt-4o-mini"
+        )
         print(
             f"{entry['design']}/{entry['name']}: {entry['summary']['correctness']:.3f} -> "
             f"{entry['summary_rescored']['correctness']:.3f}",
             flush=True,
         )
         LOG.write_text(json.dumps(log, indent=1))
+
+
+def _step_llms(model: str, steps: list[str], enh: Enhancements) -> dict[str, Any]:
+    """One provider per LangGraph step that should use the stronger model."""
+    from ...docgen.graph import EXPLORE_TEMPERATURE
+    from ...providers.factory import llm_from_override
+
+    if not model:
+        raise SystemExit("--strong-steps needs --strong-model")
+    s = get_settings()
+
+    def make(temperature: float | None) -> Any:
+        return llm_from_override(
+            s.llm_provider,
+            model,
+            s.llm_base_url,
+            s.llm_api_key,
+            allow_external=s.allow_external,
+            temperature=temperature,
+        )
+
+    llms = {step: make(s.llm_temperature) for step in steps}
+    if "plan" in steps and enh.explore_retries:
+        llms["plan_retry"] = make(EXPLORE_TEMPERATURE)
+    return llms
 
 
 def _push_scores(
@@ -231,6 +258,12 @@ def main() -> None:
     parser.add_argument("--decide", nargs=3, metavar=("NAME", "KEPT_OR_DROPPED", "WHY"))
     parser.add_argument("--rescore", action="store_true", help="re-judge every logged step")
     parser.add_argument("--only", default="", help="comma list of step names for --rescore")
+    parser.add_argument("--strong-model", default="", help="model for --strong-steps")
+    parser.add_argument(
+        "--strong-steps",
+        default="",
+        help="LangGraph steps on --strong-model: clarify,plan,write,check,note,harmonize",
+    )
     args = parser.parse_args()
     if args.seed:
         seed_first_round(args.split)
@@ -261,6 +294,8 @@ def main() -> None:
 
     items = _items()
     agents = build_agents()
+    strong_steps = [s for s in args.strong_steps.split(",") if s]
+    step_llms = _step_llms(args.strong_model, strong_steps, enh) if strong_steps else None
     records = []
     for repeat in range(1, args.repeats + 1):
         for field_name, folder in dossiers:
@@ -291,6 +326,7 @@ def main() -> None:
                 brief="" if args.no_brief else BRIEFS[field_name],
                 enhancements=enh,
                 run_label=f"{args.design}/{args.name}",
+                step_llms=step_llms,
             )
             path.write_text(json.dumps(run.to_dict(), indent=1, default=str))
             records.append(run.to_dict())
@@ -322,6 +358,8 @@ def main() -> None:
         # Absent on round 1-2 entries, which all ran on gpt-4o-mini.
         "model": get_settings().llm_model,
         "vision_model": get_settings().vision_model,
+        "strong_model": args.strong_model if strong_steps else None,
+        "strong_steps": strong_steps,
         "note": args.note,
         "split": args.split,
         "repeats": args.repeats,

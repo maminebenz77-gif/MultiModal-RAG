@@ -65,6 +65,25 @@ Exactly one JSON object, nothing else:
 "question_for_human": "<one specific question to ask them, or empty>"}"""
 
 
+HINT_FOR_VALIDATOR = """## WHAT THE PERSON ASKING SAID WHEN ASKED
+{hint}
+Their reply settles which case they mean, or where to look. Judge the ANSWER for that case: \
+following the reply is not an unsupported claim, but every value the ANSWER states must still be \
+supported by the EVIDENCE."""
+
+FOCUSED_ASK = """Ask the person only for what they alone can know: which of their own assets, \
+sites, agreements, plans or cases they mean, or what they intend. Never ask them for a value, a \
+limit, a rule or what a document says: those belong to the documents, and finding them is the \
+assistant's job. If the documents simply do not contain the answer, say that instead of asking."""
+
+
+def hint_section(hint: str | None) -> str:
+    """What the person said when asked, for the validator (hint_to_validator)."""
+    if not hint or not hint.strip():
+        return ""
+    return "\n" + HINT_FOR_VALIDATOR.format(hint=hint.strip()) + "\n"
+
+
 def brief_section(brief: str) -> str:
     """The user's own description of what they are working on -- the only
     place a run's domain comes from."""

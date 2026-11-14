@@ -37,6 +37,9 @@ class Usage:
     """(time, request text) per request -- kept only for the window, so the
     comparison can prove a human's hint really reached a LATER model request
     instead of trusting that the code path passes it along."""
+    by_model: dict[str, list[int]] = field(default_factory=dict)
+    """model -> [input tokens, output tokens], so a run mixing two models is
+    priced per model instead of at one model's rate."""
 
     @property
     def total_tokens(self) -> int:
@@ -47,7 +50,12 @@ _lock = threading.Lock()
 _active: Usage | None = None
 
 
-def record(input_tokens: int | None, output_tokens: int | None, prompt_text: str = "") -> None:
+def record(
+    input_tokens: int | None,
+    output_tokens: int | None,
+    prompt_text: str = "",
+    model: str = "",
+) -> None:
     with _lock:
         if _active is None:
             return
@@ -55,6 +63,10 @@ def record(input_tokens: int | None, output_tokens: int | None, prompt_text: str
         _active.input_tokens += input_tokens or 0
         _active.output_tokens += output_tokens or 0
         _active.prompts.append((time.time(), prompt_text))
+        if model:
+            totals = _active.by_model.setdefault(model, [0, 0])
+            totals[0] += input_tokens or 0
+            totals[1] += output_tokens or 0
 
 
 @contextmanager

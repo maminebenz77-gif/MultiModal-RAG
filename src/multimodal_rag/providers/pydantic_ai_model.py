@@ -35,7 +35,10 @@ class MeteredModel(WrapperModel):
     ) -> ModelResponse:
         response = await super().request(messages, model_settings, model_request_parameters)
         usage_meter.record(
-            response.usage.input_tokens, response.usage.output_tokens, _request_text(messages)
+            response.usage.input_tokens,
+            response.usage.output_tokens,
+            _request_text(messages),
+            response.model_name or self.model_name,
         )
         return response
 

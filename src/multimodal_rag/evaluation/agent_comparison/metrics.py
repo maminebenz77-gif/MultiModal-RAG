@@ -19,10 +19,10 @@ def _mean(values: list[float]) -> float | None:
     return sum(values) / len(values) if values else None
 
 
-def cost_usd(input_tokens: int, output_tokens: int) -> float:
+def cost_usd(input_tokens: int, output_tokens: int, model: str | None = None) -> float:
     try:
         p, c = litellm.cost_per_token(
-            model=get_settings().llm_model.removeprefix("openai/"),
+            model=(model or get_settings().llm_model).removeprefix("openai/"),
             prompt_tokens=input_tokens,
             completion_tokens=output_tokens,
         )
@@ -31,12 +31,40 @@ def cost_usd(input_tokens: int, output_tokens: int) -> float:
         return 0.0
 
 
+def _price(model: str, input_tokens: int, output_tokens: int) -> float:
+    try:
+        p, c = litellm.cost_per_token(
+            model=model.removeprefix("openai/"),
+            prompt_tokens=input_tokens,
+            completion_tokens=output_tokens,
+        )
+        return float(p + c)
+    except Exception:
+        return 0.0
+
+
+def run_cost_usd(records: list[dict[str, Any]], model: str | None = None) -> float:
+    """Each run priced per model when it recorded tokens per model (round 3
+    on); older runs at the configured model's rate, as before."""
+    total = 0.0
+    for r in records:
+        by_model = r.get("tokens_by_model") or {}
+        if by_model:
+            total += sum(_price(m, t[0], t[1]) for m, t in by_model.items())
+        else:
+            total += cost_usd(r["input_tokens"], r["output_tokens"], model)
+    return total
+
+
 def summarize(
     records: list[dict[str, Any]],
     scores: list[dict[str, Any]],
     labels: dict[str, dict[str, Any]],
     items: dict[str, dict[str, Any]],
+    model: str | None = None,
 ) -> dict[str, Any]:
+    """`model` prices runs that did not record tokens per model; None means
+    the configured model (round 1-2 runs all used gpt-4o-mini)."""
     n = len(scores) or 1
     key = lambda s: f"{s['variant']}|{s['repeat']}|{s['question_id']}"  # noqa: E731
     by_cat: dict[str, list[float]] = defaultdict(list)
@@ -82,7 +110,7 @@ def summarize(
         "seconds_per_question": sum(r["seconds"] for r in records) / questions,
         "requests_per_question": sum(r["requests"] for r in records) / questions,
         "tokens_per_question": [tin / questions, tout / questions],
-        "cost_per_1000": 1000 * cost_usd(tin, tout) / questions,
+        "cost_per_1000": 1000 * run_cost_usd(records, model) / questions,
         "tools_per_question": {t: c / questions for t, c in sorted(tools.items())},
         "crashed_runs": sum(1 for r in records if r["error"]),
         "per_question": {q: _mean(v) for q, v in sorted(per_q.items())},

@@ -66,6 +66,8 @@ class RunRecord:
     hint_reached_model: dict[str, bool] = dc_field(default_factory=dict)
     """question_id -> did the human's hint text appear in a model request made
     AFTER the reply? Proves the redirect is wired, per escalation."""
+    tokens_by_model: dict[str, list[int]] = dc_field(default_factory=dict)
+    """model -> [input, output] tokens; metrics.py prices each at its own rate."""
     trace_id: str | None = None
     question_spans: dict[str, str] = dc_field(default_factory=dict)
     """question_id -> Langfuse observation id of that question's span, so the
@@ -138,6 +140,7 @@ def run_variant(
     brief: str = "",
     enhancements: Enhancements = NONE,
     run_label: str = "",
+    step_llms: dict[str, Any] | None = None,
 ) -> RunRecord:
     """`run_label` names the evaluation run (e.g. "langgraph/A10"): it becomes
     the Langfuse session, so all dossier traces of one run sit together."""
@@ -167,6 +170,7 @@ def run_variant(
                 "model": settings.llm_model,
                 "temperature": settings.llm_temperature,
                 "switches": enhancements.on(),
+                "strong model steps": sorted(step_llms or {}),
                 "brief": brief,
             },
         ) as span,
@@ -204,6 +208,7 @@ def run_variant(
                             output_dir=Path(tmp),
                             tools=tools,
                             enhancements=enhancements,
+                            step_llms=step_llms,
                         )
                     else:
                         graph = build_hybrid_graph(
@@ -221,6 +226,7 @@ def run_variant(
     record.seconds = time.time() - started
     record.requests, record.input_tokens = usage.requests, usage.input_tokens
     record.output_tokens = usage.output_tokens
+    record.tokens_by_model = {m: list(t) for m, t in usage.by_model.items()}
     record.tool_events = [asdict(e) for e in recorder.events]
     record.escalations = human.as_dicts()
     if record.trace_id:

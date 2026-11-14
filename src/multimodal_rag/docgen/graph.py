@@ -167,10 +167,22 @@ def build_graph(
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     tools: DocgenTools | None = None,
     enhancements: Enhancements = NONE,
+    step_llms: dict[str, LLMProvider] | None = None,
 ) -> CompiledStateGraph:
+    """`step_llms` gives chosen steps their own model -- keys "clarify", "plan",
+    "plan_retry", "write", "check", "note", "harmonize"; any other step uses
+    `llm`. This is how a stronger model is spent only where it pays off."""
     llm = llm or get_llm()
     e = enhancements
-    explore_llm = _explore_llm() if e.explore_retries else llm
+    step_llms = step_llms or {}
+
+    def llm_for(step: str) -> LLMProvider:
+        return step_llms.get(step, llm)
+
+    if "plan_retry" in step_llms:
+        explore_llm = step_llms["plan_retry"]
+    else:
+        explore_llm = _explore_llm() if e.explore_retries else llm_for("plan")
 
     def brief_of(state: DocGenState) -> str:
         # The user's own words about what they are working on -- the only
@@ -260,7 +272,7 @@ def build_graph(
         if current.get("clarified") or current["human_guidance"] or current["attempts"]:
             return {"current": {**current, "clarified": True}}
         question = question_by_id(state["questions"], current["question_id"])
-        decision, called = clarify_question(question["text"], brief_of(state), llm)
+        decision, called = clarify_question(question["text"], brief_of(state), llm_for("clarify"))
         update: dict[str, Any] = {
             "current": {**current, "clarified": True},
             "usage": {"llm_calls": state["usage"]["llm_calls"] + (1 if called else 0)},
@@ -293,7 +305,9 @@ def build_graph(
         question = question_by_id(state["questions"], current["question_id"])
         # Written HERE, not in ask_human: ask_human re-runs from its top on
         # every resume, and an LLM call there would repeat on each one.
-        note, called = write_escalation_note(question["text"], current, llm)
+        note, called = write_escalation_note(
+            question["text"], current, llm_for("note"), focused=e.focused_escalation
+        )
         return {
             **update,
             "current": {**current, "escalation": note},
@@ -325,7 +339,9 @@ def build_graph(
 
     def harmonize_node(state: DocGenState) -> dict[str, Any]:
         try:
-            harmonized = harmonize_answers_text(state["questions"], state["answers"], llm)
+            harmonized = harmonize_answers_text(
+                state["questions"], state["answers"], llm_for("harmonize")
+            )
         except HarmonizeParseError:
             # The call succeeded; its output just didn't parse -- fail
             # soft and keep the original answers, but still a real,
@@ -347,7 +363,7 @@ def build_graph(
         calls = 0
         try:
             # A retry (rejected attempts exist) plans with the exploring model.
-            planner = explore_llm if current["attempts"] else llm
+            planner = explore_llm if current["attempts"] else llm_for("plan")
             plan = formulate_search(
                 question["text"],
                 prior_qa_pairs(state),
@@ -368,7 +384,7 @@ def build_graph(
                 chunks,
                 current["attempts"],
                 current["human_guidance"],
-                llm,
+                llm_for("write"),
                 brief=brief_of(state),
                 rules=e.answer_rules,
                 guided=e.guided_search,
@@ -428,9 +444,10 @@ def build_graph(
                 question["text"],
                 current["answer"],
                 current["chunks"],
-                llm,
+                llm_for("check"),
                 brief=brief_of(state),
                 strict=e.strict_validator,
+                hint=current["human_guidance"] if e.hint_to_validator else None,
             )
         except Exception as exc:
             # Reaching the except block means validate_answer did NOT
