@@ -33,10 +33,12 @@ from pydantic_ai import Agent, ModelRetry, RunContext
 from pydantic_ai.exceptions import ModelAPIError, UnexpectedModelBehavior, UsageLimitExceeded
 from pydantic_ai.models import Model
 
+from ..tracing import update_span
 from .agents import DocgenAgents
 from .agents.deps import AnswerDeps, HumanChannel
 from .agents.writers import harmonize_prompt
 from .enhancements import NONE, Enhancements
+from .node_tracing import question_block
 from .sources import SourceSpec
 from .state import Answer, Question
 from .tools import DocgenTools
@@ -119,29 +121,52 @@ def build_orchestrator(model: Model) -> Agent[OrchestratorDeps, str]:
             brief=d.brief,
             enhancements=d.enhancements,
         )
-        try:
-            result = await d.agents.answerer.run("Answer the question.", deps=deps)
-        except (UnexpectedModelBehavior, UsageLimitExceeded, ModelAPIError) as exc:
-            # Out of retries (or the API kept failing after its own retries):
-            # the equivalent of the graph's question ending escalated-then-
-            # skipped -- no validated answer exists.
+        with question_block(question_id, question["text"]) as span:
+            try:
+                result = await d.agents.answerer.run("Answer the question.", deps=deps)
+            except (UnexpectedModelBehavior, UsageLimitExceeded, ModelAPIError) as exc:
+                # Out of retries (or the API kept failing after its own retries):
+                # the equivalent of the graph's question ending escalated-then-
+                # skipped -- no validated answer exists.
+                d.results[question_id] = QuestionResult(
+                    question_id,
+                    None,
+                    "skipped",
+                    human_asks=deps.human_asks,
+                    validation_failures=deps.validation_failures,
+                    error=f"{str(exc)[:200]} | last rejection: {deps.last_rejection[:200]}",
+                )
+                update_span(
+                    span,
+                    output={
+                        "outcome": "no answer",
+                        "rejections": deps.validation_failures,
+                        "last rejection": deps.last_rejection,
+                        "asked the human": deps.human_asks,
+                    },
+                    level="WARNING",
+                    status_message="no answer: " + deps.last_rejection[:120],
+                )
+                return f"{question_id}: no validated answer could be produced."
             d.results[question_id] = QuestionResult(
                 question_id,
-                None,
-                "skipped",
-                human_asks=deps.human_asks,
-                validation_failures=deps.validation_failures,
-                error=f"{str(exc)[:200]} | last rejection: {deps.last_rejection[:200]}",
+                result.output.answer,
+                "answered",
+                result.output.reasoning_summary,
+                deps.human_asks,
+                deps.validation_failures,
             )
-            return f"{question_id}: no validated answer could be produced."
-        d.results[question_id] = QuestionResult(
-            question_id,
-            result.output.answer,
-            "answered",
-            result.output.reasoning_summary,
-            deps.human_asks,
-            deps.validation_failures,
-        )
+            update_span(
+                span,
+                output={
+                    "outcome": "answered",
+                    "answer": result.output.answer,
+                    "how it got there": result.output.reasoning_summary,
+                    "rejections before acceptance": deps.validation_failures,
+                    "asked the human": deps.human_asks,
+                },
+                status_message=f"answered after {deps.validation_failures} rejection(s)",
+            )
         return f"{question_id} answer: {result.output.answer}"
 
     @agent.output_validator

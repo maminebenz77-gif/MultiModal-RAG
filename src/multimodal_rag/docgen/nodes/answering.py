@@ -32,7 +32,7 @@ from typing import Any, Literal
 
 from ...providers.base import LLMProvider
 from ...providers.factory import get_llm
-from ...tracing import get_rendered_prompt, traced_span, update_span_output
+from ...tracing import get_rendered_prompt, labelled_model_call
 from ..enhancements import NONE, Enhancements
 from ..guidance import ANSWER_RULES, GUIDED_ANSWER, GUIDED_PLAN, brief_section
 from ..state import Attempt, DocGenState, InProgress, Question
@@ -158,9 +158,8 @@ def formulate_query(
         history=guidance_section + history_section,
         question=question,
     )
-    with traced_span("docgen_formulate_query", as_type="generation", input=prompt) as span:
+    with labelled_model_call("plan search"):
         query = llm.generate([{"role": "user", "content": prompt}]).strip()
-        update_span_output(span, query)
     return query
 
 
@@ -361,9 +360,8 @@ def formulate_search(
             question=question,
             output_format=output,
         )
-        with traced_span("docgen_formulate_search", as_type="generation", input=prompt) as span:
+        with labelled_model_call("plan searches"):
             raw = llm.generate([{"role": "user", "content": prompt}])
-            update_span_output(span, raw)
         return _parse_search_plan_v2(raw, max_searches)
     prompt = get_rendered_prompt(
         _SEARCH_PLAN_PROMPT_NAME,
@@ -374,9 +372,8 @@ def formulate_search(
         outline=outline,
         question=question,
     )
-    with traced_span("docgen_formulate_search", as_type="generation", input=prompt) as span:
+    with labelled_model_call("plan searches"):
         raw = llm.generate([{"role": "user", "content": prompt}])
-        update_span_output(span, raw)
     return _parse_search_plan(raw)
 
 
@@ -415,9 +412,8 @@ def generate_answer_text(
         question=question,
         context=format_chunks(chunks),
     )
-    with traced_span("docgen_generate_answer", as_type="generation", input=prompt) as span:
+    with labelled_model_call("write answer"):
         answer = llm.generate([{"role": "user", "content": prompt}])
-        update_span_output(span, answer)
     return answer
 
 

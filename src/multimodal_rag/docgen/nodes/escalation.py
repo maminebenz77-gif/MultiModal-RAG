@@ -31,7 +31,7 @@ from typing import Any, Literal, TypedDict
 from langgraph.types import interrupt
 
 from ...providers.base import LLMProvider
-from ...tracing import get_rendered_prompt, traced_span, update_span_output
+from ...tracing import get_rendered_prompt, labelled_model_call
 from ..state import DocGenState, EscalationNote, InProgress
 from .answering import question_by_id, record_answer
 from .retrieval import chunk_label
@@ -105,9 +105,8 @@ def write_escalation_note(
         evidence=evidence or "(none)",
     )
     try:
-        with traced_span("docgen_escalation_note", as_type="generation", input=prompt) as span:
+        with labelled_model_call("write note for the human"):
             raw = llm.generate([{"role": "user", "content": prompt}])
-            update_span_output(span, raw)
     except Exception:
         return fallback_note(question, current), False
     try:

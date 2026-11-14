@@ -81,6 +81,7 @@ from langgraph.types import RetryPolicy
 
 from ..providers.base import LLMProvider
 from ..providers.factory import get_llm
+from ..tracing import labelled_model_call, traced_span, update_span
 from .enhancements import NONE, Enhancements
 from .node_tracing import traced_node
 from .nodes.answering import (
@@ -107,6 +108,7 @@ from .nodes.configuration import (
 from .nodes.escalation import ask_human, write_escalation_note
 from .nodes.export import DEFAULT_OUTPUT_DIR, generate_document
 from .nodes.harmonize import HarmonizeParseError, harmonize_answers_text
+from .nodes.retrieval import chunk_label
 from .nodes.review import human_review, route_after_review
 from .stack import DocgenStack
 from .state import Attempt, DocGenState
@@ -177,25 +179,54 @@ def build_graph(
 
     def run_plan(plan: Any, question: Any, sources: list[Any], tool_notes: list[str]) -> list[Any]:
         assert tools is not None
-        chunks: list[Any] = []
-        for query, doc_ids in plan.all_searches():
-            chunks.extend(tools.search_sources(query, sources, doc_ids, question["id"]))
-        role_of = {}
+        role_of, name_of = {}, {}
         for source in sources:
             for outline in tools.outline(source):
                 role_of[outline.doc_id] = source.role
+                name_of[outline.doc_id] = outline.filename
+        chunks: list[Any] = []
+        for query, doc_ids in plan.all_searches():
+            searched_in = [name_of.get(d, d) for d in doc_ids or []] or "all documents"
+            with traced_span(
+                "search", as_type="retriever", input={"query": query, "in": searched_in}
+            ) as span:
+                found = tools.search_sources(query, sources, doc_ids, question["id"])
+                update_span(
+                    span,
+                    output=[
+                        f"{chunk_label(c)}: {' '.join(c.chunk.text.split())[:200]}" for c in found
+                    ],
+                    status_message=f"{len(found)} passages",
+                )
+            chunks.extend(found)
         if e.table_tool:
             for t in plan.tables[:2]:
                 if t.doc_id in role_of:
-                    text = tools.query_table(
-                        t.doc_id,
-                        [Filter(**f) for f in t.filters],
-                        t.sort_by,
-                        t.descending,
-                        t.limit,
-                        sources,
-                        question["id"],
-                    )
+                    with traced_span(
+                        "table lookup",
+                        as_type="tool",
+                        input={
+                            "in": name_of.get(t.doc_id, t.doc_id),
+                            "filters": t.filters,
+                            "sort by": t.sort_by,
+                            "descending": t.descending,
+                        },
+                    ) as span:
+                        text = tools.query_table(
+                            t.doc_id,
+                            [Filter(**f) for f in t.filters],
+                            t.sort_by,
+                            t.descending,
+                            t.limit,
+                            sources,
+                            question["id"],
+                        )
+                        update_span(
+                            span,
+                            output=text,
+                            status_message=text.splitlines()[0] if text else "no result",
+                            level="WARNING" if text.startswith("0 of ") else None,
+                        )
                     if not text.startswith("0 of "):
                         # A zero-match explanation helps the retry planner (below),
                         # not the draft: as evidence it is clutter the answer may
@@ -209,9 +240,17 @@ def build_graph(
         if e.image_tool:
             for doc_id, image_question in plan.images[:2]:
                 if doc_id in role_of:
-                    text = tools.inspect_image(
-                        doc_id, image_question or question["text"], sources, question["id"]
-                    )
+                    asked = image_question or question["text"]
+                    with (
+                        traced_span(
+                            "read image",
+                            as_type="tool",
+                            input={"in": name_of.get(doc_id, doc_id), "question": asked},
+                        ) as span,
+                        labelled_model_call("read image"),
+                    ):
+                        text = tools.inspect_image(doc_id, asked, sources, question["id"])
+                        update_span(span, output=text)
                     chunks.append(as_evidence(text, doc_id, "image reading", role_of[doc_id]))
         return chunks
 

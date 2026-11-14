@@ -20,17 +20,19 @@ from typing import Any, Literal
 from langgraph.types import Command
 
 from ... import usage_meter
+from ...config import get_settings
 from ...docgen.agents import DocgenAgents
 from ...docgen.checkpointer import build_checkpointer
 from ...docgen.enhancements import NONE, Enhancements
 from ...docgen.graph import build_graph
 from ...docgen.hybrid_graph import build_hybrid_graph
+from ...docgen.node_tracing import question_span_ids
 from ...docgen.pydantic_agent import build_orchestrator, run_pydantic_docgen
 from ...docgen.sources import SourceSpec
 from ...docgen.stack import DocgenStack
 from ...docgen.state import DocGenState, Question
 from ...docgen.tools import DocgenTools, ToolRecorder
-from ...tracing import traced_span, update_span_output
+from ...tracing import observation_ids, trace_attributes, traced_span, update_span_output
 from .human import SimulatedHuman
 
 Variant = Literal["langgraph", "pydantic", "hybrid"]
@@ -64,6 +66,10 @@ class RunRecord:
     hint_reached_model: dict[str, bool] = dc_field(default_factory=dict)
     """question_id -> did the human's hint text appear in a model request made
     AFTER the reply? Proves the redirect is wired, per escalation."""
+    trace_id: str | None = None
+    question_spans: dict[str, str] = dc_field(default_factory=dict)
+    """question_id -> Langfuse observation id of that question's span, so the
+    grader's verdict can be attached to it after the run (tune.py)."""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -131,8 +137,12 @@ def run_variant(
     repeat: int,
     brief: str = "",
     enhancements: Enhancements = NONE,
+    run_label: str = "",
 ) -> RunRecord:
+    """`run_label` names the evaluation run (e.g. "langgraph/A10"): it becomes
+    the Langfuse session, so all dossier traces of one run sit together."""
     record = RunRecord(variant, field_name, dossier, repeat)
+    settings = get_settings()
     recorder = ToolRecorder()
     tools = DocgenTools(stack.retriever, stack.keyword_store, recorder)
     human = SimulatedHuman(hints)
@@ -140,13 +150,29 @@ def run_variant(
     with (
         usage_meter.measure() as usage,
         tempfile.TemporaryDirectory() as tmp,
+        trace_attributes(
+            session_id=run_label or None,
+            tags=[t for t in (variant, settings.llm_model, run_label) if t],
+            trace_name=f"{run_label or variant} · {field_name}/{dossier} r{repeat}",
+        ),
         traced_span(
-            f"agent-comparison[{variant}] {field_name}/{dossier} r{repeat}",
+            f"{run_label or variant} · {field_name}/{dossier} r{repeat}",
             as_type="agent",
             input={"questions": [q["text"] for q in questions]},
-            metadata={"variant": variant, "dossier": f"{field_name}/{dossier}", "repeat": repeat},
+            metadata={
+                "variant": variant,
+                "run": run_label,
+                "dossier": f"{field_name}/{dossier}",
+                "repeat": repeat,
+                "model": settings.llm_model,
+                "temperature": settings.llm_temperature,
+                "switches": enhancements.on(),
+                "brief": brief,
+            },
         ) as span,
     ):
+        ids = observation_ids(span) if span is not None else None
+        record.trace_id = ids[0] if ids else None
         try:
             if variant == "pydantic":
                 results = run_pydantic_docgen(
@@ -197,6 +223,8 @@ def run_variant(
     record.output_tokens = usage.output_tokens
     record.tool_events = [asdict(e) for e in recorder.events]
     record.escalations = human.as_dicts()
+    if record.trace_id:
+        record.question_spans = question_span_ids(record.trace_id)
     for esc in record.escalations:
         if esc["action"] != "reformulate":
             continue

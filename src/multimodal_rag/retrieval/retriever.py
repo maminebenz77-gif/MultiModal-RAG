@@ -37,12 +37,13 @@ content is still one click away in the app itself."""
 def _summarize_results(results: list[SearchResult]) -> list[dict[str, Any]]:
     return [
         {
-            "chunk_id": r.chunk_id,
+            # Readable fields first: Langfuse shows the start of each item,
+            # and a 100-character chunk id there told a reader nothing.
             "source": r.source,
-            "score": r.score,
             "pages": r.pages,
             "slides": r.slides,
             "text_preview": r.text[:_TEXT_PREVIEW_LENGTH],
+            "score": r.score,
             # The rest of DocumentMetadata (see stores/schema.py's
             # SearchResult) -- visible here so a Langfuse trace shows
             # what a retrieved chunk actually carries (tags, who wrote
@@ -53,6 +54,7 @@ def _summarize_results(results: list[SearchResult]) -> list[dict[str, Any]]:
             "doc_date": r.doc_date,
             "classification": r.classification,
             "private": r.private,
+            "chunk_id": r.chunk_id,
         }
         for r in results
     ]
@@ -134,9 +136,7 @@ class Retriever:
             # filter through this exact parameter: nothing downstream
             # (not doc_ids, not the agent's own tool arguments) can
             # override it, only intersect with it.
-            doc_filter = (
-                SearchFilter(any_of={"doc_id": doc_ids}) if doc_ids is not None else None
-            )
+            doc_filter = SearchFilter(any_of={"doc_id": doc_ids}) if doc_ids is not None else None
             effective_filter = merge(doc_filter, search_filter)
 
             # Reranking needs a broader candidate set than the final top_k
@@ -225,7 +225,7 @@ class Retriever:
         return resolved
 
     def _embed(self, query: str) -> EmbeddingVector:
-        with traced_span("embed_query", as_type="embedding", input=query):
+        with traced_span("embed_query", as_type="embedding", input=query, level="DEBUG"):
             return self._embedder.embed([query])[0]
 
     def _vector_search(
@@ -239,7 +239,7 @@ class Retriever:
         if search_filter is not None:
             trace_metadata["search_filter"] = search_filter.model_dump()
         with traced_span(
-            "vector_search", as_type="span", input=query, metadata=trace_metadata
+            "vector_search", as_type="span", input=query, metadata=trace_metadata, level="DEBUG"
         ) as span:
             results = self._vector_store.search(query_vector, **kwargs)
             update_span_output(span, _summarize_results(results))
@@ -252,7 +252,11 @@ class Retriever:
         if search_filter is not None:
             trace_metadata["search_filter"] = search_filter.model_dump()
         with traced_span(
-            "elasticsearch_search", as_type="span", input=query, metadata=trace_metadata
+            "elasticsearch_search",
+            as_type="span",
+            input=query,
+            metadata=trace_metadata,
+            level="DEBUG",
         ) as span:
             results = self._keyword_store.search(query, top_k=top_k, search_filter=search_filter)
             update_span_output(span, _summarize_results(results))
@@ -297,6 +301,7 @@ class Retriever:
             "mmr_select",
             as_type="span",
             input=query,
+            level="DEBUG",
             metadata={"mmr_lambda": mmr_lambda, "candidates": len(candidates)},
         ) as span:
             selected: list[SearchResult] = []
@@ -358,6 +363,7 @@ class Retriever:
             "rrf_fuse",
             as_type="span",
             input=query,
+            level="DEBUG",
             metadata={
                 "rrf_k": rrf_k,
                 "vector_candidates": len(vector_results),

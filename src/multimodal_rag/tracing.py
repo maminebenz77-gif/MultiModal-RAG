@@ -44,8 +44,9 @@ Langfuse is reachable, full stop.
 import logging
 from collections.abc import Iterator
 from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import lru_cache
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlparse
 
 import litellm
@@ -76,6 +77,15 @@ host guard below.
 """
 
 _logger = logging.getLogger(__name__)
+
+Level = Literal["DEBUG", "DEFAULT", "WARNING", "ERROR"]
+
+_model_call_label: ContextVar[str | None] = ContextVar("model_call_label", default=None)
+"""What the next model call is FOR ("plan searches", "check answer"). Set by
+labelled_model_call() around a provider call, read by traced_generation() --
+so a call shows up once, under a name a person understands, instead of a
+generic "generate" generation nested inside a second wrapper span that
+repeated the same prompt."""
 
 
 def _safe_enter(context_manager: Any) -> bool:
@@ -245,6 +255,7 @@ def traced_span(
     as_type: ObservationTypeLiteral = "span",
     input: Any = None,
     metadata: dict[str, Any] | None = None,
+    level: Level | None = None,
 ) -> Iterator[Any]:
     """Generic child observation -- nests under whatever's currently
     active (a `traced_query` trace, another `traced_span`, etc.). This
@@ -276,8 +287,13 @@ def traced_span(
     # every concrete call in this codebase passes a real literal, so this
     # is a real typing limitation of wrapping an overloaded API, not a
     # masked bug.
+    extra: dict[str, Any] = {"level": level} if level is not None else {}
     span_cm = client.start_as_current_observation(
-        name=name, as_type=as_type, input=input, metadata=metadata  # type: ignore[arg-type]
+        name=name,
+        as_type=as_type,  # type: ignore[arg-type]
+        input=input,
+        metadata=metadata,
+        **extra,
     )
     try:
         observation = span_cm.__enter__()
@@ -305,6 +321,163 @@ def update_span_output(observation: Any, output: Any) -> None:
         _logger.warning("Langfuse span-output logging failed; continuing.", exc_info=True)
 
 
+def update_span(
+    observation: Any,
+    *,
+    output: Any = None,
+    level: Level | None = None,
+    status_message: str | None = None,
+    metadata: dict[str, Any] | None = None,
+) -> None:
+    """update_span_output plus a level and a one-line status: WARNING marks a
+    step a reader should notice (an answer rejected, a question escalated),
+    and Langfuse shows the status message next to the step's name. Same
+    contract: a no-op on None, never raises."""
+    if observation is None:
+        return
+    fields: dict[str, Any] = {
+        k: v
+        for k, v in {
+            "output": output,
+            "level": level,
+            "status_message": status_message,
+            "metadata": metadata,
+        }.items()
+        if v is not None
+    }
+    try:
+        observation.update(**fields)
+    except Exception:
+        _logger.warning("Langfuse span update failed; continuing.", exc_info=True)
+
+
+@contextmanager
+def trace_attributes(
+    *,
+    session_id: str | None = None,
+    tags: list[str] | None = None,
+    trace_name: str | None = None,
+) -> Iterator[None]:
+    """Session, tags and name for the trace opened inside this block -- e.g.
+    one Langfuse session per evaluation run, grouping its dossier traces.
+    A no-op when tracing is off; never raises."""
+    if get_langfuse_client() is None:
+        yield
+        return
+    attrs_cm = propagate_attributes(session_id=session_id, tags=tags, trace_name=trace_name)
+    entered = _safe_enter(attrs_cm)
+    try:
+        yield
+    finally:
+        if entered:
+            _safe_exit(attrs_cm)
+
+
+@contextmanager
+def labelled_model_call(label: str) -> Iterator[None]:
+    """Names the model call(s) made inside this block (see _model_call_label)."""
+    token = _model_call_label.set(label)
+    try:
+        yield
+    finally:
+        _model_call_label.reset(token)
+
+
+def start_detached_span(name: str, input: Any = None, metadata: Any = None) -> Any:
+    """A span under the current one that is NOT made current and stays open
+    until end_span() -- for something that outlives one function call, such
+    as one question's work across several graph nodes. Children are added
+    with child_span(). Returns None when tracing is off or opening fails."""
+    client = get_langfuse_client()
+    if client is None:
+        return None
+    try:
+        return client.start_observation(name=name, as_type="span", input=input, metadata=metadata)
+    except Exception:
+        _logger.warning("Langfuse tracing failed to start; continuing without it.", exc_info=True)
+        return None
+
+
+@contextmanager
+def child_span(parent: Any, name: str, *, input: Any = None) -> Iterator[Any]:
+    """Like traced_span, but nested under `parent` (a detached span) rather
+    than under whatever is current; it IS current while the block runs, so
+    model calls and searches inside it nest under it. With parent None it
+    falls back to traced_span."""
+    if parent is None:
+        with traced_span(name, input=input) as span:
+            yield span
+        return
+    try:
+        span_cm = parent.start_as_current_observation(name=name, as_type="span", input=input)
+        observation = span_cm.__enter__()
+    except Exception:
+        _logger.warning("Langfuse tracing failed to start; continuing without it.", exc_info=True)
+        yield None
+        return
+    try:
+        yield observation
+    finally:
+        _safe_exit(span_cm)
+
+
+def end_span(observation: Any, **update: Any) -> None:
+    """Closes a detached span, after an optional update_span(...)."""
+    if observation is None:
+        return
+    if update:
+        update_span(observation, **update)
+    try:
+        observation.end()
+    except Exception:
+        _logger.warning("Langfuse span end failed; continuing.", exc_info=True)
+
+
+def observation_ids(observation: Any) -> tuple[str, str] | None:
+    """(trace_id, observation_id) of a live span, for scoring it later."""
+    try:
+        return str(observation.trace_id), str(observation.id)
+    except Exception:
+        return None
+
+
+def score_observation(
+    trace_id: str,
+    observation_id: str | None,
+    name: str,
+    value: float | str,
+    comment: str | None = None,
+    data_type: Literal["NUMERIC", "CATEGORICAL", "BOOLEAN"] | None = None,
+) -> None:
+    """Attaches a score to an observation that has already ended -- e.g. the
+    grader's verdict on one question, computed after the run finished.
+    No-op when tracing is off; never raises."""
+    client = get_langfuse_client()
+    if client is None:
+        return
+    try:
+        if isinstance(value, str):
+            client.create_score(
+                trace_id=trace_id,
+                observation_id=observation_id,
+                name=name,
+                value=value,
+                comment=comment,
+                data_type="CATEGORICAL",
+            )
+        else:
+            client.create_score(
+                trace_id=trace_id,
+                observation_id=observation_id,
+                name=name,
+                value=value,
+                comment=comment,
+                data_type="BOOLEAN" if data_type == "BOOLEAN" else "NUMERIC",
+            )
+    except Exception:
+        _logger.warning("Langfuse score failed; continuing.", exc_info=True)
+
+
 def update_span_score(
     observation: Any, name: str, value: float, comment: str | None = None
 ) -> None:
@@ -324,6 +497,11 @@ def update_span_score(
         _logger.warning("Langfuse span-score logging failed; continuing.", exc_info=True)
 
 
+def _generation_name(default: str) -> str:
+    label = _model_call_label.get()
+    return f"model · {label}" if label else default
+
+
 @contextmanager
 def traced_generation(name: str, model: str, messages: list[dict[str, Any]]) -> Iterator[Any]:
     """Wraps one litellm.completion() call as a generation observation,
@@ -340,7 +518,7 @@ def traced_generation(name: str, model: str, messages: list[dict[str, Any]]) -> 
         return
 
     span_cm = client.start_as_current_observation(
-        name=name, as_type="generation", model=model, input=messages
+        name=_generation_name(name), as_type="generation", model=model, input=messages
     )
     try:
         generation = span_cm.__enter__()
@@ -431,9 +609,7 @@ def get_rendered_prompt(prompt_name: str, fallback_template: str, **variables: A
         return TemplateParser.compile_template(fallback_template, variables)
     if prompt.is_fallback:
         try:
-            client.create_prompt(
-                name=prompt_name, prompt=fallback_template, labels=["production"]
-            )
+            client.create_prompt(name=prompt_name, prompt=fallback_template, labels=["production"])
         except Exception:
             _logger.warning(
                 "Langfuse prompt seeding failed for %r; continuing.", prompt_name, exc_info=True
@@ -468,8 +644,7 @@ def enable_pydantic_ai_instrumentation() -> bool:
 
         Agent.instrument_all(InstrumentationSettings(include_content=True))
     except Exception:
-        _logger.warning("Pydantic AI instrumentation failed; continuing without it.",
-                        exc_info=True)
+        _logger.warning("Pydantic AI instrumentation failed; continuing without it.", exc_info=True)
         return False
     _pydantic_ai_instrumented = True
     return True
