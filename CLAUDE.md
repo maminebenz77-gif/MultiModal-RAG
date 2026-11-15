@@ -83,4 +83,5 @@ Read this section (and `docs/technical-decisions.md` for the *why* behind anythi
 
 - `tests/` mirrors `src/multimodal_rag/`'s package structure, plus `tests/live/` (manual convenience scripts — only `test_start_all.py` is actually collected by pytest) and `tests/frontend/` (Streamlit's `AppTest` harness, deliberately never depends on a real running API — network calls are monkeypatched or expected to fail soft).
 - `tests/api/` tests spin up the real FastAPI app via `httpx.AsyncClient` + `ASGITransport` against a **real** Elasticsearch (a fresh, uniquely-named index per test) — they need the store actually running, not mocked. See "Running it locally" above.
+- Tests that ingest documents (`tests/api/`, most of `tests/docgen/`) also call the real embedding provider from `.env.local`: with the OpenAI account out of credits they all ERROR in setup with `EmbeddingBatchError` / `insufficient_quota` — a billing state, not a code regression.
 - Trust pytest's own output/exit code, not a piped or backgrounded one — if a test run is backgrounded, read its real completion status before drawing conclusions from it.

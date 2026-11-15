@@ -1,0 +1,1086 @@
+{
+ "variant": "pydantic",
+ "field": "fuel",
+ "dossier": "dossier-1",
+ "repeat": 1,
+ "seconds": 126.99833297729492,
+ "requests": 67,
+ "input_tokens": 228525,
+ "output_tokens": 6970,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d1-q1",
+   "answer": "The density at 15 \u00b0C of batch NR-24-0412 is 801.4 kg/m\u00b3. This value is reported in the results table (Table 5-1) of the NR-24-0412 Batch Qualification Report (p.11).",
+   "status": "answered",
+   "reasoning_summary": "I searched for 'density at 15 \u00b0C' and 'NR-24-0412' across all task documents. Table 5-1 of the NR-24-0412 Batch Qualification Report directly lists '801.4 kg/m\u00b3' as the density at 15 \u00b0C, matching the user's guidance. No other document (including the scanned laboratory certificate) provided this value, so I am reporting the value from the qualification report as definitive.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q2",
+   "answer": "The independent laboratory determined a freezing point of -51.2 \u00b0C for batch NR-24-0412, as reported in the laboratory certificate from Kittredge Analytical Services (NR-24-0412_Laboratory_Certificate_scan.docx).",
+   "status": "answered",
+   "reasoning_summary": "I identified NR-24-0412_Laboratory_Certificate_scan.docx as the independent laboratory certificate for batch NR-24-0412. The relevant value, -51.2 \u00b0C, was read from the image of the scanned certificate. Other summary documents deferred the freezing point result to this certificate. Thus, the value provided is direct from the authoritative laboratory report.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q3",
+   "answer": "Batch NR-24-0412 has a water content of 12 ppm free water (VAE-TM-12 method), according to the NR-24-0412 Batch Qualification Report (p.11). Additionally, dissolved water measured by the Karl Fischer method (ASTM D6304, informative only) is 48 ppm, as detailed in the Supplier Quality Declaration (Supplementary results section). The release specification is based on the 12 ppm free water value.",
+   "status": "answered",
+   "reasoning_summary": "I searched both the batch qualification report and the supplier's quality declaration for water content. The batch report specifies the release test value for free water (12 ppm). The supplier's declaration provides a Karl Fischer dissolved water value (48 ppm), noted as supplementary/informative rather than determining release. Therefore, the release test value (12 ppm) is the relevant answer, and the documents cite both measurements with details.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q4",
+   "answer": "The lubricity (BOCLE wear scar diameter) measurement for batch NR-24-0412 is not provided in any of the available documentation. A thorough review of the batch qualification report, laboratory certificate, and supplier quality declaration found no reported value.",
+   "status": "answered",
+   "reasoning_summary": "I systematically searched for the BOCLE lubricity wear scar diameter in all relevant documents and table columns (using various synonyms: 'BOCLE', 'lubricity', 'wear scar'), including the batch qualification report, supplier quality declaration, and the laboratory certificate image. No value for lubricity or BOCLE wear scar diameter for batch NR-24-0412 is present in these documents.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q5",
+   "answer": "Batch NR-24-0412 contains 1.2 mg/L of StatGuard 450 static dissipator additive, as indicated in the Supplier Quality Declaration. This is below the approved maximum of 3.0 mg/L (per the Approved Fuel Additives Register). For batches with a static dissipator additive, the fuel specification requires a minimum MSEP value of 70. This batch's MSEP value is 92 (NR-24-0412 Batch Qualification Report), demonstrating compliance with both the additive and MSEP requirements.",
+   "status": "answered",
+   "reasoning_summary": "I found the StatGuard 450 dose listed as 1.2 mg/L (NR-24-0412_Supplier_Quality_Declaration.docx) and verified the approved maximum (3.0 mg/L) in VAE_Approved_Fuel_Additives_Register.xlsx. The applicable MSEP limit with SDA added is 70 (VAE-FS-201-RevD_Approved_Fuel_Specification.pdf); batch NR-24-0412 achieved an MSEP of 92 (NR-24-0412_Batch_Qualification_Report.pdf), confirming compliance.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d1-q6",
+   "answer": "Batch NR-24-0412 is not suitable for use in TF-90C engines due to exceeding the maximum allowed aromatics content. The TF-90C variant has an upper limit of 22.0% v/v for aromatics (VAE-FS-201 Annex B), while this batch reports 23.1% v/v (NR-24-0412 Batch Qualification Report, Table 5-1, p.11). Although other specification requirements such as freezing point are satisfied, the excess aromatics content makes it unacceptable for this engine variant.",
+   "status": "answered",
+   "reasoning_summary": "I compared the TF-90C variant-specific limits (aromatics max 22% v/v, freezing point max -50\u00b0C) from VAE-FS-201_AnnexB_Variant_Limits_scan.docx against the tested values for NR-24-0412 in NR-24-0412_Batch_Qualification_Report.pdf. NR-24-0412 has 23.1% v/v aromatics, above the 22% max for the TF-90C, so the batch does not comply for use in TF-90C engines.",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q1",
+   "args": {
+    "query": "density at 15 \u00b0C batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "5f6caad791961ab0d11d357cd0ecf3b04e1a0a4e601199019c8c41dd537ab31d",
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "at": 1794695019.2786088
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q1",
+   "args": {
+    "doc_id": "5f6caad791961ab0d11d357cd0ecf3b04e1a0a4e601199019c8c41dd537ab31d",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "NR-24-0412"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 0,
+    "chars": 219
+   },
+   "at": 1794695046.517546
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q1",
+   "args": {
+    "query": "density at 15 \u00b0C",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794695048.5812638
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q1",
+   "args": {
+    "query": "density at 15 \u00b0C",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ],
+    "doc_ids_applied": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ]
+   },
+   "at": 1794695050.22663
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d1-q1",
+   "args": {
+    "doc_id": "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+    "question": "What is the density at 15 \u00b0C for batch NR-24-0412?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 123
+   },
+   "at": 1794695053.235874
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q1",
+   "args": {
+    "query": "801.4",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794695054.650353
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q1",
+   "args": {
+    "query": "NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794695056.526721
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q1",
+   "args": {
+    "query": "NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ],
+    "doc_ids_applied": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba"
+    ]
+   },
+   "at": 1794695058.114134
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q2",
+   "args": {
+    "query": "freezing point independent laboratory report batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794695065.1100779
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d1-q2",
+   "args": {
+    "doc_id": "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+    "question": "What freezing point value is reported for batch NR-24-0412 by the independent laboratory on the attached certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 225
+   },
+   "at": 1794695068.074254
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q3",
+   "args": {
+    "query": "water content batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695072.9732108
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q3",
+   "args": {
+    "query": "water content",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695074.4579358
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q3",
+   "args": {
+    "query": "Table water content",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ],
+    "doc_ids_applied": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794695075.9951339
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q3",
+   "args": {
+    "query": "water content",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ],
+    "doc_ids_applied": [
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695076.140647
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "query": "lubricity BOCLE wear scar diameter batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690",
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "at": 1794695081.1102788
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "query": "lubricity BOCLE wear scar diameter",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ],
+    "doc_ids_applied": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794695083.158975
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "query": "lubricity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ],
+    "doc_ids_applied": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794695084.7968829
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 2082
+   },
+   "at": 1794695085.582947
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "query": "BOCLE",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ],
+    "doc_ids_applied": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b"
+    ]
+   },
+   "at": 1794695088.8369238
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "query": "wear scar diameter",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ],
+    "doc_ids_applied": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695088.8423061
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "query": "BOCLE lubricity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ],
+    "doc_ids_applied": [
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695090.217791
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+    "question": "What is the BOCLE lubricity wear scar diameter (with units) measured for batch NR-24-0412?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 141
+   },
+   "at": 1794695092.650403
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "contains",
+      "value": "lubricity"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 154
+   },
+   "at": 1794695093.694326
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "contains",
+      "value": "BOCLE"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 150
+   },
+   "at": 1794695094.593729
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "contains",
+      "value": "wear scar"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 154
+   },
+   "at": 1794695095.5411048
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "BOCLE"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 310
+   },
+   "at": 1794695096.753963
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "lubricity"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 314
+   },
+   "at": 1794695099.100014
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "wear scar"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 314
+   },
+   "at": 1794695100.044131
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "contains",
+      "value": "lubricity"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 66
+   },
+   "at": 1794695101.0686772
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "contains",
+      "value": "BOCLE"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 66
+   },
+   "at": 1794695102.019114
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d1-q4",
+   "args": {
+    "doc_id": "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "contains",
+      "value": "wear scar"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 66
+   },
+   "at": 1794695103.32623
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3493
+   },
+   "at": 1794695107.882946
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695109.896405
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "query": "static dissipator additive; MSEP; water separation",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1794695110.018032
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "query": "MSEP",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695111.766069
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q5",
+   "args": {
+    "query": "StatGuard 450 additive maximum concentration",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1794695111.7852569
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3493
+   },
+   "at": 1794695119.579423
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "acceptability or approval for use batch NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "3873b97483baf42f5d066b53b3133e1b077e07d54a7b29e9dadd134b27a88fba",
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690",
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "at": 1794695121.6090739
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "final decision, release, suitability, engine use, authorization",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690",
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "at": 1794695121.6896489
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "acceptability criteria, approved for use, requirements, pass/fail, rejection criteria, limitations",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "at": 1794695121.695641
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "deviation, non-conformance, rejection, fail, withheld, not to be used",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695121.728105
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "Board decision on acceptance NR-24-0412, final acceptance, accepted, not accepted, rejected, suitability for engine use",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ],
+    "doc_ids_applied": [
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "at": 1794695123.022558
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "batch NR-24-0412 accepted, approval granted, board acceptance, decision",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ],
+    "doc_ids_applied": [
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "at": 1794695125.030807
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "supplier batch register, batch accepted, batch rejected, board approval, summary of acceptance decisions, NR-24-0412 result",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "at": 1794695126.301086
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "accepted, rejected, approval, board decision, batch register, NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690",
+     "b7f04dc16776ce4f23e021eb36708b5ed633f2333d5680410576b0ae586314cc"
+    ]
+   },
+   "at": 1794695127.653389
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "TF-90C specific fuel limits, TF-90C fuel requirements, Annex B limits, VAE-FS-201 Annex B TF-90C, TF-90C special fuel conditions",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ],
+    "doc_ids_applied": [
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "at": 1794695131.7050781
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "aromatics, % v/v, result",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "548c52e4329de5c516f8fd12edc84619f3c8e1e7096ab717067479941932c19b",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695132.9834921
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "freezing point, result, NR-24-0412",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "5f6caad791961ab0d11d357cd0ecf3b04e1a0a4e601199019c8c41dd537ab31d",
+     "6d756ec078fa36bbf2252a93805903f6d6eb01c78ab1666e127f35395914b690"
+    ]
+   },
+   "at": 1794695133.165568
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d1-q6",
+   "args": {
+    "query": "aromatics specification, pass/fail, out of limits, nonconformance, out of range, exceed, reject batch, 22% aromatics, TF-90C limits, batch NR-24-0412",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "at": 1794695135.122708
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "fuel-d1-q1",
+   "note": {
+    "what_i_searched": "I searched all available task_docs using the keywords 'density at 15 \u00b0C', 'NR-24-0412', and checked tables in NR-24-0412_Batch_Qualification_Report.pdf and the text and image of NR-24-0412_Laboratory_Certificate_scan.docx. I attempted to look up possible values in NR-24-0412_Tank_Sampling_Log.xlsx as well.",
+    "what_i_found": "The NR-24-0412_Batch_Qualification_Report.pdf discusses density at 15 \u00b0C for other batches and mentions summary results for NR-24-0412. It lists a result of '801.4 kg/m?' for density at 15 \u00b0C, but the table header is not batch-specific. The scanned lab certificate does not show the density value for NR-24-0412 in text or on the image. The sampling log did not have a row matching batch NR-24-0412.",
+    "why_not_enough": "The table with '801.4 kg/m?' is not clearly labelled to confirm whether it specifically corresponds to batch NR-24-0412, since the layout of the data is ambiguous. The actual certified laboratory value is not visible either in text or on the scan.",
+    "question_for_human": "Can you confirm if the density at 15 \u00b0C for batch NR-24-0412 is 801.4 kg/m\u00b3 as indicated in Table 5-1 of the Qualification Report, or should we refer only to the external laboratory certificate (which does not show the value)?"
+   },
+   "action": "reformulate",
+   "reply_text": "It's in the batch qualification report's results table.",
+   "at": 1794695060.39502
+  },
+  {
+   "question_id": "fuel-d1-q6",
+   "note": {
+    "what_i_searched": "Research was conducted across all task documents for a clear decision or board approval for batch NR-24-0412, searching the qualification review, batch reports, supplier declarations, and release data. Keywords included accepted, board decision, suitability, accepted for engine use, batch register, and board review outcomes. All relevant sections, slides, and summaries were examined.",
+    "what_i_found": "The NR-24-0412_Qualification_Review.pptx slides report that acceptance is subject to a 'Board decision on acceptance,' which is listed as 'pending' in the timeline. No document contains a record that this board decision (to accept or reject) has actually been made. The available documents only outline steps for review, required completeness, and that acceptance will be registered, but do not provide the outcome itself.",
+    "why_not_enough": "The acceptance of batch NR-24-0412 for engine use depends on a formal board decision, which must be documented. The dossier does not include confirmation of this final decision. Without this explicit record, I cannot state authoritatively whether the batch is approved for use on your engines.",
+    "question_for_human": "Has the Varden TF-90 materials board made and recorded a final decision on the acceptance of batch NR-24-0412? If so, where is this documented?"
+   },
+   "action": "reformulate",
+   "reply_text": "Our operator flies the TF-90C variant only.",
+   "at": 1794695129.820211
+  }
+ ],
+ "hint_reached_model": {
+  "fuel-d1-q1": true,
+  "fuel-d1-q6": true
+ },
+ "tokens_by_model": {
+  "gpt-4.1-2025-04-14": [
+   227544,
+   6884
+  ],
+  "openai/gpt-4.1": [
+   981,
+   86
+  ]
+ },
+ "trace_id": "f7ed1059731e60328a3da063def5d320",
+ "question_spans": {
+  "fuel-d1-q1": "6a6574d1871e8d86",
+  "fuel-d1-q2": "dbf5d6a398161848",
+  "fuel-d1-q3": "7531833fde24857f",
+  "fuel-d1-q4": "53d3b62ea1181658",
+  "fuel-d1-q5": "3189d50ef04d2a72",
+  "fuel-d1-q6": "a7c0f347b3ef4ec2"
+ }
+}

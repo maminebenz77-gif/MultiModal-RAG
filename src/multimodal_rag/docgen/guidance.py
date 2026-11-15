@@ -78,6 +78,7 @@ assistant's job. If the documents simply do not contain the answer, say that ins
 
 
 UNVERIFIED_NOTE = "(Not fully confirmed against the documents: {reason})"
+_UNVERIFIED_START = UNVERIFIED_NOTE.split("{", 1)[0]
 
 
 def unverified(answer: str, reason: str) -> str:
@@ -87,6 +88,16 @@ def unverified(answer: str, reason: str) -> str:
     if len(reason) > 300:
         reason = reason[:299] + "…"
     return f"{answer.strip()}\n\n" + UNVERIFIED_NOTE.format(reason=reason)
+
+
+def keep_doubt_note(before: str, after: str) -> str:
+    """The tone harmonizer rewrites every answer and, in round 3c, silently
+    dropped every doubt note -- turning a flagged answer into a confident one.
+    Put the note back when a rewrite lost it."""
+    start = before.find(_UNVERIFIED_START)
+    if start == -1 or _UNVERIFIED_START in after:
+        return after
+    return f"{after.rstrip()}\n\n{before[start:]}"
 
 
 def hint_section(hint: str | None) -> str:

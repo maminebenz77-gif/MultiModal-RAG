@@ -38,6 +38,7 @@ from .agents import DocgenAgents
 from .agents.deps import AnswerDeps, HumanChannel
 from .agents.writers import harmonize_prompt
 from .enhancements import NONE, Enhancements
+from .guidance import keep_doubt_note
 from .node_tracing import question_block
 from .sources import SourceSpec
 from .state import Answer, Question
@@ -204,7 +205,8 @@ def run_pydantic_docgen(
             harmonized = agents.harmonizer.run_sync(harmonize_prompt(questions, answers)).output
             for item in harmonized.answers:
                 if item.question_id in answered:
-                    answered[item.question_id].text = item.text
+                    before = answered[item.question_id].text or ""
+                    answered[item.question_id].text = keep_doubt_note(before, item.text)
         except (UnexpectedModelBehavior, UsageLimitExceeded):
             pass  # fail soft and keep the unharmonized answers, as the graph does
     return deps.results

@@ -44,7 +44,7 @@ from .agents.validator import judge_sync
 from .agents.writers import escalation_prompt, harmonize_prompt, note_from
 from .enhancements import NONE, Enhancements
 from .graph import DOUBT_REASON, EXPLORE_TEMPERATURE, says_not_found
-from .guidance import brief_section, unverified
+from .guidance import brief_section, keep_doubt_note, unverified
 from .node_tracing import traced_node
 from .nodes.answering import (
     escalate,
@@ -235,7 +235,11 @@ def build_hybrid_graph(
         answers = dict(state["answers"])
         for item in out.answers:
             if item.question_id in answers:
-                answers[item.question_id] = {**answers[item.question_id], "text": item.text}
+                before = answers[item.question_id]["text"]
+                answers[item.question_id] = {
+                    **answers[item.question_id],
+                    "text": keep_doubt_note(before, item.text),
+                }
         return {"answers": answers, "usage": _calls(state, 1)}
 
     def generate_document_node(state: DocGenState) -> dict[str, Any]:

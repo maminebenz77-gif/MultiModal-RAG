@@ -83,7 +83,7 @@ from ..providers.base import LLMProvider
 from ..providers.factory import get_llm
 from ..tracing import labelled_model_call, traced_span, update_span
 from .enhancements import NONE, Enhancements
-from .guidance import unverified
+from .guidance import keep_doubt_note, unverified
 from .node_tracing import traced_node
 from .nodes.answering import (
     escalate,
@@ -355,7 +355,11 @@ def build_graph(
         answers = dict(state["answers"])
         for question_id, text in harmonized.items():
             if question_id in answers:
-                answers[question_id] = {**answers[question_id], "text": text}
+                before = answers[question_id]["text"]
+                answers[question_id] = {
+                    **answers[question_id],
+                    "text": keep_doubt_note(before, text),
+                }
         return {"answers": answers, "usage": {"llm_calls": state["usage"]["llm_calls"] + 1}}
 
     def attempt_answer_node(state: DocGenState) -> dict[str, Any]:

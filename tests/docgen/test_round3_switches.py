@@ -54,3 +54,16 @@ def test_out_of_retries_after_hint_needs_both_a_reply_and_a_spent_budget() -> No
     assert out_of_retries_after_hint(state, {"human_guidance": "Tank T-4."}, three)  # type: ignore[arg-type]
     assert not out_of_retries_after_hint(state, {"human_guidance": None}, three)  # type: ignore[arg-type]
     assert not out_of_retries_after_hint(state, {"human_guidance": "Tank T-4."}, three[:2])  # type: ignore[arg-type]
+
+
+def test_harmonizing_never_drops_a_doubt_note() -> None:
+    from multimodal_rag.docgen.guidance import keep_doubt_note, unverified
+
+    before = unverified("It fails.", "The limit is not in the evidence.")
+    restored = keep_doubt_note(before, "The batch fails.")
+    assert restored == (
+        "The batch fails.\n\n(Not fully confirmed against the documents: "
+        "The limit is not in the evidence.)"
+    )
+    assert keep_doubt_note(before, before) == before  # kept by the rewrite: not doubled
+    assert keep_doubt_note("It passes.", "The batch passes.") == "The batch passes."
