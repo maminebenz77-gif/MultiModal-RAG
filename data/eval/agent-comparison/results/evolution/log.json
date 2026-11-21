@@ -4992,5 +4992,272 @@
     "oil-d3-q6": 0.0
    }
   }
+ },
+ {
+  "design": "langgraph",
+  "name": "R3-L-final-held-out",
+  "enhancements": [
+   "strict_validator",
+   "multi_search",
+   "doubt_not_found",
+   "image_tool",
+   "table_tool",
+   "explore_retries",
+   "clarify_first",
+   "hint_to_validator",
+   "focused_escalation",
+   "answer_after_hint"
+  ],
+  "brief": true,
+  "temperature": 0.0,
+  "model": "gpt-4o-mini",
+  "vision_model": "gpt-4o-mini",
+  "strong_model": "gpt-4.1",
+  "strong_steps": [
+   "plan",
+   "write"
+  ],
+  "note": "Final LangGraph: gpt-4.1 plans and writes, three round-3c fixes, doubt note kept through harmonize.",
+  "split": "held_out",
+  "repeats": 1,
+  "at": "2026-11-21T16:52:19+00:00",
+  "summary": {
+   "answers": 24,
+   "correctness": 0.8916666666666666,
+   "key_fact_recall": 0.925,
+   "confidently_wrong": 0.0,
+   "decision_right": 0.8888888888888888,
+   "decision_wrong": 0.0,
+   "needs_human_asked": 1.0,
+   "unnecessary_escalation": 0.25,
+   "right_after_hint": 0.875,
+   "error_types": {
+    "chose_one_reading": 1,
+    "incomplete": 5,
+    "missed_evidence": 1,
+    "none": 17
+   },
+   "by_category": {
+    "ambiguous": 0.875,
+    "clear": 0.8875,
+    "complex": 0.95,
+    "needs_human": 0.75,
+    "no_answer": 1.0
+   },
+   "seconds_per_question": 19.49107763171196,
+   "requests_per_question": 6.958333333333333,
+   "tokens_per_question": [
+    13260.916666666666,
+    953.5416666666666
+   ],
+   "cost_per_1000": 19.87934375,
+   "tools_per_question": {
+    "inspect_corpus": 0.16666666666666666,
+    "inspect_image": 0.375,
+    "query_table": 1.4166666666666667,
+    "search": 6.25
+   },
+   "crashed_runs": 0,
+   "per_question": {
+    "fuel-d4-q1": 1.0,
+    "fuel-d4-q2": 0.8,
+    "fuel-d4-q3": 0.5,
+    "fuel-d4-q4": 1.0,
+    "fuel-d4-q5": 1.0,
+    "fuel-d4-q6": 0.0,
+    "fuel-d5-q1": 1.0,
+    "fuel-d5-q2": 0.5,
+    "fuel-d5-q3": 1.0,
+    "fuel-d5-q4": 1.0,
+    "fuel-d5-q5": 1.0,
+    "fuel-d5-q6": 1.0,
+    "oil-d4-q1": 0.8,
+    "oil-d4-q2": 1.0,
+    "oil-d4-q3": 1.0,
+    "oil-d4-q4": 1.0,
+    "oil-d4-q5": 1.0,
+    "oil-d4-q6": 1.0,
+    "oil-d5-q1": 1.0,
+    "oil-d5-q2": 1.0,
+    "oil-d5-q3": 1.0,
+    "oil-d5-q4": 1.0,
+    "oil-d5-q5": 0.8,
+    "oil-d5-q6": 1.0
+   }
+  }
+ },
+ {
+  "design": "hybrid",
+  "name": "R3-C4-held-out",
+  "enhancements": [
+   "strict_validator",
+   "image_tool",
+   "table_tool",
+   "clarify_first",
+   "hint_to_validator",
+   "focused_escalation",
+   "answer_after_hint"
+  ],
+  "brief": true,
+  "temperature": null,
+  "model": "gpt-4.1",
+  "vision_model": "gpt-4.1",
+  "strong_model": null,
+  "strong_steps": [],
+  "note": "Hybrid C3b plus the three round-3c fixes, unseen dossiers.",
+  "split": "held_out",
+  "repeats": 1,
+  "at": "2026-11-21T17:03:42+00:00",
+  "summary": {
+   "answers": 24,
+   "correctness": 0.8666666666666667,
+   "key_fact_recall": 0.925,
+   "confidently_wrong": 0.0,
+   "decision_right": 0.8888888888888888,
+   "decision_wrong": 0.0,
+   "needs_human_asked": 1.0,
+   "unnecessary_escalation": 0.08333333333333333,
+   "right_after_hint": 0.5,
+   "error_types": {
+    "chose_one_reading": 1,
+    "incomplete": 5,
+    "missed_evidence": 1,
+    "none": 17
+   },
+   "by_category": {
+    "ambiguous": 0.75,
+    "clear": 0.9125,
+    "complex": 0.875,
+    "needs_human": 0.75,
+    "no_answer": 1.0
+   },
+   "seconds_per_question": 25.68316113948822,
+   "requests_per_question": 15.291666666666666,
+   "tokens_per_question": [
+    74674.58333333333,
+    1034.875
+   ],
+   "cost_per_1000": 157.62816666666666,
+   "tools_per_question": {
+    "inspect_corpus": 0.7916666666666666,
+    "inspect_image": 0.75,
+    "query_table": 2.0833333333333335,
+    "search": 8.791666666666666
+   },
+   "crashed_runs": 0,
+   "per_question": {
+    "fuel-d4-q1": 1.0,
+    "fuel-d4-q2": 0.8,
+    "fuel-d4-q3": 0.5,
+    "fuel-d4-q4": 1.0,
+    "fuel-d4-q5": 1.0,
+    "fuel-d4-q6": 0.0,
+    "fuel-d5-q1": 1.0,
+    "fuel-d5-q2": 0.5,
+    "fuel-d5-q3": 1.0,
+    "fuel-d5-q4": 1.0,
+    "fuel-d5-q5": 1.0,
+    "fuel-d5-q6": 1.0,
+    "oil-d4-q1": 1.0,
+    "oil-d4-q2": 1.0,
+    "oil-d4-q3": 0.5,
+    "oil-d4-q4": 1.0,
+    "oil-d4-q5": 1.0,
+    "oil-d4-q6": 1.0,
+    "oil-d5-q1": 1.0,
+    "oil-d5-q2": 1.0,
+    "oil-d5-q3": 1.0,
+    "oil-d5-q4": 1.0,
+    "oil-d5-q5": 0.5,
+    "oil-d5-q6": 1.0
+   }
+  }
+ },
+ {
+  "design": "pydantic",
+  "name": "R3-B4-held-out",
+  "enhancements": [
+   "strict_validator",
+   "image_tool",
+   "table_tool",
+   "clarify_first",
+   "hint_to_validator",
+   "focused_escalation",
+   "answer_after_hint"
+  ],
+  "brief": true,
+  "temperature": null,
+  "model": "gpt-4.1",
+  "vision_model": "gpt-4.1",
+  "strong_model": null,
+  "strong_steps": [],
+  "note": "B3 plus the three round-3c fixes, unseen dossiers.",
+  "split": "held_out",
+  "repeats": 1,
+  "at": "2026-11-21T17:34:42+00:00",
+  "summary": {
+   "answers": 24,
+   "correctness": 0.8875000000000001,
+   "key_fact_recall": 0.9083333333333334,
+   "confidently_wrong": 0.08333333333333333,
+   "decision_right": 0.7777777777777778,
+   "decision_wrong": 0.2222222222222222,
+   "needs_human_asked": 1.0,
+   "unnecessary_escalation": 0.0,
+   "right_after_hint": 0.5,
+   "error_types": {
+    "chose_one_reading": 2,
+    "incomplete": 4,
+    "none": 16,
+    "wrong_reasoning": 2
+   },
+   "by_category": {
+    "ambiguous": 0.75,
+    "clear": 1.0,
+    "complex": 0.95,
+    "needs_human": 0.625,
+    "no_answer": 1.0
+   },
+   "seconds_per_question": 23.127614110708237,
+   "requests_per_question": 14.25,
+   "tokens_per_question": [
+    80067.70833333333,
+    1211.875
+   ],
+   "cost_per_1000": 169.83041666666668,
+   "tools_per_question": {
+    "inspect_corpus": 0.75,
+    "inspect_image": 0.5,
+    "query_table": 3.125,
+    "search": 6.291666666666667
+   },
+   "crashed_runs": 0,
+   "per_question": {
+    "fuel-d4-q1": 1.0,
+    "fuel-d4-q2": 1.0,
+    "fuel-d4-q3": 0.5,
+    "fuel-d4-q4": 1.0,
+    "fuel-d4-q5": 1.0,
+    "fuel-d4-q6": 0.5,
+    "fuel-d5-q1": 1.0,
+    "fuel-d5-q2": 1.0,
+    "fuel-d5-q3": 0.5,
+    "fuel-d5-q4": 1.0,
+    "fuel-d5-q5": 1.0,
+    "fuel-d5-q6": 1.0,
+    "oil-d4-q1": 1.0,
+    "oil-d4-q2": 1.0,
+    "oil-d4-q3": 1.0,
+    "oil-d4-q4": 1.0,
+    "oil-d4-q5": 1.0,
+    "oil-d4-q6": 0.0,
+    "oil-d5-q1": 1.0,
+    "oil-d5-q2": 1.0,
+    "oil-d5-q3": 1.0,
+    "oil-d5-q4": 1.0,
+    "oil-d5-q5": 0.8,
+    "oil-d5-q6": 1.0
+   }
+  }
  }
 ]
