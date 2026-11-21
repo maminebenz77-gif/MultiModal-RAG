@@ -1,0 +1,1239 @@
+{
+ "variant": "langgraph",
+ "field": "fuel",
+ "dossier": "dossier-5",
+ "repeat": 1,
+ "seconds": 132.8102788925171,
+ "requests": 51,
+ "input_tokens": 93122,
+ "output_tokens": 6078,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d5-q1",
+   "answer": "The total acidity reported for batch PA-118 is 0.009 mg KOH/g, as indicated in Table 5-1 of the PA-118_Batch_Qualification_Report.pdf, p.11.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q2",
+   "answer": "The JFTOT tube deposit rating for batch PA-118 is 3, as documented in the independent laboratory certificate (PA-118_Laboratory_Certificate_scan.docx).",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q3",
+   "answer": "The electrical conductivity of batch PA-118 is 640 pS/m, measured during release testing (PA-118_Batch_Qualification_Report.pdf, p.11). At delivery, the conductivity was recorded at 455 pS/m (PA-118_Qualification_Review.pptx, slide 4).",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q4",
+   "answer": "The existent gum value for batch PA-118 is not reported in any of the provided documents. The laboratory certificate table in PA-118_Laboratory_Certificate_scan.docx does not include a result for existent gum, and the accompanying image confirms its absence. No other referenced documents provide this value.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q5",
+   "answer": "The static dissipator additive in batch PA-118 is Conductex 9 at a concentration of 2.1 mg/L, as noted in PA-118_Supplier_Quality_Declaration.docx. However, according to the Varden Approved Fuel Additives Register (VAE_Approved_Fuel_Additives_Register.xlsx), Conductex 9 is classified as 'Withdrawn' with a note stating 'Withdrawn 2025-06-30: do not use in new batches.' Therefore, it is not acceptable for use in new batches under the Varden additive register.\n\n(Not fully confirmed against the documents: The answer correctly identifies the additive and its concentration but fails to address the acceptability under the Varden additive register by not explicitly stating the comparison of the concentration to any approved limits.)",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q6",
+   "answer": "Batch PA-118 does not meet the thermal stability requirement for the TF-90A ground run trial. The independent laboratory certificate (PA-118_Laboratory_Certificate_scan.docx) indicates a thermal stability (JFTOT 260 \u00b0C) with a tube deposit rating of 3. The engine manufacturer's approved fuel specification (VAE-FS-201-RevD_Approved_Fuel_Specification.pdf, p.4) requires a tube deposit rating of 'less than 3 (no peacock or abnormal colour deposits).' Since a rating of 3 does not satisfy this requirement, batch PA-118 is not compliant with the thermal stability specification. The filter pressure differential is 4 mmHg (PA-118_Laboratory_Certificate_scan.docx), which is within the maximum allowed value of 25 mmHg (VAE-FS-201-RevD_Approved_Fuel_Specification.pdf, p.4).",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3375
+   },
+   "at": 1795283332.307053
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q1",
+   "args": {
+    "query": "total acidity PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283335.378091
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q2",
+   "args": {
+    "query": "JFTOT tube deposit rating",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283339.696492
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283344.40886
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "doc_id": "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "PA-118"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": true,
+    "limit": 10
+   },
+   "result": {
+    "matched": 10,
+    "chars": 1310
+   },
+   "at": 1795283365.884098
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "conductivity PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283370.8656168
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "doc_id": "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+    "filters": [
+     {
+      "column": "Sample ID",
+      "op": "contains",
+      "value": "PA-118"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": true,
+    "limit": 5
+   },
+   "result": {
+    "matched": 10,
+    "chars": 780
+   },
+   "at": 1795283370.8668458
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283374.784755
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ],
+    "doc_ids_applied": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "at": 1795283375.057164
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "at": 1795283375.309867
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283377.730336
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ],
+    "doc_ids_applied": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "at": 1795283378.023579
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "at": 1795283378.31994
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "doc_id": "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+    "question": "What is the existent gum value reported for batch PA-118 in the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 126
+   },
+   "at": 1795283379.9849339
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive concentration",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ],
+    "doc_ids_applied": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "at": 1795283385.1622348
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive concentration",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283385.501992
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive approved",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283385.9455318
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive approved",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ],
+    "doc_ids_applied": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283386.266208
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ],
+    "doc_ids_applied": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "at": 1795283392.50469
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283392.7739992
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "Conductex 9",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283393.3568761
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "Conductex 9",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ],
+    "doc_ids_applied": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283393.663378
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive approved",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283394.105574
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive approved",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ],
+    "doc_ids_applied": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283394.434079
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "doc_id": "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+    "filters": [
+     {
+      "column": "Additive",
+      "op": "=",
+      "value": "Conductex 9"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 1,
+    "chars": 299
+   },
+   "at": 1795283394.893634
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive concentration",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ],
+    "doc_ids_applied": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "at": 1795283399.488652
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive concentration",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283399.787631
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive approved status Conductex 9",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283400.236237
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive approved status Conductex 9",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ],
+    "doc_ids_applied": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283400.526405
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "doc_id": "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+    "filters": [
+     {
+      "column": "Additive",
+      "op": "=",
+      "value": "Conductex 9"
+     },
+     {
+      "column": "Type",
+      "op": "=",
+      "value": "Static dissipator"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": true,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 181
+   },
+   "at": 1795283400.5271628
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ],
+    "doc_ids_applied": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "at": 1795283412.154277
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283412.441895
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "Additives section, static dissipator",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283412.7889001
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "Additives section, static dissipator",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1795283413.1179771
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "doc_id": "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+    "filters": [
+     {
+      "column": "Additive",
+      "op": "=",
+      "value": "<name of static dissipator additive from supplier declaration>"
+     }
+    ],
+    "sort_by": "Date",
+    "descending": true,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 175
+   },
+   "at": 1795283413.118287
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ],
+    "doc_ids_applied": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "at": 1795283417.457281
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283418.201198
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "Conductex 9",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283418.576618
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "Conductex 9",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ],
+    "doc_ids_applied": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283418.9479182
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "doc_id": "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+    "filters": [
+     {
+      "column": "Additive",
+      "op": "=",
+      "value": "Conductex 9"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 1,
+    "chars": 299
+   },
+   "at": 1795283418.948297
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283423.1436732
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283423.4682932
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "additive status Conductex 9",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283425.794451
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "additive status Conductex 9",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ],
+    "doc_ids_applied": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1795283426.088127
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "doc_id": "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+    "filters": [
+     {
+      "column": "Additive",
+      "op": "=",
+      "value": "Conductex 9"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 1,
+    "chars": 299
+   },
+   "at": 1795283426.0885088
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283432.7225118
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1795283433.081033
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "JFTOT",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283433.772583
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "JFTOT",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "at": 1795283434.068918
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability limit",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283434.337207
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1795283434.578014
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability OR JFTOT OR ASTM D3241",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283440.179977
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability OR JFTOT OR ASTM D3241",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "df5e92e78171344272b5348d05c39efdef5b3afe97d5f18ff484d63bf4b95b83"
+    ]
+   },
+   "at": 1795283440.612389
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability limit OR JFTOT limit OR ASTM D3241",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1795283441.007385
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "thermal stability limit OR JFTOT limit OR ASTM D3241",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "ed4bdba4b1f5eef97709e13d387bbef6ebf4e3776db5bfb39e1ea7242a698790"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1795283441.307702
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "doc_id": "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+    "question": "What is the reported JFTOT (ASTM D3241) tube deposit rating and filter pressure differential for batch PA-118?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 216
+   },
+   "at": 1795283443.900834
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "fuel-d5-q5",
+   "note": {
+    "what_i_searched": "I searched for information regarding the static dissipator additive in batch PA-118, specifically focusing on its concentration and approval status under the Varden additive register. I queried terms like 'static dissipator additive concentration', 'Conductex 9', and 'static dissipator additive approved'.",
+    "what_i_found": "The static dissipator additive used in batch PA-118 is Conductex 9 at a concentration of 2.1 mg/L, as stated in the PA-118_Supplier_Quality_Declaration.docx. The Varden additive register indicates that Conductex 9 is listed as 'Withdrawn' with a note stating 'Withdrawn 2025-06-30: do not use in new batches.'",
+    "why_not_enough": "While I found that Conductex 9 is withdrawn and not approved for new batches, the documents do not clarify if there are any specific acceptable limits or conditions under which it could still be considered acceptable. Additionally, the comparison of its concentration against any acceptable limit from the Varden additive register is not explicitly stated.",
+    "question_for_human": "Can you clarify if there are any specific conditions or exceptions under which the use of Conductex 9 in batch PA-118 might still be acceptable despite its withdrawn status?"
+   },
+   "action": "reformulate",
+   "reply_text": "The additive is in the supplier declaration; check its status in the register.",
+   "at": 1795283409.822113
+  },
+  {
+   "question_id": "fuel-d5-q6",
+   "note": {
+    "what_i_searched": "Nothing yet: I first checked whether the documents alone can answer this question.",
+    "what_i_found": "Not searched yet -- the answer would change with a fact only you know.",
+    "why_not_enough": "specific criteria or requirements for the trial next month",
+    "question_for_human": "What are the specific criteria or requirements for the trial next month?"
+   },
+   "action": "reformulate",
+   "reply_text": "The trial is a TF-90A ground run and we only care about thermal stability.",
+   "at": 1795283429.946624
+  }
+ ],
+ "hint_reached_model": {
+  "fuel-d5-q5": true,
+  "fuel-d5-q6": true
+ },
+ "tokens_by_model": {
+  "gpt-4o-mini-2024-07-18": [
+   26342,
+   1538
+  ],
+  "gpt-4.1-2025-04-14": [
+   49635,
+   4471
+  ],
+  "openai/gpt-4o-mini": [
+   17145,
+   69
+  ]
+ },
+ "trace_id": "43a759f0cf10fd4fb9c5943e2e713e07",
+ "question_spans": {
+  "fuel-d5-q1": "ddeb676d9a0275fc",
+  "fuel-d5-q2": "266bc82317246509",
+  "fuel-d5-q3": "782d34c7b9705143",
+  "fuel-d5-q4": "8765149c238a55f8",
+  "fuel-d5-q5": "96581e3df0b1856f",
+  "fuel-d5-q6": "bffd934c142379c4"
+ }
+}

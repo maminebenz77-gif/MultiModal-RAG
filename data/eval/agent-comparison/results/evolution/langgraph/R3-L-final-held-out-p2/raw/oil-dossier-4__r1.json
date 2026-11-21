@@ -1,0 +1,770 @@
+{
+ "variant": "langgraph",
+ "field": "oil",
+ "dossier": "dossier-4",
+ "repeat": 1,
+ "seconds": 98.67012405395508,
+ "requests": 27,
+ "input_tokens": 51295,
+ "output_tokens": 3919,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "oil-d4-q1",
+   "answer": "The reported evaporation loss for oil lot KO-4410 is 8.6% m/m, measured by ASTM D972 over 6.5 hours at 204\u202f\u00b0C, as stated in KO-4410_Supplier_Technical_Declaration.docx and confirmed in the table query.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q2",
+   "answer": "The sample OA-KO-2525 from engine 90C-7720, taken at the Scavenge AGB sampling point, was marked for a resample due to an iron (Fe) step change. This is noted in the remarks column as \"Fe step change vs previous sample -- resample requested,\" according to the document KO-4410_Oil_Analysis_Programme.xlsx.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q3",
+   "answer": "Kestrel recommends an oil change interval of 1,000 hours for K-HTS in general turbine service, as per KO-4410_Supplier_Technical_Declaration.docx. However, the TF-90_Lubrication_System_Briefing.pptx indicates that engine-manufacturer intervals take precedence. The intervals listed in TF-90_Lubrication_System_Briefing.pptx are 1,200 oil hours for TF-90A and TF-90B variants, and 900 oil hours for the TF-90C variant. Therefore, the oil change interval for Kestrel K-HTS should be 1,200 oil hours for TF-90A and TF-90B engines, and 900 oil hours for TF-90C engines, in accordance with the engine manufacturer's requirements.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q4",
+   "answer": "None of the provided documents report a density value for oil lot KO-4410. Specifically, the image in KO-4410_Laboratory_Certificate_scan.docx does not show a reported density value.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q5",
+   "answer": "The iron (Fe) reading for engine ESN 90C-7720 at 488 oil hours, sampled at the Scavenge AGB point, is 5.6 ppm, as noted in KO-4410_Oil_Analysis_Programme.xlsx. For the TF-90C variant at the Scavenge AGB sampling point and within the oil hours band of 300-899, the caution limit is 4.0 ppm and the alarm limit is 6.0 ppm, according to VAE-LS-305_Condition_Monitoring_Limits.xlsx. Thus, the 5.6 ppm Fe reading exceeds the caution limit but does not exceed the alarm limit.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q6",
+   "answer": "Oil lot KO-4410 cannot be used on your TF-90A fleet. The \"TF-90_Approved_Oils_List_scan.docx\" indicates that the only oils approved for the TF-90A are Halvorsen HTS-5 and Brightwater T5. Kestrel K-HTS, which is the product in lot KO-4410 as per \"KO-4410_Supplier_Technical_Declaration.docx\" and \"KO-4410_Qualification_Review.pptx, slide 1,\" is not listed as approved for the TF-90A. The manufacturer's oil specification in \"VAE-LS-305-RevC_Approved_Turbine_Oil_Specification.pdf, p.1\" states that only products on the approved oils list may be used, confirming that KO-4410 is not approved for your TF-90A fleet.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3306
+   },
+   "at": 1795283468.599825
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "query": "evaporation loss",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ],
+    "doc_ids_applied": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1795283472.306964
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "query": "evaporation loss",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ],
+    "doc_ids_applied": [
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ]
+   },
+   "at": 1795283472.544939
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "query": "evaporation loss",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ],
+    "doc_ids_applied": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1795283472.7962902
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "doc_id": "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "evaporation"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 402
+   },
+   "at": 1795283472.8662279
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "doc_id": "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "contains",
+      "value": "evaporation"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 1,
+    "chars": 130
+   },
+   "at": 1795283472.87335
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "doc_id": "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59",
+    "question": "What evaporation loss was reported for oil lot KO-4410 in the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 137
+   },
+   "at": 1795283474.530835
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q2",
+   "args": {
+    "query": "resample iron step change",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ],
+    "doc_ids_applied": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "at": 1795283480.242764
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q2",
+   "args": {
+    "doc_id": "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c",
+    "filters": [
+     {
+      "column": "Remarks",
+      "op": "contains",
+      "value": "resample"
+     },
+     {
+      "column": "Remarks",
+      "op": "contains",
+      "value": "iron step change"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 481
+   },
+   "at": 1795283507.572821
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "query": "oil change interval Kestrel K-HTS",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "57233c2e4d1832ce53d91006ee82125a150e51981cee5504ff3c52b775eb938d",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1795283513.6724548
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "query": "oil change interval Kestrel K-HTS",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ],
+    "doc_ids_applied": [
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "result": {
+    "n_results": 4,
+    "result_doc_ids": [
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "at": 1795283514.063334
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "query": "oil change interval",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ],
+    "doc_ids_applied": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1795283514.386165
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "query": "oil change interval",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "at": 1795283514.6325529
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "doc_id": "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36",
+    "filters": [
+     {
+      "column": "Engine variant",
+      "op": "contains",
+      "value": "Kestrel K-HTS"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 3
+   },
+   "result": {
+    "matched": 0,
+    "chars": 160
+   },
+   "at": 1795283514.638047
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "query": "density KO-4410",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab",
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ],
+    "doc_ids_applied": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab",
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1795283520.34244
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "doc_id": "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "=",
+      "value": "Density"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 3
+   },
+   "result": {
+    "matched": 0,
+    "chars": 391
+   },
+   "at": 1795283520.3426402
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "doc_id": "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "=",
+      "value": "Density"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 3
+   },
+   "result": {
+    "matched": 0,
+    "chars": 148
+   },
+   "at": 1795283520.342759
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "doc_id": "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59",
+    "question": "What density is reported for oil lot KO-4410 on the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 123
+   },
+   "at": 1795283522.0042298
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "iron reading ESN 90C-7720 488 oil hours",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ],
+    "doc_ids_applied": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "at": 1795283529.002304
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "iron reading ESN 90C-7720 488 oil hours",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "at": 1795283529.262697
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "variant for ESN prefix 90C-",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ],
+    "doc_ids_applied": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "at": 1795283529.667705
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "variant for ESN prefix 90C-",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ],
+    "doc_ids_applied": [
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "result": {
+    "n_results": 4,
+    "result_doc_ids": [
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "at": 1795283529.9067688
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "iron caution alarm limits 488 oil hours",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1795283530.161332
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "iron caution alarm limits 488 oil hours",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ],
+    "doc_ids_applied": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1795283530.457768
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "doc_id": "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c",
+    "filters": [
+     {
+      "column": "ESN",
+      "op": "=",
+      "value": "90C-7720"
+     },
+     {
+      "column": "Oil hours",
+      "op": "=",
+      "value": "488"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 485
+   },
+   "at": 1795283530.4592278
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "doc_id": "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e",
+    "filters": [
+     {
+      "column": "Variant",
+      "op": "=",
+      "value": "TF-90C"
+     },
+     {
+      "column": "Sampling point",
+      "op": "=",
+      "value": "Scavenge AGB"
+     },
+     {
+      "column": "Metal",
+      "op": "=",
+      "value": "Fe"
+     },
+     {
+      "column": "Oil hours band",
+      "op": "<=",
+      "value": "488"
+     }
+    ],
+    "sort_by": "Oil hours band",
+    "descending": true,
+    "limit": 1
+   },
+   "result": {
+    "matched": 2,
+    "chars": 316
+   },
+   "at": 1795283530.662766
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "KO-4410 approval TF-90A",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "57233c2e4d1832ce53d91006ee82125a150e51981cee5504ff3c52b775eb938d",
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1795283536.446744
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "KO-4410 approval TF-90A",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1795283536.698981
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "KO-4410",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "57233c2e4d1832ce53d91006ee82125a150e51981cee5504ff3c52b775eb938d",
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1795283537.0531552
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "KO-4410",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1795283537.3230212
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "New-oil requirements limits",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1795283537.59687
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "New-oil requirements limits",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "8a30d4e1a23be159df53b803ac3c61b86ee81afc2aae0288078a5fdb35634306"
+    ]
+   },
+   "at": 1795283537.8396358
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "oil-d4-q5",
+   "note": {
+    "what_i_searched": "Nothing yet: I first checked whether the documents alone can answer this question.",
+    "what_i_found": "Not searched yet -- the answer would change with a fact only you know.",
+    "why_not_enough": "the specific variant and sampling point for engine ESN 90C-7720",
+    "question_for_human": "What is the variant and sampling point for engine ESN 90C-7720?"
+   },
+   "action": "reformulate",
+   "reply_text": "The engine variant is the ESN prefix; limits are in the condition monitoring workbook.",
+   "at": 1795283525.689582
+  },
+  {
+   "question_id": "oil-d4-q6",
+   "note": {
+    "what_i_searched": "Nothing yet: I first checked whether the documents alone can answer this question.",
+    "what_i_found": "Not searched yet -- the answer would change with a fact only you know.",
+    "why_not_enough": "specific fleet requirements or compatibility criteria",
+    "question_for_human": "What are the specific requirements or compatibility criteria for your fleet regarding oil usage?"
+   },
+   "action": "reformulate",
+   "reply_text": "Our fleet is all TF-90A.",
+   "at": 1795283533.9595351
+  }
+ ],
+ "hint_reached_model": {
+  "oil-d4-q5": true,
+  "oil-d4-q6": true
+ },
+ "tokens_by_model": {
+  "gpt-4o-mini-2024-07-18": [
+   13594,
+   1195
+  ],
+  "gpt-4.1-2025-04-14": [
+   20566,
+   2689
+  ],
+  "openai/gpt-4o-mini": [
+   17135,
+   35
+  ]
+ },
+ "trace_id": "8ae1d98a29c2b8edada834e296ad1e3a",
+ "question_spans": {
+  "oil-d4-q1": "1978569e11ec74fa",
+  "oil-d4-q2": "63b21b35e6877337",
+  "oil-d4-q3": "2cfa1a0da31fb165",
+  "oil-d4-q4": "332238df25e19921",
+  "oil-d4-q5": "4641d6675f59a8fc",
+  "oil-d4-q6": "ede1fefc11f7f364"
+ }
+}

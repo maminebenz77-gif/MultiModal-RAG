@@ -1,0 +1,772 @@
+{
+ "variant": "langgraph",
+ "field": "oil",
+ "dossier": "dossier-5",
+ "repeat": 1,
+ "seconds": 66.39355993270874,
+ "requests": 30,
+ "input_tokens": 61559,
+ "output_tokens": 4196,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "oil-d5-q1",
+   "answer": "The Cleveland open cup flash point reported for oil lot AF-0619 is 261\u202f\u00b0C, as stated in AF-0619_Lot_Qualification_Report.pdf, page 9.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d5-q2",
+   "answer": "The FKM elastomer swell measured for oil lot AF-0619 was 27.0%, as reported in both AF-0619_Qualification_Review.pptx (slide 4) and confirmed by the table query.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d5-q3",
+   "answer": "Oil lot AF-0619 does not pass the elastomer compatibility requirement. According to the test results in [AF-0619_Qualification_Review.pptx, slide 4], the FKM swell is 27.0%. The current specification, VAE-LS-305 Rev C ([VAE-LS-305-RevC_Approved_Turbine_Oil_Specification.pdf, p.4]), requires the FKM swell to be within 5 to 25%. Therefore, the measured value of 27.0% exceeds the maximum allowed by the specification.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d5-q4",
+   "answer": "None of the provided documents\u2014including AF-0619_Lot_Qualification_Report.pdf, AF-0619_Supplier_Technical_Declaration.docx, and the image in AF-0619_Laboratory_Certificate_scan.docx\u2014state a price per litre or unit price quoted by Arden for oil lot AF-0619.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d5-q5",
+   "answer": "Oil lot AF-0619 (Arden AeroLube 5) cannot be used in service on TF-90 engines today.\n\nAccording to the \"TF-90 approved oils list\" (reference_kb | TF-90_Approved_Oils_List_scan.docx), Arden AeroLube 5 is listed as \"Under evaluation\" for all TF-90 engine variants (TF-90A, TF-90B, TF-90C), and a note explicitly states: \"Arden AeroLube 5: Not for service use.\" This list is scanned from the controlled copy and is referenced as the current approval status under \"VAE-LS-305 Rev C\" (reference_kb | VAE-LS-305-RevC_Approved_Turbine_Oil_Specification.pdf, p.1).\n\nTherefore, regardless of the technical test results or supplier declarations, Arden AeroLube 5 (lot AF-0619) is not approved for service use in TF-90 engines as of the current documentation.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d5-q6",
+   "answer": "Oil lot AF-0619 passed the foaming tendency test. According to the supplier's technical declaration ([task_docs | AF-0619_Supplier_Technical_Declaration.docx]), the result for \"Foaming tendency, sequence I\" (ASTM D892) was 20 mL. The engine manufacturer's specification ([reference_kb | VAE-LS-305-RevC_Approved_Turbine_Oil_Specification.pdf, p.4]) sets the maximum allowable value at 25 mL. Therefore, the result is within the specified limit.",
+   "status": "answered",
+   "reasoning_summary": "",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": null,
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3437
+   },
+   "at": 1795283565.658465
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q1",
+   "args": {
+    "query": "Cleveland open cup flash point",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ],
+    "doc_ids_applied": [
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "at": 1795283569.327223
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d5-q1",
+   "args": {
+    "doc_id": "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "flash point"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 164
+   },
+   "at": 1795283569.331651
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d5-q1",
+   "args": {
+    "doc_id": "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+    "question": "What is the Cleveland open cup flash point reported for oil lot AF-0619 on the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 133
+   },
+   "at": 1795283571.0954938
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q2",
+   "args": {
+    "query": "FKM swell",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "at": 1795283576.332976
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d5-q2",
+   "args": {
+    "doc_id": "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "FKM"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 0,
+    "chars": 124
+   },
+   "at": 1795283576.386848
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d5-q2",
+   "args": {
+    "doc_id": "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "FKM"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 1,
+    "chars": 105
+   },
+   "at": 1795283576.387476
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q3",
+   "args": {
+    "query": "elastomer compatibility requirement",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "at": 1795283581.059096
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q3",
+   "args": {
+    "query": "elastomer compatibility requirement",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1795283581.31542
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q3",
+   "args": {
+    "query": "FKM elastomer swell",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "at": 1795283581.547744
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q3",
+   "args": {
+    "query": "FKM elastomer swell",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "8a30d4e1a23be159df53b803ac3c61b86ee81afc2aae0288078a5fdb35634306"
+    ]
+   },
+   "at": 1795283581.796741
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q4",
+   "args": {
+    "query": "price per litre",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3"
+    ]
+   },
+   "at": 1795283588.284353
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q4",
+   "args": {
+    "query": "cost",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3"
+    ]
+   },
+   "at": 1795283588.4987268
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q4",
+   "args": {
+    "query": "unit price",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3"
+    ]
+   },
+   "at": 1795283588.735728
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q4",
+   "args": {
+    "query": "price per litre",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3"
+    ]
+   },
+   "at": 1795283592.506304
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q4",
+   "args": {
+    "query": "unit price",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3"
+    ]
+   },
+   "at": 1795283592.76065
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q4",
+   "args": {
+    "query": "cost",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3"
+    ]
+   },
+   "at": 1795283593.021858
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d5-q4",
+   "args": {
+    "doc_id": "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+    "question": "What price per litre or unit price did Arden quote for oil lot AF-0619, as shown or stamped anywhere on the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 148
+   },
+   "at": 1795283594.599442
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q5",
+   "args": {
+    "query": "approval or acceptance of oil lot AF-0619 for use on TF-90 engines",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "at": 1795283599.692259
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q5",
+   "args": {
+    "query": "approval or acceptance of oil lot AF-0619 for use on TF-90 engines",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1795283599.923618
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q5",
+   "args": {
+    "query": "AF-0619 or Arden AeroLube 5 listed as approved oil",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "at": 1795283600.241825
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q5",
+   "args": {
+    "query": "AF-0619 or Arden AeroLube 5 listed as approved oil",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ],
+    "doc_ids_applied": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1795283600.5357718
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q5",
+   "args": {
+    "query": "elastomer compatibility requirement or FKM swell limit",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca",
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3",
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "at": 1795283600.815765
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q5",
+   "args": {
+    "query": "elastomer compatibility requirement or FKM swell limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1795283601.196115
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q6",
+   "args": {
+    "query": "foaming test result",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3"
+    ],
+    "doc_ids_applied": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "83bd9cdf38718b54dcdc6e41b25d6680ea82a673831a122fb00604b7611e54e3"
+    ]
+   },
+   "at": 1795283607.9234052
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q6",
+   "args": {
+    "query": "foaming test result",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "8a30d4e1a23be159df53b803ac3c61b86ee81afc2aae0288078a5fdb35634306"
+    ]
+   },
+   "at": 1795283608.1586711
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q6",
+   "args": {
+    "query": "foaming",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ],
+    "doc_ids_applied": [
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "cbba82c6d40ffba99f2269d060382d4752f0d53092ced277a3df05b4f35d7b44"
+    ]
+   },
+   "at": 1795283608.3774989
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q6",
+   "args": {
+    "query": "foaming",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "8a30d4e1a23be159df53b803ac3c61b86ee81afc2aae0288078a5fdb35634306"
+    ]
+   },
+   "at": 1795283608.639287
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q6",
+   "args": {
+    "query": "foaming",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca"
+    ],
+    "doc_ids_applied": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7888c76aaea386667c9cbf4fb956579c8faff05066df706ca17bb6e31c1dd9ca"
+    ]
+   },
+   "at": 1795283608.8883588
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d5-q6",
+   "args": {
+    "query": "foaming",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "8a30d4e1a23be159df53b803ac3c61b86ee81afc2aae0288078a5fdb35634306"
+    ]
+   },
+   "at": 1795283609.122259
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d5-q6",
+   "args": {
+    "doc_id": "261d7f077b44b05bdcf565a9e64d3b7e35434b3846aa6add6ad0b9fad4f517db",
+    "question": "What is the foaming test result for oil lot AF-0619 on the scanned laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 122
+   },
+   "at": 1795283610.665958
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "oil-d5-q4",
+   "note": {
+    "what_i_searched": "Nothing yet: I first checked whether the documents alone can answer this question.",
+    "what_i_found": "Not searched yet -- the answer would change with a fact only you know.",
+    "why_not_enough": "the specific supplier or context for 'Arden'",
+    "question_for_human": "Which specific supplier or context are you referring to when you mention 'Arden'?"
+   },
+   "action": "reformulate",
+   "reply_text": "If it's not in the documents, say so.",
+   "at": 1795283585.909326
+  },
+  {
+   "question_id": "oil-d5-q6",
+   "note": {
+    "what_i_searched": "Nothing yet: I first checked whether the documents alone can answer this question.",
+    "what_i_found": "Not searched yet -- the answer would change with a fact only you know.",
+    "why_not_enough": "specific test the customer complained about",
+    "question_for_human": "What specific test are you referring to regarding oil lot AF-0619?"
+   },
+   "action": "reformulate",
+   "reply_text": "The complaint was about foaming.",
+   "at": 1795283606.064451
+  }
+ ],
+ "hint_reached_model": {
+  "oil-d5-q4": true,
+  "oil-d5-q6": true
+ },
+ "tokens_by_model": {
+  "gpt-4o-mini-2024-07-18": [
+   12805,
+   959
+  ],
+  "gpt-4.1-2025-04-14": [
+   23033,
+   3177
+  ],
+  "openai/gpt-4o-mini": [
+   25721,
+   60
+  ]
+ },
+ "trace_id": "b64ea2181d708806fb6b23d03d8fd69a",
+ "question_spans": {
+  "oil-d5-q1": "31cb0f44bce2b996",
+  "oil-d5-q2": "9072956b1e97a800",
+  "oil-d5-q3": "f00a1b9009a823bb",
+  "oil-d5-q4": "5659d1b332d9b104",
+  "oil-d5-q5": "21c78c339e758d97",
+  "oil-d5-q6": "d456f595d6c64553"
+ }
+}
