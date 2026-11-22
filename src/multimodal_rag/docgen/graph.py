@@ -250,7 +250,10 @@ def build_graph(
                     # table query and its outcome go there too -- otherwise a query
                     # that matched nothing is repeated blind on the next attempt.
                     filt = " and ".join(f"{f['column']} {f['op']} {f['value']}" for f in t.filters)
-                    tool_notes.append(f"table query [{filt}] -> {text.splitlines()[0]}")
+                    # Everything before the rows: the count plus any note (no such
+                    # sort column, rows not read), which is what a retry should act on.
+                    status = " ".join(text.split("\n\n", 1)[0].split())
+                    tool_notes.append(f"table query [{filt}] -> {status}")
         if e.image_tool:
             for doc_id, image_question in plan.images[:2]:
                 if doc_id in role_of:

@@ -73,8 +73,8 @@ def test_query_table_ignores_a_sort_column_that_does_not_exist_and_says_so() -> 
 
     text = tools.query_table("doc-report", [Filter("Tank", "=", "T-4")], "Date", True, 10, [TASK])
 
+    assert text.startswith("2 of 3 rows matched.")  # graph.py reads the count first
     assert "There is no column 'Date', so the rows are not sorted" in text
-    assert "2 of 3 rows matched" in text
     assert "| S2 | T-4 | 44 |" in text
 
 

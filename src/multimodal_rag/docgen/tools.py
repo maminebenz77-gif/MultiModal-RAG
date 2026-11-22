@@ -311,11 +311,12 @@ class DocgenTools:
             found, matched = table_query.query(
                 table, filters, sort_by, descending, max(1, min(limit, 50))
             )
+            # The count stays the first line: graph.py checks it ("0 of ...").
             text = (
-                sort_note
-                + f"{matched} of {len(table.rows)} rows matched"
+                f"{matched} of {len(table.rows)} rows matched"
                 + (f"; showing {len(found)}" if matched > len(found) else "")
                 + ".\n"
+                + sort_note
                 + (table_query.partial_note(matched, len(found)) if matched > len(found) else "")
                 + "\n"
                 + (
