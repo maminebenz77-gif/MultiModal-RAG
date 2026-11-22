@@ -158,6 +158,20 @@ def _describe(name: str, state: Any, update: Any) -> tuple[Any, Level | None, st
         if not update:
             return None, None, "nothing to check: the attempt failed"
         if after is None:
+            # answer_after_hint also finishes the question on a rejection, keeping
+            # the draft with a warning: only the recorded answer tells the two apart.
+            recorded = (update.get("answers") or {}).get(qid) or {}
+            if recorded.get("accepted_by") == "unverified":
+                attempts = recorded.get("attempts") or []
+                reason = attempts[-1].get("reason", "") if attempts else ""
+                out = {
+                    "verdict": "rejected, answer kept with a warning",
+                    "reason": reason,
+                    "rejections so far": len(attempts),
+                    "answer": recorded.get("text"),
+                }
+                status = f"rejected ({len(attempts)}): answer kept with a warning: "
+                return out, "WARNING", status + _clip(reason, 90)
             return {"verdict": "accepted", "answer": before.get("answer")}, None, "accepted"
         if after.get("valid") is False:
             attempts = after.get("attempts") or []

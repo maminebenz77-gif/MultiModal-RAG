@@ -139,3 +139,28 @@ def test_named_model_calls_replace_the_generic_generation_name(client: FakeClien
     ):
         pass
     assert client.spans[-1].name == "model · check answer"
+
+
+def test_a_draft_kept_after_its_last_rejection_is_a_warning_not_accepted(
+    client: FakeClient,
+) -> None:
+    """answer_after_hint finishes the question on a rejection; the step used
+    to say "accepted" because the question was done."""
+    attempts = [{"query": "q", "chunks": [], "answer": "x", "reason": "Earlier failure missed."}]
+
+    def validate(state: Any) -> dict[str, Any]:
+        kept = {
+            "text": "It passed.\n\nNot fully confirmed",
+            "attempts": attempts,
+            "accepted_by": "unverified",
+        }
+        return {"answers": {"q1": kept}, "questions": state["questions"], "current": None}
+
+    node_tracing.traced_node("validate_answer", validate)(_state(_current()))
+
+    step = _span(client, "validate")
+    assert step.updates["level"] == "WARNING"
+    assert step.updates["status_message"] == (
+        "rejected (1): answer kept with a warning: Earlier failure missed."
+    )
+    assert _span(client, "question q1").updates["output"]["outcome"] == "answered (unverified)"

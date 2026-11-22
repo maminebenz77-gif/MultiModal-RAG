@@ -289,6 +289,18 @@ class DocgenTools:
                 self._tables[doc_id] = tables
         wanted = [f.column for f in filters] + ([sort_by] if sort_by else [])
         table = table_query.pick_table(tables, wanted)
+        sort_note = ""
+        if table is None and sort_by:
+            # A sort column that doesn't exist used to refuse the whole query, and an
+            # agent read that refusal as "the value is not in the table" (round 3,
+            # fuel-d5-q5). Sorting is optional; the filters are what must match.
+            table = table_query.pick_table(tables, [f.column for f in filters])
+            if table is not None:
+                sort_note = (
+                    f"There is no column {sort_by!r}, so the rows are not sorted. "
+                    "Columns are: " + ", ".join(table.header) + ".\n"
+                )
+                sort_by = None
         if table is None:
             text = (
                 "No table in this document has the columns " + ", ".join(wanted) + ". "
@@ -300,9 +312,12 @@ class DocgenTools:
                 table, filters, sort_by, descending, max(1, min(limit, 50))
             )
             text = (
-                f"{matched} of {len(table.rows)} rows matched"
+                sort_note
+                + f"{matched} of {len(table.rows)} rows matched"
                 + (f"; showing {len(found)}" if matched > len(found) else "")
-                + ".\n\n"
+                + ".\n"
+                + (table_query.partial_note(matched, len(found)) if matched > len(found) else "")
+                + "\n"
                 + (
                     table_query.to_markdown(table.header, found)
                     if found

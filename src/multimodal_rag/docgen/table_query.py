@@ -131,6 +131,17 @@ def to_markdown(header: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
+def partial_note(matched: int, shown: int) -> str:
+    """Said when the limit cut the result. In round 3 an agent paged the newest
+    5-20 of 650 rows and never saw the one failing sample, then answered as if
+    it had checked them all (fuel-d4-q6)."""
+    return (
+        f"The other {matched - shown} matched rows were not read. To check whether any "
+        "row has a given value, add a filter on that column (a number compared with "
+        "a limit, or a text that contains a word) instead of reading more rows.\n"
+    )
+
+
 def explain_no_match(table: Table, filters: list[Filter]) -> str:
     """What to tell the caller when nothing matched, so a retry can correct
     the query instead of repeating it: each filter's own match count, whether
