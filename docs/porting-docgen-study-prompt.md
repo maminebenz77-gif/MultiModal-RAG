@@ -216,6 +216,108 @@ Copy the reference `results/evolution/log.json` as history. New runs must be cle
   - Never run the test suite or a second ingestion at the same time, because the store can time out.
 - How to read the report and compare against an earlier run (`--against`).
 
+### 10. One document with the whole study
+
+Create **`docs/docgen-agent-study.md`** in the work repo. It must hold the complete study in one place, so that someone who never saw the reference repo can understand it, quote it and defend the design choice. Write it in plain English, with tables, and with one diagram per design drawn from the real wiring.
+
+Build it from these reference sources:
+- `docs/agent-comparison-round2.md`
+- `docs/technical-decisions.md` §23
+- `data/eval/agent-comparison/README.md`
+- `results/evolution/log.json`. Every step, with its switches, models, note and kept-or-dropped decision.
+- The commit messages of the 28 study commits.
+- The per-run folders under `results/`.
+
+Use the facts below for whatever the reference docs don't cover, mainly round 3 and the failure analysis.
+
+**Sections, in this order:**
+
+1. **The problem.** Answering a list of questions about a supplier dossier (a PDF report, a DOCX declaration, a PPTX deck, a scanned certificate, a 2,700 to 4,000-row XLSX log) against a reference specification. Explain why a plain RAG isn't enough: some values exist in one place only, and some questions need a fact only the person asking knows.
+2. **The three designs:** what each one is, and who decides the steps.
+3. **The tools:** `inspect_corpus`, scoped search, `query_table`, `inspect_image`, `ask_human`.
+4. **The dataset:**
+   - Synthetic and fictional fuel and oil, in 12 folders: 2 reference sets and 10 dossiers.
+   - 60 questions, 6 per dossier: 2 clear, plus one each of ambiguous, no answer, complex and needs-a-human.
+   - Tuning set: dossiers 1 to 3 (36 questions). Unseen set: dossiers 4 and 5 (24 questions).
+   - The simulated person, and the answerability audit.
+5. **Scoring:**
+   - A judge model compares each answer with the expert answer, from 0 to 1.
+   - Code checks key-fact recall.
+   - An error labeller decides confidently wrong and right decision.
+   - Counters track asking the person, needless asks, time and cost.
+   - The cost method: tokens times list price, judge excluded.
+6. **The fair-test rules:**
+   - Tune, then test on unseen dossiers.
+   - One switch at a time, kept or dropped with the reason.
+   - No domain hints in prompts.
+   - Noise is about ±5 points.
+   - One pass per run to save cost.
+7. **Round 1, out of the box.** gpt-4o-mini, 3 repeats, unseen dossiers.
+
+   | Design | Correct | Confidently wrong | List price per 1,000 questions |
+   |---|---|---|---|
+   | LangGraph | 52% | 11% | $1.07 |
+   | Pydantic AI | 66% | 29% | $2.66 |
+   | Hybrid | 66% | 22% | $2.89 |
+
+8. **Round 2, one switch at a time.**
+   - Every step for each design (A1–A11, B1–B4, C1–C4), with its score and the reason it was kept or dropped. Take these from `agent-comparison-round2.md` and `log.json`.
+   - The unseen-dossier results:
+
+   | Design | Correct | Confidently wrong | List price per 1,000 questions |
+   |---|---|---|---|
+   | LangGraph | 66% | 14% | $1.40 |
+   | Pydantic AI | 71% | 12.5% | $9.57 |
+   | Hybrid | 66% | 11% | $5.41 |
+
+9. **Round 3, a stronger model where it counts.**
+   - **Each round-2 design moved to gpt-4.1 everywhere**, unseen dossiers:
+
+     | Design | Correct | List price per 1,000 questions |
+     |---|---|---|
+     | LangGraph | 87.1% | $16.5 |
+     | Pydantic AI | 86.7% | $112.5 |
+     | Hybrid | 90.8% | $137.5 |
+
+   - **LangGraph model mixes on the tuning set**, one pass each:
+
+     | Run | Setup | Correct | List price per 1,000 questions |
+     |---|---|---|---|
+     | L0 | gpt-4o-mini everywhere | 55% | $2.6 |
+     | L1 | gpt-4.1 everywhere | 74% | $27.3 |
+     | L2 | gpt-4.1 to write and check | 68% | $12.6 |
+     | L3 | gpt-4.1 to plan and write | 76% (confidently wrong 3%) | $22.2 |
+     | L4 | L3 + `hint_to_validator` + `focused_escalation` | 81% | $22.3 |
+     | L5 | L4 + `answer_after_hint` | 79% | $21.0 |
+     | L6 | L5 + keep the doubt note through harmonize | 84% (confidently wrong 5 of 36) | $19.2 |
+
+   - Explain the three round-3c fixes, and the code fix that keeps the doubt note.
+
+10. **Final results on the unseen dossiers:**
+
+    | Design | Correct | Confidently wrong | Asked when needed | Asked needlessly | Seconds per question | List price per 1,000 questions | Survives a restart while paused |
+    |---|---|---|---|---|---|---|---|
+    | LangGraph, final setup, 3 passes | 88.9% (89.2, 88.8, 88.8) | 4 of 72, 3 of them with the warning | 100% | 6 of 36 | about 19 | about $18.8 | Yes |
+    | Pydantic AI, 1 pass | 88.8% | 2 of 24 | 100% | 0 of 12 | 23 | $169.8 | No |
+    | Hybrid, 1 pass | 86.7% | 0 of 24 | 100% | 1 of 12 | 26 | $157.6 | Yes |
+
+    The real bill was about 60% of list price ($5.30 against $8.34 for the three final runs), because of the cached-input discount.
+11. **Failure analysis: LangGraph's 4 confidently wrong answers come from 3 causes.**
+    - **ME-5521 sampling log, 2 passes.** The agent read only the 20 newest of tank T-4's 650 rows, sorted by date, instead of filtering on the value. The failing sample, ranked 164th from the newest, was never seen. The cheap checker rejected the draft for an unrelated reason, and the draft was kept with a warning that pointed at the wrong thing.
+    - **Conductex 9 additive, 1 pass.** A sort on a "Date" column the register doesn't have made `query_table` refuse the whole query, and the agent concluded "not listed". Earlier, correct "Withdrawn" drafts had been rejected 3 times by the checker, which caused a needless question to the person.
+    - **KO-4410 oil, 1 pass.** The agent didn't open the scanned approved-oils list, relied on the scan's extracted text, and wrongly said "not approved". The checker accepted it.
+    - **The fixes made after the runs:** the table tool now ignores an unknown sort column and says so, and says when rows were not read. The Langfuse label now says "answer kept with a warning". These fixes were not measured.
+12. **Recommendation:** LangGraph as the default. Same accuracy at about an eighth of the cost, it survives restarts, and its fixed path is easier to test and trace. When to choose Pydantic AI or the hybrid instead.
+13. **Limits and next steps:**
+    - Synthetic data.
+    - Few passes per score.
+    - A single automatic judge.
+    - The cheap checker is the weak point, and a stronger check step is the next lever.
+14. **The move to Bedrock in the work repo:**
+    - The model mapping: gpt-4.1 → Sonnet, gpt-4o-mini → Haiku, judge → Sonnet.
+    - The numbers above were measured on OpenAI models and have not been re-measured on Bedrock.
+    - The exact command to re-measure them.
+
 ## Traps already found in the study
 
 - **Stale prompts from Langfuse.** `tracing.get_rendered_prompt()` serves Langfuse's stored "production" prompt, seeded from the code the first time. A later code edit is silently ignored. The evaluation must use `PROMPT_SOURCE=code`.
@@ -231,7 +333,7 @@ Copy the reference `results/evolution/log.json` as history. New runs must be cle
 
 When everything is committed and pushed, give me one explanation, in plain English, that covers:
 1. What already existed in the work repo, and what you reused or adapted instead of copying, with the inspect-image tool first.
-2. Where each piece now lives: the three designs, their configurations, the API field, the frontend selector, the tools, the traces, the evaluation script and the agent description.
+2. Where each piece now lives: the three designs, their configurations, the API field, the frontend selector, the tools, the traces, the evaluation script, the agent description and `docs/docgen-agent-study.md`.
 3. The Bedrock model mapping you used, and where to change it.
 4. Anything you could not port, or ported differently, and why.
 5. The unit test results, and the exact command to run the evaluation when I decide to.
