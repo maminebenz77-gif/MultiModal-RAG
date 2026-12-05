@@ -1,22 +1,26 @@
-"""Design D end to end through the REAL OpenAI Agents SDK and OpenAI client,
-with only the HTTP layer faked: every model reply is scripted, so this costs
-nothing and still checks tool schemas, tool wiring, typed outputs, the
-checker's retry loop, the human, and the cost meter."""
+"""Design D is a copy of design B on another framework: these tests run both
+through their REAL frameworks and the real OpenAI client, with only the HTTP
+layer faked, and compare what each sends to OpenAI. Costs nothing."""
 
 from __future__ import annotations
 
 import json
+import re
+import uuid
 from typing import Any
 
 import httpx
+import pytest
 from openai import AsyncOpenAI
-from pydantic_ai.models.test import TestModel
+from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.providers.openai import OpenAIProvider
 
 from multimodal_rag import usage_meter
 from multimodal_rag.docgen.agents import build_agents
 from multimodal_rag.docgen.agents.deps import HumanReply
 from multimodal_rag.docgen.enhancements import Enhancements
-from multimodal_rag.docgen.openai_sdk import TOOLS, SdkAgents, run_openai_sdk_docgen
+from multimodal_rag.docgen.openai_sdk import SdkAgents, run_openai_sdk_docgen
+from multimodal_rag.docgen.pydantic_agent import build_orchestrator, run_pydantic_docgen
 from multimodal_rag.docgen.table_query import tables_from_markdown
 from multimodal_rag.providers.openai_agents_model import build_chat_model
 from tests.docgen.agents.fakes import REF, TASK, make_tools
@@ -30,15 +34,19 @@ SWITCHES = Enhancements.of(
     "focused_escalation",
     "answer_after_hint",
 )
+QUESTIONS: list[Any] = [
+    {"id": "q1", "text": "Flash point?", "sources_required": ["task_docs"], "status": "pending"}
+]
+DRAFT = {"answer": "42.5", "status": "answered", "reasoning_summary": "s"}
 
 
-def _call(name: str, **args: Any) -> dict[str, Any]:
+def call(name: str, **args: Any) -> dict[str, Any]:
     return {
         "role": "assistant",
         "content": None,
         "tool_calls": [
             {
-                "id": f"call_{name}",
+                "id": "call_" + uuid.uuid4().hex[:8],
                 "type": "function",
                 "function": {"name": name, "arguments": json.dumps(args)},
             }
@@ -46,21 +54,22 @@ def _call(name: str, **args: Any) -> dict[str, Any]:
     }
 
 
-def _json(**value: Any) -> dict[str, Any]:
-    return {"role": "assistant", "content": json.dumps(value)}
+def text(content: str) -> dict[str, Any]:
+    return {"role": "assistant", "content": content}
 
 
-def _draft(text: str) -> dict[str, Any]:
-    return _json(answer=text, status="answered", reasoning_summary="searched")
+class Human:
+    def __init__(self) -> None:
+        self.asked: list[str] = []
+
+    def ask(self, question_id: str, question: str, note: Any) -> HumanReply:
+        self.asked.append(note["question_for_human"])
+        return HumanReply("reformulate", "It is tank T-4.")
 
 
-def _verdict(valid: bool, reason: str = "ok") -> dict[str, Any]:
-    return _json(valid=valid, reason=reason)
-
-
-def _agents(script: list[dict[str, Any]], seen: list[dict[str, Any]]) -> SdkAgents:
+def _client(script: list[dict[str, Any]], sent: list[dict[str, Any]]) -> AsyncOpenAI:
     def handle(request: httpx.Request) -> httpx.Response:
-        seen.append(json.loads(request.content))
+        sent.append(json.loads(request.content))
         return httpx.Response(
             200,
             json={
@@ -73,77 +82,160 @@ def _agents(script: list[dict[str, Any]], seen: list[dict[str, Any]]) -> SdkAgen
             },
         )
 
-    client = AsyncOpenAI(
+    return AsyncOpenAI(
         api_key="test", http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle))
     )
-    return SdkAgents(build_chat_model("openai/gpt-4.1", None, None, client=client))
 
 
-class Human:
-    def __init__(self) -> None:
-        self.asked: list[str] = []
+def run_b(script: list[dict[str, Any]], human: Any = None, tools: Any = None) -> tuple[Any, ...]:
+    sent: list[dict[str, Any]] = []
+    model = OpenAIChatModel("gpt-4.1", provider=OpenAIProvider(openai_client=_client(script, sent)))
+    results = run_pydantic_docgen(
+        build_agents(model),
+        build_orchestrator(model),
+        tools or make_tools()[0],
+        [TASK, REF],
+        QUESTIONS,
+        human or Human(),
+        enhancements=SWITCHES,
+    )
+    return results["q1"], sent
 
-    def ask(self, question_id: str, question: str, note: Any) -> HumanReply:
-        self.asked.append(note["question_for_human"])
-        return HumanReply("reformulate", "It is tank T-4.")
 
-
-def _run(script: list[dict[str, Any]], human: Any = None, tools: Any = None) -> tuple[Any, ...]:
-    seen: list[dict[str, Any]] = []
-    tools = tools or make_tools()[0]
-    questions: list[Any] = [
-        {"id": "q1", "text": "Flash point?", "sources_required": ["task_docs"], "status": "pending"}
-    ]
+def run_d(script: list[dict[str, Any]], human: Any = None, tools: Any = None) -> tuple[Any, ...]:
+    sent: list[dict[str, Any]] = []
+    model = build_chat_model("openai/gpt-4.1", None, None, client=_client(script, sent))
     with usage_meter.measure() as usage:
         results = run_openai_sdk_docgen(
-            _agents(script, seen),
-            tools,
+            SdkAgents(model),
+            tools or make_tools()[0],
             [TASK, REF],
-            questions,
+            QUESTIONS,
             human or Human(),
             enhancements=SWITCHES,
         )
-    return results["q1"], seen, usage, tools
+    return results["q1"], sent, usage
 
 
-def test_the_tools_offered_are_the_pydantic_designs_own() -> None:
-    """Same names, descriptions and parameters, or B against D would compare
-    two different toolboxes."""
-    b = build_agents(TestModel()).answerer._function_toolset.tools
-    assert sorted(t.name for t in TOOLS) == sorted(b)
-    for tool in TOOLS:
-        theirs = b[tool.name].tool_def
-        assert (
-            tool.description.split()
-            == (theirs.description or "").split()[: len(tool.description.split())]
-        )
-        assert set(tool.params_json_schema["properties"]) == set(
-            theirs.parameters_json_schema["properties"]
-        )
-
-
-def test_a_search_then_an_accepted_answer_then_the_tone_pass() -> None:
-    script = [
-        _call("search", query="flash point", source="task_docs", doc_ids=None),
-        _draft("Flash point 42.5 °C (report.pdf)."),
-        _verdict(True),
-        _json(answers=[{"question_id": "q1", "text": "The flash point is 42.5 °C."}]),
+def _scenario() -> list[dict[str, Any]]:
+    """Search, a draft the checker rejects, a second draft it accepts."""
+    return [
+        call("answer_question", question_id="q1", related_context=""),
+        call("search", query="flash point", source="task_docs", doc_ids=None),
+        call("final_result", **DRAFT),
+        call("final_result", valid=False, reason="No limit compared."),
+        call("final_result", **DRAFT),
+        call("final_result", valid=True, reason="ok"),
+        text("All answered."),
+        call("final_result", answers=[{"question_id": "q1", "text": "It is 42.5."}]),
     ]
-    result, seen, usage, tools = _run(script)
-
-    assert (result.status, result.text) == ("answered", "The flash point is 42.5 °C.")
-    assert [e.tool for e in tools.recorder.events] == ["search"]
-    assert "42.5" in json.dumps(seen[1]["messages"], ensure_ascii=False)  # the tool's reply
-    assert (usage.requests, usage.by_model["gpt-4.1"]) == (4, [40, 8])
-    assert not script
 
 
-def test_rejections_send_the_reason_back_then_force_the_human_and_keep_the_doubt() -> None:
-    script = [_call("search", query="flash point", source="task_docs", doc_ids=None)]
+def _comparable(request: dict[str, Any]) -> dict[str, Any]:
+    """What the model is shown and told to do; call ids are random per run."""
+    messages = []
+    for m in request["messages"]:
+        m = {k: v for k, v in m.items() if k in ("role", "content", "tool_calls")}
+        if m.get("tool_calls"):
+            m["tool_calls"] = [
+                (tc["function"]["name"], json.loads(tc["function"]["arguments"]))
+                for tc in m["tool_calls"]
+            ]
+        if m.get("content") is None:
+            m.pop("content", None)
+        messages.append(m)
+    return {
+        "messages": messages,
+        "tools": [
+            {
+                "name": t["function"]["name"],
+                "description": t["function"].get("description"),
+                "parameters": t["function"]["parameters"],
+                "strict": bool(t["function"].get("strict")),
+            }
+            for t in request.get("tools", [])
+        ],
+        "tool_choice": request.get("tool_choice"),
+        "parallel_tool_calls": request.get("parallel_tool_calls"),
+    }
+
+
+def _with_the_person() -> list[dict[str, Any]]:
+    """Three rejections, the forced ask, the reply, then an accepted draft."""
+    script = [
+        call("answer_question", question_id="q1", related_context=""),
+        call("search", query="flash point", source="task_docs", doc_ids=None),
+    ]
     for _ in range(3):
-        script += [_draft("42.5"), _verdict(False, "No limit compared.")]
+        script += [call("final_result", **DRAFT), call("final_result", valid=False, reason="No.")]
+    return [
+        *script,
+        call(
+            "ask_human",
+            what_i_searched="a",
+            what_i_found="b",
+            why_not_enough="c",
+            question_for_human="Which tank?",
+        ),
+        call("final_result", **DRAFT),
+        call("final_result", valid=True, reason="ok"),
+        text("All answered."),
+        call("final_result", answers=[{"question_id": "q1", "text": "It is 42.5."}]),
+    ]
+
+
+@pytest.mark.parametrize("scenario", [_scenario, _with_the_person])
+def test_d_shows_the_model_what_b_shows_it(scenario: Any) -> None:
+    _, b_sent = run_b(scenario())
+    _, d_sent, _ = run_d(scenario())
+
+    assert len(d_sent) == len(b_sent) == len(scenario())
+    for i, (b, d) in enumerate(zip(b_sent, d_sent, strict=True)):
+        b_req, d_req = _comparable(b), _comparable(d)
+        assert d_req["messages"] == b_req["messages"], f"request {i}: messages differ"
+        assert d_req["tool_choice"] == b_req["tool_choice"], f"request {i}"
+        assert d_req["parallel_tool_calls"] == b_req["parallel_tool_calls"], f"request {i}"
+        b_tools = {t["name"]: t for t in b_req["tools"]}
+        d_tools = {t["name"]: t for t in d_req["tools"]}
+        assert list(d_tools) == list(b_tools), f"request {i}: tool list"
+        for name, bt in b_tools.items():
+            dt = d_tools[name]
+            assert dt["description"] == bt["description"], f"request {i}, {name}: description"
+            assert dt["strict"] == bt["strict"], f"request {i}, {name}: strict"
+            assert _fields(dt["parameters"]) == _fields(bt["parameters"]), f"{i}, {name}: params"
+
+
+def _fields(schema: dict[str, Any]) -> dict[str, Any]:
+    """Parameter names, types, descriptions and which are required -- not the
+    JSON-Schema spelling each library prefers ($ref vs inline, titles)."""
+    defs = schema.get("$defs", {})
+
+    def walk(s: dict[str, Any]) -> Any:
+        if "$ref" in s:
+            return walk(defs[s["$ref"].split("/")[-1]])
+        if "anyOf" in s:
+            return sorted((walk(x) for x in s["anyOf"]), key=str)
+        out: dict[str, Any] = {"type": s.get("type"), "enum": s.get("enum")}
+        if s.get("description"):
+            out["description"] = re.sub(r"\s+", " ", s["description"])
+        if "properties" in s:
+            out["properties"] = {k: walk(v) for k, v in s["properties"].items()}
+        if "items" in s:
+            out["items"] = walk(s["items"])
+        return out
+
+    return {"fields": walk(schema), "required": sorted(schema.get("required", []))}
+
+
+def test_rejections_force_the_human_then_keep_the_doubt() -> None:
+    script = [
+        call("answer_question", question_id="q1", related_context=""),
+        call("search", query="flash point", source="task_docs", doc_ids=None),
+    ]
+    for _ in range(3):
+        script += [call("final_result", **DRAFT), call("final_result", valid=False, reason="No.")]
     script += [
-        _call(
+        call(
             "ask_human",
             what_i_searched="a",
             what_i_found="b",
@@ -152,39 +244,49 @@ def test_rejections_send_the_reason_back_then_force_the_human_and_keep_the_doubt
         )
     ]
     for _ in range(3):
-        script += [_draft("42.5"), _verdict(False, "Still no limit.")]
-    script += [_json(answers=[{"question_id": "q1", "text": "It is 42.5."}])]
+        script += [call("final_result", **DRAFT), call("final_result", valid=False, reason="No.")]
+    script += [
+        text("Done."),
+        call("final_result", answers=[{"question_id": "q1", "text": "It is 42.5."}]),
+    ]
     human = Human()
 
-    result, seen, _, _ = _run(script, human)
+    result, sent, usage = run_d(script, human)
 
     assert human.asked == ["Which tank?"]
     assert (result.status, result.validation_failures) == ("answered", 6)
     assert "Not fully confirmed" in result.text
-    sent = json.dumps(seen, ensure_ascii=False)
-    assert "call ask_human now" in sent and "GUIDANCE FROM A HUMAN" in sent
-    assert not script
+    assert "call ask_human now" in json.dumps(sent) and "GUIDANCE FROM A HUMAN" in json.dumps(sent)
+    assert usage.requests == len(sent) and not script
 
 
-def test_a_question_that_keeps_being_rejected_ends_without_an_answer() -> None:
-    script = [_call("search", query="x", source="task_docs", doc_ids=None)]
+def test_a_question_rejected_eight_times_ends_without_an_answer() -> None:
+    script = [
+        call("answer_question", question_id="q1", related_context=""),
+        call("search", query="x", source="task_docs", doc_ids=None),
+    ]
     for _ in range(8):
-        script += [_draft("42.5"), _verdict(False, "Wrong.")]
+        script += [
+            call("final_result", **DRAFT),
+            call("final_result", valid=False, reason="Wrong."),
+        ]
+    script += [text("Done.")]
 
-    result, _, _, _ = _run(script)
+    result, _, _ = run_d(script)
 
     assert (result.status, result.text) == ("skipped", None)
     assert "last rejection: Wrong." in result.error
     assert not script
 
 
-def test_the_table_and_image_tools_receive_their_arguments() -> None:
+def test_the_table_tool_receives_its_arguments() -> None:
     tools, _ = make_tools()
     tools._tables["doc-report"] = tables_from_markdown(
         ["| Tank | Water |\n| --- | --- |\n| T-1 | 12 |\n| T-4 | 44 |"]
     )
     script = [
-        _call(
+        call("answer_question", question_id="q1", related_context=""),
+        call(
             "query_table",
             doc_id="doc-report",
             filters=[{"column": "Water", "op": ">", "value": "30"}],
@@ -192,15 +294,29 @@ def test_the_table_and_image_tools_receive_their_arguments() -> None:
             descending=False,
             limit=10,
         ),
-        _call("inspect_image", doc_id="doc-unknown", question="What does the stamp say?"),
-        _draft("T-4 reads 44."),
-        _verdict(True),
-        _json(answers=[{"question_id": "q1", "text": "T-4 reads 44."}]),
+        call("final_result", **DRAFT),
+        call("final_result", valid=True, reason="ok"),
+        text("Done."),
+        call("final_result", answers=[{"question_id": "q1", "text": "T-4 reads 44."}]),
     ]
-    _, seen, _, _ = _run(script, tools=tools)
+    _, sent, _ = run_d(script, tools=tools)
 
-    [event] = tools.recorder.events  # an unknown doc_id is answered, not recorded
+    [event] = tools.recorder.events
     assert (event.tool, event.result["matched"]) == ("query_table", 1)
-    assert "| T-4 | 44 |" in json.dumps(seen[1]["messages"])
-    assert "No document 'doc-unknown'" in seen[2]["messages"][-1]["content"]
-    assert not script
+    assert "| T-4 | 44 |" in json.dumps(sent[2]["messages"])
+
+
+@pytest.mark.parametrize("runner", [run_b, run_d])
+def test_both_retry_a_badly_formed_tool_call(runner: Any) -> None:
+    """Both send a validation error back rather than crashing the question."""
+    script = [
+        call("answer_question", question_id="q1", related_context=""),
+        call("search", query="x"),  # 'source' missing
+        call("search", query="x", source="task_docs", doc_ids=None),
+        call("final_result", **DRAFT),
+        call("final_result", valid=True, reason="ok"),
+        text("Done."),
+        call("final_result", answers=[{"question_id": "q1", "text": "42.5"}]),
+    ]
+    result = runner(script)[0]
+    assert result.status == "answered" and not script
