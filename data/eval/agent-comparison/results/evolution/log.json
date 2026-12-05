@@ -5552,5 +5552,95 @@
     "oil-d3-q6": 0.0
    }
   }
+ },
+ {
+  "design": "openai_sdk",
+  "name": "R3-D1-held-out",
+  "enhancements": [
+   "strict_validator",
+   "image_tool",
+   "table_tool",
+   "clarify_first",
+   "hint_to_validator",
+   "focused_escalation",
+   "answer_after_hint"
+  ],
+  "brief": true,
+  "temperature": null,
+  "model": "gpt-4.1",
+  "vision_model": "gpt-4.1",
+  "strong_model": null,
+  "strong_steps": [],
+  "note": "OpenAI Agents SDK, set up like B4 (gpt-4.1, B3 switches + the three fixes), unseen dossiers.",
+  "split": "held_out",
+  "repeats": 1,
+  "at": "2026-12-05T14:16:46+00:00",
+  "summary": {
+   "answers": 24,
+   "correctness": 0.775,
+   "key_fact_recall": 0.775,
+   "confidently_wrong": 0.16666666666666666,
+   "decision_right": 0.6666666666666666,
+   "decision_wrong": 0.3333333333333333,
+   "needs_human_asked": 0.25,
+   "unnecessary_escalation": 0.08333333333333333,
+   "right_after_hint": 0.5,
+   "error_types": {
+    "assumed_context": 2,
+    "chose_one_reading": 1,
+    "hallucinated": 1,
+    "incomplete": 4,
+    "missed_evidence": 1,
+    "none": 13,
+    "wrong_reasoning": 2
+   },
+   "by_category": {
+    "ambiguous": 0.875,
+    "clear": 0.875,
+    "complex": 0.825,
+    "needs_human": 0.2,
+    "no_answer": 1.0
+   },
+   "seconds_per_question": 21.160388986269634,
+   "requests_per_question": 9.333333333333334,
+   "tokens_per_question": [
+    44968.291666666664,
+    1061.3333333333333
+   ],
+   "cost_per_1000": 98.42725,
+   "tools_per_question": {
+    "inspect_corpus": 1.0416666666666667,
+    "inspect_image": 0.2916666666666667,
+    "query_table": 1.2083333333333333,
+    "search": 6.666666666666667
+   },
+   "crashed_runs": 0,
+   "per_question": {
+    "fuel-d4-q1": 1.0,
+    "fuel-d4-q2": 0.0,
+    "fuel-d4-q3": 0.5,
+    "fuel-d4-q4": 1.0,
+    "fuel-d4-q5": 1.0,
+    "fuel-d4-q6": 0.0,
+    "fuel-d5-q1": 1.0,
+    "fuel-d5-q2": 1.0,
+    "fuel-d5-q3": 1.0,
+    "fuel-d5-q4": 1.0,
+    "fuel-d5-q5": 0.5,
+    "fuel-d5-q6": 0.0,
+    "oil-d4-q1": 1.0,
+    "oil-d4-q2": 1.0,
+    "oil-d4-q3": 1.0,
+    "oil-d4-q4": 1.0,
+    "oil-d4-q5": 1.0,
+    "oil-d4-q6": 0.8,
+    "oil-d5-q1": 1.0,
+    "oil-d5-q2": 1.0,
+    "oil-d5-q3": 1.0,
+    "oil-d5-q4": 1.0,
+    "oil-d5-q5": 0.8,
+    "oil-d5-q6": 0.0
+   }
+  }
  }
 ]

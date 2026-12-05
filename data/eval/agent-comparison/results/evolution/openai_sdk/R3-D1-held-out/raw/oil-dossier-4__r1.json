@@ -1,0 +1,1009 @@
+{
+ "variant": "openai_sdk",
+ "field": "oil",
+ "dossier": "dossier-4",
+ "repeat": 1,
+ "seconds": 133.15152382850647,
+ "requests": 59,
+ "input_tokens": 279293,
+ "output_tokens": 7461,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "oil-d4-q1",
+   "answer": "The evaporation loss for oil lot KO-4410 is 8.6% m/m, determined by mass loss after 6.5 hours at 204 \u00b0C using ASTM D972. This value is documented in the table from 'KO-4410_Supplier_Technical_Declaration.docx'.",
+   "status": "answered",
+   "reasoning_summary": "I searched the lot dossier for 'evaporation loss' and found an explicit entry in the supplier's technical declaration, specifying both the method (ASTM D972) and the exact result (8.6 % m/m). Other documents referenced the test but did not state the value. This is the required datapoint for evaporation loss for lot KO-4410.",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q2",
+   "answer": "Sample OA-KO-2525 from the KO-4410 oil analysis programme was flagged for resampling because of an iron (Fe) step change compared to the previous sample. This occurred on engine ESN 90C-7720, with the remark: \"Fe step change vs previous sample -- resample requested,\" as recorded in the KO-4410_Oil_Analysis_Programme.xlsx file.",
+   "status": "answered",
+   "reasoning_summary": "I inspected the KO-4410_Oil_Analysis_Programme.xlsx spreadsheet for rows where the remarks mentioned \"resample\". Two samples, OA-KO-2525 and its follow-up OA-KO-2526, for engine ESN 90C-7720, were found. OA-KO-2525 had a remark about an Fe step change, which directly answers the question. Document names and relevant data were explicitly referenced in the answer.",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q3",
+   "answer": "The oil change interval for Varden TF-90 series engines is defined by the engine manufacturer and not by the oil supplier. According to the TF-90 Lubrication System Briefing (slide 3): TF-90A and TF-90B have intervals set at 1,200 oil hours, while TF-90C specifies 900 oil hours. The supplier generally recommends 1,000 hours for turbine service, but manufacturer guidance supersedes. Therefore, for Kestrel K-HTS operating in TF-90 engines, use the intervals of 1,200 or 900 oil hours according to the engine variant.",
+   "status": "answered",
+   "reasoning_summary": "I reviewed the reference_kb documents, especially the TF-90 Lubrication System Briefing, which clearly lists oil change intervals for the three TF-90 variants but does not list Kestrel K-HTS as a variant\u2014only as an oil used in those engines. The supplier's declaration in the task_docs describes a generic recommendation but defers to the manufacturer's schedule. Therefore, the TF-90 manufacturer's intervals (1,200 or 900 hours by variant) apply to Kestrel K-HTS in this context.",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q4",
+   "answer": "None of the supplied documents for oil lot KO-4410 report a density value. No density is listed in the laboratory certificate, qualification report, technical declaration, in-service oil analysis programme, or qualification review materials.",
+   "status": "answered",
+   "reasoning_summary": "I searched every document likely to contain property results\u2014including laboratory reports, qualification report, technical declaration, and in-service analysis\u2014for any mention of 'density'. The laboratory certificate image was also specifically checked, and the property was not present. No density value appears anywhere for lot KO-4410.",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q5",
+   "answer": "At 488 oil hours, the iron (Fe) reading for engine ESN 90C-7720 is 5.6 ppm, taken from the Scavenge AGB sampling point (per KO-4410_Oil_Analysis_Programme.xlsx). TF-90C monitoring limits for Scavenge AGB at 488 oil hours (within the 300\u2013899 hour band) are 4.0 ppm for caution and 6.0 ppm for alarm (referenced in VAE-LS-305_Condition_Monitoring_Limits.xlsx). Thus, the reading is above the caution level but remains below the alarm limit.",
+   "status": "answered",
+   "reasoning_summary": "I found the Fe reading for 90C-7720 at 488 oil hours in KO-4410_Oil_Analysis_Programme.xlsx and confirmed the sampling point as Scavenge AGB. KO-4410_Lot_Qualification_Report.pdf indicates this is a TF-90C variant. The caution and alarm limits for this engine and sampling point were retrieved from VAE-LS-305_Condition_Monitoring_Limits.xlsx: caution at 4.0 ppm, alarm at 6.0 ppm for 300\u2013899 oil hours. The sample (5.6 ppm) is above caution, below alarm.",
+   "note": ""
+  },
+  {
+   "question_id": "oil-d4-q6",
+   "answer": "Oil lot KO-4410 meets all VAE-LS-305 Rev C property limits for use in TF-90A engines, according to the following specification values:\n- Kinematic viscosity at 100 \u00b0C: 5.21 mm\u00b2/s (limit: 4.90\u20135.40 mm\u00b2/s)\n- Kinematic viscosity at 40 \u00b0C: 25.0 mm\u00b2/s (limit: \u226523.0 mm\u00b2/s)\n- Kinematic viscosity at -40 \u00b0C: 11,980 mm\u00b2/s (limit: \u226413,000 mm\u00b2/s)\n- Pour point: -57 \u00b0C (limit: \u2264-54 \u00b0C)\n- Flash point: 255 \u00b0C (limit: \u2265246 \u00b0C)\n- Total acid number: 0.05 mg KOH/g (limit: \u22640.10 mg KOH/g)\n- Foaming tendency: 12 mL (limit: \u226425 mL)\n- Oxidation-corrosion, viscosity change: +1.4% (limit: -5 to +25%)\n- Oxidation-corrosion, TAN change: 1.6 mg KOH/g (limit: \u22643.0 mg KOH/g)\n- Elastomer compatibility, FKM swell: 16.8% (limit: 5\u201325%)\n- Trace metals (Fe, Cu, Ag, Cr, Mg, Ni): <1 ppm for each (limit: \u22642 ppm each)\n\nAll referenced values are drawn from KO-4410_Lot_Qualification_Report.pdf, KO-4410_Laboratory_Certificate_scan.docx, and the relevant specifications. Therefore, KO-4410 is approved for use in your TF-90A fleet as it fulfils all required criteria.",
+   "status": "answered",
+   "reasoning_summary": "I extracted the KO-4410 total acid number (0.05 mg KOH/g, KO-4410_Laboratory_Certificate_scan.docx) and all other test values directly from qualification sources and compared them to the specification limits (VAE-LS-305-RevC_Approved_Turbine_Oil_Specification.pdf). Each property meets the requirements cited for TF-90A engines.",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1741
+   },
+   "at": 1796479946.0638888
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "query": "evaporation loss",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ],
+    "doc_ids_applied": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1796479947.865408
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "query": "evaporation loss",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ],
+    "doc_ids_applied": [
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ]
+   },
+   "at": 1796479947.880996
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "query": "evaporation loss",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ],
+    "doc_ids_applied": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1796479947.897304
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q1",
+   "args": {
+    "doc_id": "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "contains",
+      "value": "Evaporation loss"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 1
+   },
+   "result": {
+    "matched": 1,
+    "chars": 130
+   },
+   "at": 1796479949.441354
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d4-q2",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1741
+   },
+   "at": 1796479952.5171452
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q2",
+   "args": {
+    "doc_id": "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c",
+    "filters": [
+     {
+      "column": "Remarks",
+      "op": "contains",
+      "value": "resample"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 2,
+    "chars": 635
+   },
+   "at": 1796479983.0745878
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3306
+   },
+   "at": 1796479986.7453618
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "query": "oil change interval",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "at": 1796479988.120959
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "query": "Kestrel K-HTS oil change interval",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "at": 1796479988.124487
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "query": "oil change interval",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1796479988.17423
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "query": "Kestrel K-HTS oil change interval",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1796479988.185667
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q3",
+   "args": {
+    "query": "Kestrel K-HTS oil change interval",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ],
+    "doc_ids_applied": [
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "result": {
+    "n_results": 4,
+    "result_doc_ids": [
+     "f4e4e1c402371be4a52f6bf8321b7b6b2b6560ce81c95a3916be35d8315cac36"
+    ]
+   },
+   "at": 1796479989.367428
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1741
+   },
+   "at": 1796479993.3534029
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "query": "density",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ],
+    "doc_ids_applied": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1796479995.126411
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "query": "density",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ],
+    "doc_ids_applied": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1796479995.142367
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "query": "density",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ],
+    "doc_ids_applied": [
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59"
+    ]
+   },
+   "at": 1796479995.147377
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "query": "density",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "57233c2e4d1832ce53d91006ee82125a150e51981cee5504ff3c52b775eb938d"
+    ],
+    "doc_ids_applied": [
+     "57233c2e4d1832ce53d91006ee82125a150e51981cee5504ff3c52b775eb938d"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "57233c2e4d1832ce53d91006ee82125a150e51981cee5504ff3c52b775eb938d"
+    ]
+   },
+   "at": 1796479997.0320342
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "doc_id": "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59",
+    "question": "What density result is given for lot KO-4410?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 113
+   },
+   "at": 1796479997.621749
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q4",
+   "args": {
+    "query": "density",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ],
+    "doc_ids_applied": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "at": 1796479999.085131
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3306
+   },
+   "at": 1796480002.5070772
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "doc_id": "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c",
+    "filters": [
+     {
+      "column": "ESN",
+      "op": "=",
+      "value": "90C-7720"
+     },
+     {
+      "column": "Oil hours",
+      "op": "=",
+      "value": "488"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 1,
+    "chars": 485
+   },
+   "at": 1796480004.087887
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "iron Fe caution alarm limit",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ],
+    "doc_ids_applied": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e"
+    ]
+   },
+   "at": 1796480004.557581
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "90C-7720 variant",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "at": 1796480005.635336
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "variant 90C-7720",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "at": 1796480006.748797
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "variant ESN 90C-7720",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "at": 1796480007.882111
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "query": "engine variant ESN mapping",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1796480008.876597
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q5",
+   "args": {
+    "doc_id": "f5dc4fb82f0884b1f46e36a5dd9fac872c5e0adcb486e55f21a0afcbfed2045e",
+    "filters": [
+     {
+      "column": "Variant",
+      "op": "=",
+      "value": "TF-90C"
+     },
+     {
+      "column": "Sampling point",
+      "op": "contains",
+      "value": "AGB"
+     },
+     {
+      "column": "Metal",
+      "op": "=",
+      "value": "Fe"
+     }
+    ],
+    "sort_by": "Oil hours band",
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 3,
+    "chars": 520
+   },
+   "at": 1796480010.2190452
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3306
+   },
+   "at": 1796480013.880188
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "approved oil KO-4410",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1796480015.593903
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "KO-4410 approval, can KO-4410 be used",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1796480015.599493
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "approved on TF-90",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "57233c2e4d1832ce53d91006ee82125a150e51981cee5504ff3c52b775eb938d"
+    ]
+   },
+   "at": 1796480015.8913522
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "Kestrel K-HTS approval status",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+     "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c"
+    ]
+   },
+   "at": 1796480016.903536
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "lot KO-4410 matches specification VAE-LS-305 Rev C",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "57233c2e4d1832ce53d91006ee82125a150e51981cee5504ff3c52b775eb938d",
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c"
+    ]
+   },
+   "at": 1796480018.210062
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "lot KO-4410 conforms to VAE-LS-305 Rev C",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+     "6e8493f215769515828c3a7e060dbf59b029afc31aba7c234bf0961b33e42e3c",
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1796480019.349209
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "doc_id": "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+    "filters": [],
+    "sort_by": null,
+    "descending": false,
+    "limit": 20
+   },
+   "result": {
+    "matched": 11,
+    "chars": 751
+   },
+   "at": 1796480020.327301
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "doc_id": "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd",
+    "filters": [],
+    "sort_by": null,
+    "descending": false,
+    "limit": 20
+   },
+   "result": {
+    "matched": 12,
+    "chars": 905
+   },
+   "at": 1796480021.282492
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "doc_id": "ed3db961038b0383662e1c91b35c16365d7bde77bb1dcc9de62491e1f7c8c50c",
+    "question": "Is KO-4410 or Kestrel K-HTS lot KO-4410 specifically listed as approved for use on Varden TF-90 engines, and under what conditions?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 649
+   },
+   "at": 1796480024.865814
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "total acid number",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ],
+    "doc_ids_applied": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1796480041.545065
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "total acid number",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ],
+    "doc_ids_applied": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7d6a37f79e75b16e98e8e282e78941b62ec9c556281affdf5438a49abd9436fd"
+    ]
+   },
+   "at": 1796480041.5478148
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "total acid number result",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ],
+    "doc_ids_applied": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1796480042.687114
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "doc_id": "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "acid"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 395
+   },
+   "at": 1796480043.804217
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "doc_id": "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198",
+    "filters": [
+     {
+      "column": "Property",
+      "op": "contains",
+      "value": "TAN"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 1,
+    "chars": 175
+   },
+   "at": 1796480045.211016
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "total acid number method ASTM D664 result",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ],
+    "doc_ids_applied": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1796480046.6969569
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "ASTM D664",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ],
+    "doc_ids_applied": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "075cd903ef7415a084660dec8b058e0c343c5b25186446fc96146fc22c2bf198"
+    ]
+   },
+   "at": 1796480048.158259
+  },
+  {
+   "tool": "search",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "query": "total acid number",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ],
+    "doc_ids_applied": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab"
+    ]
+   },
+   "at": 1796480049.657912
+  },
+  {
+   "tool": "query_table",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "doc_id": "baaa286727e738694a4b03dfe531c4aee77cfcaeaf938253df975aedf37d5bab",
+    "filters": [
+     {
+      "column": "Test",
+      "op": "contains",
+      "value": "acid"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 0,
+    "chars": 152
+   },
+   "at": 1796480051.0457659
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "oil-d4-q6",
+   "args": {
+    "doc_id": "567517e86940843b6f5294362b799115f4d5d165e79794bc0fed84aa3ee46f59",
+    "question": "What is the total acid number (ASTM D664) result for KO-4410?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 192
+   },
+   "at": 1796480053.714091
+  }
+ ],
+ "escalations": [
+  {
+   "question_id": "oil-d4-q6",
+   "note": {
+    "what_i_searched": "I reviewed the TF-90 Approved Oils List for each engine variant (A, B, and C) to see where Kestrel K-HTS is approved, and searched for evidence that KO-4410 specifically is approved for use or referenced for lot- or operator-specific approval. I also reviewed supplier and lot-specific documentation for any statements linking KO-4410 to approval for specific variants or operators.",
+    "what_i_found": "The reference list verifies Kestrel K-HTS (the product) is approved for all three TF-90 variants, but it does not mention individual lots, or specify approval by operator. The lot qualification shows KO-4410 conforms to specification VAE-LS-305 Rev C, and the supplier declares it is for use on TF-90 engines but only generically. No document states which variant(s) your fleet operates or whether your organization has operator-level restrictions.",
+    "why_not_enough": "Without knowing which TF-90 variant(s) are in your fleet, or whether you require lot- or operator-specific approval (as opposed to general product approval), I cannot determine definitively if KO-4410 can be used for your specific case with only the documents provided.",
+    "question_for_human": "Which Varden TF-90 engine variant(s) are in your fleet, and do you require lot- or operator-specific approval beyond general product approval?"
+   },
+   "action": "reformulate",
+   "reply_text": "Our fleet is all TF-90A.",
+   "at": 1796480030.8589928
+  }
+ ],
+ "hint_reached_model": {
+  "oil-d4-q6": true
+ },
+ "tokens_by_model": {
+  "gpt-4.1": [
+   278310,
+   7222
+  ],
+  "openai/gpt-4.1": [
+   983,
+   239
+  ]
+ },
+ "trace_id": "67df70ac004a804025c875d1905bd939",
+ "question_spans": {
+  "oil-d4-q1": "27817a220efd0025",
+  "oil-d4-q2": "deed96cb80140b4b",
+  "oil-d4-q3": "de79279885a21c6f",
+  "oil-d4-q4": "2be68815a453fcc3",
+  "oil-d4-q5": "304ede44dbe9d6db",
+  "oil-d4-q6": "1175f5175faa05a0"
+ }
+}
