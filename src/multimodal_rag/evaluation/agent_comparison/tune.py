@@ -246,7 +246,7 @@ def main() -> None:
     os.environ["PROMPT_SOURCE"] = "code"
     get_settings.cache_clear()
     parser = argparse.ArgumentParser()
-    parser.add_argument("--design", choices=["langgraph", "pydantic", "hybrid"])
+    parser.add_argument("--design", choices=["langgraph", "pydantic", "hybrid", "openai_sdk"])
     parser.add_argument("--name")
     parser.add_argument("--enh", default="")
     parser.add_argument("--note", default="")

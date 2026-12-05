@@ -328,6 +328,7 @@ def update_span(
     level: Level | None = None,
     status_message: str | None = None,
     metadata: dict[str, Any] | None = None,
+    usage_details: dict[str, int] | None = None,
 ) -> None:
     """update_span_output plus a level and a one-line status: WARNING marks a
     step a reader should notice (an answer rejected, a question escalated),
@@ -342,6 +343,7 @@ def update_span(
             "level": level,
             "status_message": status_message,
             "metadata": metadata,
+            "usage_details": usage_details,
         }.items()
         if v is not None
     }

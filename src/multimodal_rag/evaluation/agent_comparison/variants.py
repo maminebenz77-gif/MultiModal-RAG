@@ -27,16 +27,20 @@ from ...docgen.enhancements import NONE, Enhancements
 from ...docgen.graph import build_graph
 from ...docgen.hybrid_graph import build_hybrid_graph
 from ...docgen.node_tracing import question_span_ids
+from ...docgen.openai_sdk import SdkAgents, run_openai_sdk_docgen
 from ...docgen.pydantic_agent import build_orchestrator, run_pydantic_docgen
 from ...docgen.sources import SourceSpec
 from ...docgen.stack import DocgenStack
 from ...docgen.state import DocGenState, Question
 from ...docgen.tools import DocgenTools, ToolRecorder
+from ...providers.factory import get_openai_agents_model
 from ...tracing import observation_ids, trace_attributes, traced_span, update_span_output
 from .human import SimulatedHuman
 
-Variant = Literal["langgraph", "pydantic", "hybrid"]
+Variant = Literal["langgraph", "pydantic", "hybrid", "openai_sdk"]
 VARIANTS: list[Variant] = ["langgraph", "pydantic", "hybrid"]
+"""What run.py's full comparison runs. openai_sdk (D) came later and runs
+only through tune.py, so a full run's cost didn't silently grow."""
 
 
 @dataclass
@@ -178,17 +182,28 @@ def run_variant(
         ids = observation_ids(span) if span is not None else None
         record.trace_id = ids[0] if ids else None
         try:
-            if variant == "pydantic":
-                results = run_pydantic_docgen(
-                    agents,
-                    build_orchestrator(agents.model),
-                    tools,
-                    sources,
-                    questions,
-                    human,
-                    brief=brief,
-                    enhancements=enhancements,
-                )
+            if variant in ("pydantic", "openai_sdk"):
+                if variant == "pydantic":
+                    results = run_pydantic_docgen(
+                        agents,
+                        build_orchestrator(agents.model),
+                        tools,
+                        sources,
+                        questions,
+                        human,
+                        brief=brief,
+                        enhancements=enhancements,
+                    )
+                else:
+                    results = run_openai_sdk_docgen(
+                        SdkAgents(get_openai_agents_model(settings), settings.llm_temperature),
+                        tools,
+                        sources,
+                        questions,
+                        human,
+                        brief=brief,
+                        enhancements=enhancements,
+                    )
                 record.outcomes = [
                     QuestionOutcome(
                         q["id"],

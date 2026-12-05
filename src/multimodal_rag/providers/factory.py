@@ -57,6 +57,21 @@ def get_pydantic_ai_model(settings: Settings | None = None) -> Any:
     )
 
 
+def get_openai_agents_model(settings: Settings | None = None) -> Any:
+    """The configured LLM as an OpenAI Agents SDK model for
+    docgen/openai_sdk.py. Same privacy guard reason as get_pydantic_ai_model."""
+    from .openai_agents_model import build_chat_model
+
+    settings = settings or get_settings()
+    enforce_privacy_guard(settings.llm_base_url, settings.allow_external)
+    if settings.llm_provider != "litellm":
+        raise ValueError(
+            "The OpenAI Agents SDK needs an OpenAI-compatible backend (llm_provider=litellm); "
+            f"got {settings.llm_provider!r}."
+        )
+    return build_chat_model(settings.llm_model, settings.llm_base_url, settings.llm_api_key)
+
+
 def llm_from_override(
     provider: str,
     model: str,
