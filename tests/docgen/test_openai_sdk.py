@@ -306,17 +306,46 @@ def test_the_table_tool_receives_its_arguments() -> None:
     assert "| T-4 | 44 |" in json.dumps(sent[2]["messages"])
 
 
-@pytest.mark.parametrize("runner", [run_b, run_d])
-def test_both_retry_a_badly_formed_tool_call(runner: Any) -> None:
-    """Both send a validation error back rather than crashing the question."""
-    script = [
+def _bad_then_good() -> list[dict[str, Any]]:
+    return [
         call("answer_question", question_id="q1", related_context=""),
-        call("search", query="x"),  # 'source' missing
+        call("search", query="x", doc_ids="not-a-list"),  # 'source' missing, wrong type
         call("search", query="x", source="task_docs", doc_ids=None),
         call("final_result", **DRAFT),
         call("final_result", valid=True, reason="ok"),
         text("Done."),
         call("final_result", answers=[{"question_id": "q1", "text": "42.5"}]),
     ]
-    result = runner(script)[0]
-    assert result.status == "answered" and not script
+
+
+def test_a_badly_formed_call_gets_bs_exact_error_message() -> None:
+    """The SDK hides what was wrong; without it the model repeats the call."""
+    b_result, b_sent = run_b(_bad_then_good())
+    d_result, d_sent, _ = run_d(_bad_then_good())
+
+    b_error, d_error = b_sent[2]["messages"][-1], d_sent[2]["messages"][-1]
+    assert d_error["role"] == b_error["role"] == "tool"
+    assert d_error["content"] == b_error["content"]
+    assert "2 validation errors" in d_error["content"]
+    assert b_result.status == d_result.status == "answered"
+
+
+@pytest.mark.parametrize("runner", [run_b, run_d])
+def test_only_failures_in_a_row_use_up_a_tools_retries(runner: Any) -> None:
+    """Three bad calls in a row end the question; three with good calls in
+    between do not."""
+    good = call("search", query="x", source="task_docs", doc_ids=None)
+    script = [call("answer_question", question_id="q1", related_context="")]
+    for _ in range(3):
+        script += [call("search", query="x"), good]
+    script += [
+        call("final_result", **DRAFT),
+        call("final_result", valid=True, reason="ok"),
+        text("Done."),
+        call("final_result", answers=[{"question_id": "q1", "text": "42.5"}]),
+    ]
+    assert runner(script)[0].status == "answered" and not script
+
+    script = [call("answer_question", question_id="q1", related_context="")]
+    script += [call("search", query="x") for _ in range(3)] + [text("Done.")]
+    assert runner(script)[0].status == "skipped" and not script

@@ -1,0 +1,1015 @@
+{
+ "variant": "openai_sdk",
+ "field": "fuel",
+ "dossier": "dossier-5",
+ "repeat": 1,
+ "seconds": 95.36372375488281,
+ "requests": 65,
+ "input_tokens": 248449,
+ "output_tokens": 5661,
+ "error": null,
+ "outcomes": [
+  {
+   "question_id": "fuel-d5-q1",
+   "answer": "Batch PA-118 has a reported total acidity of 0.009 mg KOH/g, as specified in the PA-118 Batch Qualification Report (PA-118_Batch_Qualification_Report.pdf, p.11).",
+   "status": "answered",
+   "reasoning_summary": "I searched the batch qualification report and the scanned laboratory certificate for total acidity. The value was clearly listed as 0.009 mg KOH/g in the report. The scanned lab certificate did not visibly report total acidity. Therefore, the answer comes from the batch qualification report.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q2",
+   "answer": "The JFTOT tube deposit rating for batch PA-118 is 3, determined according to ASTM D3241. This value is provided under 'Thermal stability (JFTOT 260 \u00b0C), tube deposit rating' in the \"PA-118_Laboratory_Certificate_scan.docx\".",
+   "status": "answered",
+   "reasoning_summary": "I searched the task_docs for the JFTOT tube deposit rating for batch PA-118. The relevant value (3) is explicitly reported under the required test and conditions in the laboratory certificate for this batch. This matches the specific test method (ASTM D3241) referenced in the batch qualification report, ensuring it is the authoritative result.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q3",
+   "answer": "The electrical conductivity of batch PA-118 was measured at 640 pS/m at the refinery at 22 \u00b0C before shipment (PA-118_Batch_Qualification_Report.pdf). Upon delivery, a value of 455 pS/m was recorded, as shown in the 'PA-118_Qualification_Review.pptx'. All values are in picosiemens per meter (pS/m).",
+   "status": "answered",
+   "reasoning_summary": "I identified electrical conductivity results in two documents: the refinery value (640 pS/m at 22 \u00b0C) from the batch qualification report and the point of delivery value (455 pS/m) from the qualification review presentation. Both clearly specify the property and units, showing measurements at two key stages. No relevant result was found in the independent laboratory certificate.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q4",
+   "answer": "Existent gum values for batch PA-118 are not reported in any of the provided documents. There is no available data regarding existent gum (e.g., as measured by ASTM D381) in the laboratory certificate, supplier declaration, qualification review, qualification report, or tank sampling log.",
+   "status": "answered",
+   "reasoning_summary": "I systematically searched all relevant documents (laboratory certificate, batch qualification report, supplier declaration, tank sampling log, and qualification review) for \"existent gum,\" \"gum,\" or the test method \"ASTM D381.\" None of the text or scanned content lists the existent gum value or units for batch PA-118.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q5",
+   "answer": "Batch PA-118 contains the static dissipator additive Conductex 9 at 2.1 mg/L, as indicated in the Supplier Quality Declaration (doc_id=06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad). However, the Varden Approved Fuel Additives Register (doc_id=141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91) lists Conductex 9 as 'Withdrawn' with effect from 2025-06-30, and specifies 'do not use in new batches.' Conductex 9 is therefore not acceptable under the Varden additive register for new batch use.",
+   "status": "answered",
+   "reasoning_summary": "I identified the additive and its concentration from the supplier's declaration and confirmed the status of Conductex 9 in the Varden Approved Fuel Additives Register. Since its status is 'Withdrawn', with explicit prohibition for use in new batches, the additive does not meet the requirement.",
+   "note": ""
+  },
+  {
+   "question_id": "fuel-d5-q6",
+   "answer": "Batch PA-118 is not suitable for the trial next month. It contains Conductex 9 at 2.1 mg/L as a static dissipator additive (Supplier Quality Declaration: doc_id=06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad), but the VAE Approved Fuel Additives Register (doc_id=141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91) lists Conductex 9 as 'Withdrawn' effective 2025-06-30, with the instruction not to use it in new batches. Furthermore, there is no evidence of an approval or acceptance decision from the Varden TF-90 materials board (PA-118_Qualification_Review.pptx, slide 6), and the status remains 'pending.'",
+   "status": "answered",
+   "reasoning_summary": "I searched the supplier's declaration and confirmed the presence and concentration of Conductex 9 in PA-118. I checked the approved additive register and found Conductex 9 is withdrawn for new batch use as of the relevant date. I also confirmed in the qualification review that the board has not issued a decision to accept the batch, so batch PA-118 cannot be considered OK for the trial.",
+   "note": ""
+  }
+ ],
+ "tool_events": [
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q1",
+   "args": {
+    "query": "total acidity batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501310.319272
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q1",
+   "args": {
+    "query": "total acidity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ],
+    "doc_ids_applied": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "at": 1796501319.9040482
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q1",
+   "args": {
+    "query": "total acidity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501319.909874
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d5-q1",
+   "args": {
+    "doc_id": "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+    "question": "What is the reported value and unit for total acidity in the certificate table for batch PA-118?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 154
+   },
+   "at": 1796501322.726495
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q2",
+   "args": {
+    "query": "JFTOT tube deposit rating batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501327.6370492
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "electrical conductivity batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501331.227267
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "doc_id": "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+    "question": "What is the electrical conductivity value (include value, units and temperature if shown) for batch PA-118 on the laboratory certificate?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 128
+   },
+   "at": 1796501333.1443148
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "electrical conductivity",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ],
+    "doc_ids_applied": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "at": 1796501334.3156962
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "conductivity temperature result",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501335.552114
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q3",
+   "args": {
+    "query": "conductivity result units temperature",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "at": 1796501335.568615
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum value batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "at": 1796501340.555915
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2"
+    ]
+   },
+   "at": 1796501341.738397
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501342.6709518
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "sources": [
+     "task_docs"
+    ]
+   },
+   "result": {
+    "documents": 5,
+    "chars": 1964
+   },
+   "at": 1796501343.694006
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501345.344841
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "at": 1796501345.3587682
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ],
+    "doc_ids_applied": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "at": 1796501345.3971698
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "doc_id": "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+    "question": "What is the existent gum value, in mg/100 mL or equivalent units, reported for batch PA-118?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 150
+   },
+   "at": 1796501348.401993
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501349.871978
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "Table 5-1",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501351.2383099
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2"
+    ],
+    "doc_ids_applied": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2"
+    ]
+   },
+   "at": 1796501353.525162
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "release testing",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501355.1004999
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "at": 1796501356.386996
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "ASTM D381",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ],
+    "doc_ids_applied": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501358.271768
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "ASTM D381",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ],
+    "doc_ids_applied": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "at": 1796501359.551201
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "doc_id": "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+    "question": "Is there a result listed for Existent Gum (ASTM D381)? If so, what is the reported value and units?"
+   },
+   "result": {
+    "images": 1,
+    "chars": 121
+   },
+   "at": 1796501362.022166
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ],
+    "doc_ids_applied": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "at": 1796501363.389749
+  },
+  {
+   "tool": "inspect_image",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "doc_id": "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+    "question": "Is there a value for Existent Gum (ASTM D381) for batch PA-118 reported anywhere in the slides? If so, what is the value and units?"
+   },
+   "result": {
+    "images": 0,
+    "chars": 93
+   },
+   "at": 1796501364.7013812
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q4",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ],
+    "doc_ids_applied": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "at": 1796501366.559937
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3375
+   },
+   "at": 1796501370.5769112
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1796501371.818801
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "static dissipator additive",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501371.854694
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "query": "Varden additive register",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+     "8aeae240873e86f66e4c21d81ca2e6fc615cdce8321278836a1869e383bd6793"
+    ]
+   },
+   "at": 1796501371.865419
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "doc_id": "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+    "filters": [
+     {
+      "column": "Additive",
+      "op": "contains",
+      "value": "Conductex"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 1,
+    "chars": 299
+   },
+   "at": 1796501373.2966201
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q5",
+   "args": {
+    "doc_id": "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+    "filters": [
+     {
+      "column": "Type",
+      "op": "contains",
+      "value": "Static dissipator"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 10
+   },
+   "result": {
+    "matched": 70,
+    "chars": 1330
+   },
+   "at": 1796501374.212023
+  },
+  {
+   "tool": "inspect_corpus",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "sources": [
+     "task_docs",
+     "reference_kb"
+    ]
+   },
+   "result": {
+    "documents": 10,
+    "chars": 3375
+   },
+   "at": 1796501379.566318
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "approval for use",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1796501381.027106
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "Conductex 9 status",
+    "source": "reference_kb",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810",
+     "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91"
+    ]
+   },
+   "at": 1796501381.084969
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "trial next month",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501381.090871
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "batch PA-118 trial approval",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501381.1743171
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "51e689b83313d3f7127cc9593a06900e9fc85c8d4f6ba9a8dbff9fee967521a2"
+    ]
+   },
+   "at": 1796501381.175374
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "Board acceptance decision batch PA-118",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "at": 1796501382.525992
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "existent gum",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b",
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "6952b44770d9de6237d558f4ff665e84c5032d76902876b87a4a7803374ba406",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501384.268522
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "exclusion, rejection, nonconformance, failed, not acceptable, not approved, rejected, deviation, exception",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501385.414769
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "existent gum",
+    "source": "reference_kb",
+    "doc_ids_requested": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ],
+    "doc_ids_applied": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "0d185f01facccfd712cc42ab56fdedd69aef0aa5d38787cc67a1375e737fb810"
+    ]
+   },
+   "at": 1796501386.7383099
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "supplier batch register",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ],
+    "doc_ids_applied": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3"
+    ]
+   },
+   "at": 1796501387.858201
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "Conductex 9",
+    "source": "task_docs",
+    "doc_ids_requested": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ],
+    "doc_ids_applied": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad"
+    ]
+   },
+   "at": 1796501392.396173
+  },
+  {
+   "tool": "query_table",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "doc_id": "141734f6f9aa7387ce8e4b21013556b2aa3f335c843eaa0ff98c07d754705e91",
+    "filters": [
+     {
+      "column": "Additive",
+      "op": "=",
+      "value": "Conductex 9"
+     }
+    ],
+    "sort_by": null,
+    "descending": false,
+    "limit": 5
+   },
+   "result": {
+    "matched": 1,
+    "chars": 299
+   },
+   "at": 1796501393.565407
+  },
+  {
+   "tool": "search",
+   "question_id": "fuel-d5-q6",
+   "args": {
+    "query": "trial next month",
+    "source": "task_docs",
+    "doc_ids_requested": [],
+    "doc_ids_applied": []
+   },
+   "result": {
+    "n_results": 5,
+    "result_doc_ids": [
+     "06d3dd9ff63b44257c00dd3c953aafd810224d4295d1c03e491445eb7b8ac2ad",
+     "7834e27d618d2c2e538d84a5bcec0761ab11b7de1db6264db2383f0d492b36e3",
+     "f885c0a46beac32660146db3782f935493817d99a991bbaca33c31acb43ada8b"
+    ]
+   },
+   "at": 1796501394.6148741
+  }
+ ],
+ "escalations": [],
+ "hint_reached_model": {},
+ "tokens_by_model": {
+  "gpt-4.1": [
+   247133,
+   5582
+  ],
+  "openai/gpt-4.1": [
+   1316,
+   79
+  ]
+ },
+ "trace_id": "99447486180d1e917ce2f4d1444477c7",
+ "question_spans": {
+  "fuel-d5-q1": "5952dccf92e9a7be",
+  "fuel-d5-q2": "8e1117063f810d65",
+  "fuel-d5-q3": "17a1d67c7d5f18e4",
+  "fuel-d5-q4": "44057111f570c5c5",
+  "fuel-d5-q5": "74946c61b43e2ecc",
+  "fuel-d5-q6": "31bd959f23e0e1c1"
+ }
+}

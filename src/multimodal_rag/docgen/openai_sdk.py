@@ -30,6 +30,8 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass, field
+import json
+from collections.abc import Callable
 from typing import Any, Literal
 
 from agents import (
@@ -44,6 +46,7 @@ from agents import (
     function_tool,
 )
 from agents.exceptions import AgentsException, ModelBehaviorError
+from agents.function_schema import function_schema
 from agents.models.interface import Model
 from agents.run_config import CallModelData, ModelInputData
 from agents.strict_schema import ensure_strict_json_schema
@@ -213,27 +216,61 @@ ANSWER_FINAL = FunctionTool(
 Ctx = RunContextWrapper[SdkAnswerDeps]
 
 
-def _traced(name: str, args: dict[str, Any], text: str) -> str:
+RAW: dict[str, Callable[..., Any]] = {}
+"""The plain functions behind the tools, to re-check bad arguments."""
+
+
+def _raw(fn: Callable[..., Any]) -> Callable[..., Any]:
+    RAW[fn.__name__] = fn
+    return fn
+
+
+def _traced(d: SdkAnswerDeps, name: str, args: dict[str, Any], text: str) -> str:
+    # A call that worked clears that tool's failures, as Pydantic AI does: only
+    # failures in a row use up its retries.
+    d.tool_failures.pop(name, None)
     with traced_span(name, as_type="tool", input=args) as span:
         update_span(span, output=text, status_message=text.splitlines()[0] if text else "empty")
     return text
 
 
 def _tool_error(ctx: RunContextWrapper[Any], error: Exception) -> str:
-    """A badly formed or failing tool call: the error goes back to the model,
-    up to TOOL_RETRIES times per tool -- B's retries["tools"]."""
-    name = getattr(ctx, "tool_name", "tool")
-    return _bad_call(ctx.context, name, str(error))
+    """Arguments that don't fit the tool: say what was wrong, as Pydantic AI
+    does, up to TOOL_RETRIES times in a row. Any other failure inside a tool
+    ends the question, as it does in B."""
+    name = getattr(ctx, "tool_name", "")
+    if not (isinstance(error, ModelBehaviorError) and str(error).startswith("Invalid JSON input")):
+        raise error
+    return _bad_call(
+        ctx.context, name, _validation_message(name, getattr(ctx, "tool_arguments", ""))
+    )
+
+
+def _validation_message(name: str, raw_args: str) -> str:
+    """Pydantic AI's wording for bad tool arguments. The SDK hides the details
+    on purpose (it does not log tool data); without them the model cannot fix
+    the call, and repeats it."""
+    model = function_schema(RAW[name]).params_pydantic_model
+    try:
+        model.model_validate_json(raw_args or "{}")
+    except ValidationError as exc:
+        errors = [{k: v for k, v in e.items() if k != "ctx"} for e in exc.errors(include_url=False)]
+        plural = "s" if len(errors) != 1 else ""
+        details = json.dumps(errors, indent=2, ensure_ascii=False, default=str)
+        return f"{len(errors)} validation error{plural}:\n```json\n{details}\n```"
+    return f"Invalid JSON input for tool {name}"
 
 
 @function_tool(strict_mode=False, failure_error_function=_tool_error)
+@_raw
 def inspect_corpus(ctx: Ctx) -> str:
     """List the documents in your sources: doc_id, file name, type, size, section
     headings, table columns and images. Content is not included -- use search."""
-    return _traced("inspect_corpus", {}, actions.inspect_corpus(ctx.context))
+    return _traced(ctx.context, "inspect_corpus", {}, actions.inspect_corpus(ctx.context))
 
 
 @function_tool(strict_mode=False, failure_error_function=_tool_error)
+@_raw
 def search(
     ctx: Ctx,
     query: str,
@@ -248,13 +285,16 @@ def search(
         doc_ids: Optional doc_ids from inspect_corpus to search only those documents.
     """
     text = actions.search(ctx.context, query, source, doc_ids)
-    return _traced("search", {"query": query, "source": source, "doc_ids": doc_ids}, text)
+    return _traced(
+        ctx.context, "search", {"query": query, "source": source, "doc_ids": doc_ids}, text
+    )
 
 
 @function_tool(
     failure_error_function=_tool_error,
     is_enabled=lambda ctx, agent: ctx.context.enhancements.image_tool,
 )
+@_raw
 def inspect_image(ctx: Ctx, doc_id: str, question: str) -> str:
     """Ask a specific question about the images (scans, photographed tables, charts) in one
     document, read again by a vision model. Use it when a value may be printed in an image.
@@ -264,7 +304,7 @@ def inspect_image(ctx: Ctx, doc_id: str, question: str) -> str:
         question: Exactly what to read from the image.
     """
     text = actions.inspect_image(ctx.context, doc_id, question)
-    return _traced("inspect_image", {"doc_id": doc_id, "question": question}, text)
+    return _traced(ctx.context, "inspect_image", {"doc_id": doc_id, "question": question}, text)
 
 
 @function_tool(
@@ -272,6 +312,7 @@ def inspect_image(ctx: Ctx, doc_id: str, question: str) -> str:
     failure_error_function=_tool_error,
     is_enabled=lambda ctx, agent: ctx.context.enhancements.table_tool,
 )
+@_raw
 def query_table(
     ctx: Ctx,
     doc_id: str,
@@ -299,13 +340,14 @@ def query_table(
         "descending": descending,
         "limit": limit,
     }
-    return _traced("query_table", args, text)
+    return _traced(ctx.context, "query_table", args, text)
 
 
 @function_tool(
     failure_error_function=_tool_error,
     is_enabled=lambda ctx, agent: ctx.context.human is not None,
 )
+@_raw
 def ask_human(
     ctx: Ctx,
     what_i_searched: str,
@@ -326,7 +368,7 @@ def ask_human(
     text = actions.ask_human(
         ctx.context, what_i_searched, what_i_found, why_not_enough, question_for_human
     )
-    return _traced("ask the human", {"question": question_for_human}, text)
+    return _traced(ctx.context, "ask_human", {"question": question_for_human}, text)
 
 
 TOOLS: list[FunctionTool] = [inspect_corpus, search, inspect_image, query_table, ask_human]
