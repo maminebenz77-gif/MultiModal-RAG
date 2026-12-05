@@ -29,9 +29,9 @@ Like B, no checkpointing: ask_human blocks on a callable.
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass, field
 import json
 from collections.abc import Callable
+from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from agents import (
